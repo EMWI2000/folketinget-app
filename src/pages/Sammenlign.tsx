@@ -1,194 +1,288 @@
-import { useState, useMemo } from 'react'
-import { usePerioder } from '../hooks/useAktstykker'
-import { useSagerPerType, useAktstykkerPerMinisterium } from '../hooks/useStatistik'
+import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Hoved } from '../components/Hoved'
+import { Institutionsvalg } from '../components/Institutionsvalg'
+import { Linjegraf, Maerke } from '../components/Linjegraf'
+import { useFilter } from '../components/useFilter'
+import { useInstitutioner } from '../data/hooks'
+import type { Institution } from '../data/typer'
+import { hentFil, tilCsv } from '../lib/csv'
+import { og, tal } from '../lib/format'
+import { aksedecimaler } from '../lib/graf'
+import { NAESTE, NU, institutionslink } from '../lib/institution'
+import type { Maal } from '../lib/institution'
+import { HOEJST, NOEGLETAL, aarspunkter, basisaar, laesValg, skrivValg, somIndeks, tilfoej, udgiftsandele } from '../lib/sammenlign'
+import { kolonneantal } from '../lib/tabel'
 
-import PeriodeSelect, { useDefaultPeriode } from '../components/PeriodeSelect'
+const FORSLAG: [string, string][] = [
+  ['Politi, domstole og fængsler', '112301,114102,113101'],
+  ['Skattevæsenet', '093101,093102,093103,093104,093105'],
+  ['Forsvarets værn', '122302,122304,122303,122401'],
+  ['Universiteterne', '192201,192205,192237,192211,192217'],
+  ['Natur og miljø', '272101,232101,273101'],
+]
 
-const COLORS_A = '#a1172f'
-const COLORS_B = '#2563eb'
+/** En valgt institution med sin faste farve */
+interface Valgt {
+  r: Institution
+  farve: string
+}
 
 export default function Sammenlign() {
-  const perioder = usePerioder()
-  const defaultPeriode = useDefaultPeriode(perioder.data)
-
-  const [periodeA, setPeriodeA] = useState<number | null>(null)
-  const [periodeB, setPeriodeB] = useState<number | null>(null)
-
-  const aktA = periodeA ?? defaultPeriode
-  // Sæt periode B til den næstnyeste som default
-  const samlinger = useMemo(() => {
-    if (!perioder.data) return []
-    return perioder.data.filter((p) => p.type === 'samling')
-  }, [perioder.data])
-
-  const aktB = periodeB ?? (samlinger.length > 1 ? samlinger[1].id : null)
-
-  const labelA = samlinger.find((p) => p.id === aktA)
-  const labelB = samlinger.find((p) => p.id === aktB)
-
-  const sagerA = useSagerPerType(aktA ?? undefined)
-  const sagerB = useSagerPerType(aktB ?? undefined)
-  const aktstykkerA = useAktstykkerPerMinisterium(aktA)
-  const aktstykkerB = useAktstykkerPerMinisterium(aktB)
-
-  // Merge sager-per-type for comparison
-  const mergedSager = useMemo(() => {
-    const map = new Map<string, { label: string; a: number; b: number }>()
-    for (const item of sagerA.data ?? []) {
-      map.set(item.label, { label: item.label, a: item.count, b: 0 })
-    }
-    for (const item of sagerB.data ?? []) {
-      const existing = map.get(item.label)
-      if (existing) {
-        existing.b = item.count
-      } else {
-        map.set(item.label, { label: item.label, a: 0, b: item.count })
-      }
-    }
-    return [...map.values()].sort((a, b) => (b.a + b.b) - (a.a + a.b))
-  }, [sagerA.data, sagerB.data])
-
-  // Merge aktstykker-per-ministerium
-  const mergedAktstykker = useMemo(() => {
-    const map = new Map<string, { label: string; a: number; b: number }>()
-    for (const item of aktstykkerA.data ?? []) {
-      map.set(item.label, { label: item.label, a: item.count, b: 0 })
-    }
-    for (const item of aktstykkerB.data ?? []) {
-      const existing = map.get(item.label)
-      if (existing) {
-        existing.b = item.count
-      } else {
-        map.set(item.label, { label: item.label, a: 0, b: item.count })
-      }
-    }
-    return [...map.values()].sort((a, b) => (b.a + b.b) - (a.a + a.b))
-  }, [aktstykkerA.data, aktstykkerB.data])
-
-  const isLoading = sagerA.isLoading || sagerB.isLoading || aktstykkerA.isLoading || aktstykkerB.isLoading
+  const alle = useInstitutioner()
+  const [soegning, setSoegning] = useSearchParams()
+  const { vaelg } = useFilter(setSoegning)
+  const pladser = laesValg(soegning.get('i') ?? '', alle)
+  const valgte = pladser.flatMap((r, i): Valgt[] => (r ? [{ r, farve: `var(--serie-${i + 1})` }] : []))
+  const saet = (ny: (Institution | null)[]) => vaelg('i', skrivValg(ny))
 
   return (
-    <div>
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1">Sammenlign perioder</h2>
-        <p className="text-gray-500 dark:text-gray-400 text-sm">Sammenlign antal sager og aktstykker på tværs af to folketingssamlinger</p>
-      </div>
-
-      {/* Periode vælgere */}
-      <div className="flex flex-wrap gap-4 mb-8">
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS_A }} />
-          <PeriodeSelect
-            perioder={perioder.data}
-            value={aktA}
-            onChange={setPeriodeA}
-          />
-        </div>
-        <span className="text-gray-400 self-center">vs.</span>
-        <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS_B }} />
-          <PeriodeSelect
-            perioder={perioder.data}
-            value={aktB}
-            onChange={setPeriodeB}
-          />
-        </div>
-      </div>
-
-      {isLoading && (
-        <div className="space-y-4">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="bg-white dark:bg-gray-800 rounded-xl p-6 animate-pulse">
-              <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/3 mb-4" />
-              <div className="space-y-3">
-                {[...Array(5)].map((_, j) => <div key={j} className="h-8 bg-gray-100 dark:bg-gray-700 rounded" />)}
+    <>
+      <Hoved
+        titel="Sammenlign institutioner"
+        fane={valgte.length ? `${og(valgte.map(({ r }) => r.navn))}, sammenligning` : 'Sammenlign'}
+        fund={`Stil op til ${['nul', 'én', 'to', 'tre', 'fire', 'fem'][HOEJST]} institutioner op mod hinanden, og se bevilling, ansatte, løn og udvikling.`}
+      />
+      <section className="band sektion">
+        <div>
+          <label className="skift mb-4">
+            {valgte.length ? 'Tilføj en institution' : 'Vælg den første institution'}
+            <select
+              value=""
+              disabled={valgte.length >= HOEJST}
+              onChange={(e) => saet(tilfoej(pladser, alle.find((r) => r.kode === e.target.value)!))}
+            >
+              <option value="">{valgte.length >= HOEJST ? `Der kan være ${HOEJST} ad gangen` : 'Vælg …'}</option>
+              <Institutionsvalg institutioner={alle.filter((r) => !pladser.includes(r))} />
+            </select>
+          </label>
+          {valgte.length > 0 ? (
+            <ul className="valgte" aria-label="Valgte institutioner">
+              {valgte.map(({ r, farve }) => (
+                <li key={r.kode}>
+                  <button type="button" className="knap" onClick={() => saet(pladser.map((x) => (x === r ? null : x)))}>
+                    <Maerke farve={farve} />
+                    {r.navn}
+                    <span aria-hidden="true">×</span>
+                    <span className="sr-only">, fjern</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <>
+              <h2 className="mt-9">Eller begynd med en af disse</h2>
+              <div className="knapper mt-3">
+                {FORSLAG.map(([navn, koder]) => (
+                  <button key={navn} type="button" className="knap" onClick={() => vaelg('i', koder)}>
+                    {navn}
+                  </button>
+                ))}
               </div>
-            </div>
-          ))}
+            </>
+          )}
+          {valgte.length > 0 && <Noegletal valgte={valgte} />}
         </div>
+      </section>
+      {valgte.length > 0 && (
+        <>
+          <Udvikling valgte={valgte} />
+          <Fordeling valgte={valgte} />
+        </>
       )}
-
-      {/* Sager per type sammenligning */}
-      {!isLoading && mergedSager.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-8">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Sager fordelt efter type</h3>
-          <div className="space-y-4">
-            {mergedSager.map((item) => {
-              const max = Math.max(item.a, item.b, 1)
-              return (
-                <div key={item.label}>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 mb-1 font-medium">{item.label}</div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <div className="w-20 text-xs text-right text-gray-400">{labelA?.titel ?? ''}</div>
-                      <div className="flex-1 h-6 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                        <div
-                          className="h-full rounded transition-all duration-500"
-                          style={{ width: `${Math.max((item.a / max) * 100, 2)}%`, backgroundColor: COLORS_A }}
-                        />
-                      </div>
-                      <span className="w-12 text-xs font-semibold text-gray-700 dark:text-gray-300">{item.a.toLocaleString('da-DK')}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-20 text-xs text-right text-gray-400">{labelB?.titel ?? ''}</div>
-                      <div className="flex-1 h-6 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                        <div
-                          className="h-full rounded transition-all duration-500"
-                          style={{ width: `${Math.max((item.b / max) * 100, 2)}%`, backgroundColor: COLORS_B }}
-                        />
-                      </div>
-                      <span className="w-12 text-xs font-semibold text-gray-700 dark:text-gray-300">{item.b.toLocaleString('da-DK')}</span>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Aktstykker per ministerium sammenligning */}
-      {!isLoading && mergedAktstykker.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Aktstykker per ministerium</h3>
-          <div className="space-y-4">
-            {mergedAktstykker.slice(0, 15).map((item) => {
-              const max = Math.max(item.a, item.b, 1)
-              const diff = item.a - item.b
-              return (
-                <div key={item.label}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm text-gray-600 dark:text-gray-400 font-medium truncate">{item.label}</span>
-                    <span className={`text-xs font-semibold ${diff > 0 ? 'text-green-600' : diff < 0 ? 'text-red-600' : 'text-gray-400'}`}>
-                      {diff > 0 ? `+${diff}` : diff === 0 ? '=' : diff}
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 h-5 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                        <div
-                          className="h-full rounded transition-all duration-500"
-                          style={{ width: `${Math.max((item.a / max) * 100, 4)}%`, backgroundColor: COLORS_A }}
-                        />
-                      </div>
-                      <span className="w-8 text-xs font-semibold text-gray-600 dark:text-gray-400">{item.a}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 h-5 bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
-                        <div
-                          className="h-full rounded transition-all duration-500"
-                          style={{ width: `${Math.max((item.b / max) * 100, 4)}%`, backgroundColor: COLORS_B }}
-                        />
-                      </div>
-                      <span className="w-8 text-xs font-semibold text-gray-600 dark:text-gray-400">{item.b}</span>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
-    </div>
+    </>
   )
+}
+
+function Hovedraekke({ valgte }: { valgte: Valgt[] }) {
+  return (
+    <thead>
+      <tr>
+        <th>
+          <span className="sr-only">Tal</span>
+        </th>
+        {valgte.map(({ r, farve }) => (
+          <th key={r.kode} scope="col">
+            <Maerke farve={farve} />
+            <Link to={institutionslink(r)}>{r.navn}</Link>
+          </th>
+        ))}
+      </tr>
+    </thead>
+  )
+}
+
+function Noegletal({ valgte }: { valgte: Valgt[] }) {
+  return (
+    <>
+      <div className="linje mt-9">
+        <h2>Nøgletal</h2>
+        <button type="button" className="knap" onClick={() => hentTabel(valgte.map(({ r }) => r))}>
+          Hent tallene som CSV
+        </button>
+      </div>
+      <div className="rul">
+        <table className="modhinanden" style={kolonneantal(valgte.length)}>
+          <Hovedraekke valgte={valgte} />
+          <tbody>
+            {NOEGLETAL.map((n) => (
+              <tr key={n.navn}>
+                <th scope="row">
+                  {n.navn}
+                  {n.under && <small>{n.under}</small>}
+                </th>
+                {valgte.map(({ r }) => {
+                  const [stort, lille] = n.vis(r)
+                  return (
+                    <td key={r.kode}>
+                      {stort}
+                      {lille && <small>{lille}</small>}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
+const MAAL: [Maal, string][] = [
+  ['bevilling', 'Bevilling'],
+  ['udgifter', 'Udgifter i alt'],
+]
+
+function Udvikling({ valgte }: { valgte: Valgt[] }) {
+  const daekket = valgte.filter(({ r }) => r.indtaegtsdaekket)
+  const [maal, setMaal] = useState<Maal>(daekket.length ? 'udgifter' : 'bevilling')
+  const [indeks, setIndeks] = useState(valgte.length > 1)
+  const serier = valgte.map(({ r, farve }) => ({ r, farve, punkter: aarspunkter(r, maal) }))
+  const basis = basisaar(serier.map((s) => s.punkter))
+  const somIndekstal = indeks && basis != null
+  const aar = [2020, 2021, 2022, 2023, 2024, 2025, NU, NAESTE]
+  const brud = valgte.filter(({ r }) => r.flyttet.length || r.forslag.type === 'flyttet').map(({ r }) => r.navn)
+  const vis = (v: number) => tal(v, somIndekstal ? 0 : 1)
+  return (
+    <section className="band sektion">
+      <div>
+        <div className="linje">
+          <h2>Udvikling siden 2020</h2>
+          <div className="knapper">
+            <div className="knapper" role="group" aria-label="Vælg beløb">
+              {MAAL.map(([v, navn]) => (
+                <button key={v} type="button" className="knap" aria-pressed={v === maal} onClick={() => setMaal(v)}>
+                  {navn}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="knap" aria-pressed={somIndekstal} disabled={basis == null} onClick={() => setIndeks(!indeks)}>
+              Indeks
+            </button>
+          </div>
+        </div>
+        <p className="under">
+          {somIndekstal ? `Indeks, ${basis} er 100. ` : 'Mio. kr. i løbende priser. '}
+          Til og med 2025 er det den endelige bevilling, 2026 er den vedtagne finanslov, og 2027 er forslaget fra oktober 2026.
+        </p>
+        <Linjegraf
+          key={`${maal}${somIndekstal}`}
+          serier={serier.map(({ r, farve, punkter }) => ({
+            id: r.kode,
+            navn: r.navn,
+            farve,
+            punkter: (somIndekstal ? somIndeks(punkter, basis) : punkter).map((p) => ({ x: p.aar, y: p.v, stiplet: p.brud })),
+          }))}
+          positioner={aar.map((y) => ({ x: y, navn: String(y), titel: `${y}${y === NAESTE ? ', forslag' : y === NU ? ', finanslov' : ''}${somIndekstal ? ', indeks' : ', mio. kr.'}` }))}
+          vis={vis}
+          visAkse={(v, trin) => tal(v, aksedecimaler(trin))}
+          beskrivelse={`Linjediagram over ${maal === 'bevilling' ? 'bevilling' : 'udgifter i alt'} pr. år for ${og(valgte.map(({ r }) => r.navn))}`}
+          fraNul={!somIndekstal}
+        />
+        {brud.length > 0 && (
+          <p className="under lille">
+            Prikkede stykker viser, at opgaver er flyttet mellem de to år, så tallene ikke kan sammenlignes direkte. Det gælder {og(brud)}.
+          </p>
+        )}
+        {maal === 'bevilling' && daekket.length > 0 && (
+          <p className="under lille">
+            {og(daekket.map(({ r }) => r.navn))} dækker næsten alle udgifter med egne indtægter. Vælg Udgifter i alt for at se udviklingen.
+          </p>
+        )}
+        <details className="mt-3.5">
+          <summary>Vis tallene som tabel</summary>
+          <div className="rul">
+            <table className="modhinanden" style={kolonneantal(valgte.length)}>
+              <Hovedraekke valgte={valgte} />
+              <tbody>
+                {aar.map((y) => (
+                  <tr key={y}>
+                    <th scope="row">
+                      {y}
+                      {y >= NU && <small>{y === NAESTE ? 'forslag' : 'finanslov'}</small>}
+                    </th>
+                    {serier.map(({ r, punkter }) => {
+                      const p = (somIndekstal ? somIndeks(punkter, basis) : punkter).find((x) => x.aar === y)
+                      return (
+                        <td key={r.kode}>
+                          {p ? vis(p.v) : '–'}
+                          {p?.brud && <small>opgaver flyttet</small>}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+  )
+}
+
+function Fordeling({ valgte }: { valgte: Valgt[] }) {
+  const andele = udgiftsandele(valgte.map(({ r }) => r))
+  if (!andele.length) return null
+  return (
+    <section className="band sektion">
+      <div>
+        <h2>Hvad pengene bruges på</h2>
+        <p className="under">Procent af udgifterne i finansloven for {NU}</p>
+        <div className="rul mt-3">
+          <table className="modhinanden" style={kolonneantal(valgte.length)}>
+            <Hovedraekke valgte={valgte} />
+            <tbody>
+              {andele.map((x) => (
+                <tr key={x.navn}>
+                  <th scope="row">{x.navn}</th>
+                  {x.andele.map((a, i) => (
+                    <td key={valgte[i].r.kode}>
+                      {a == null ? '–' : `${tal(a)} %`}
+                      <i className="bjaelke" style={{ width: `${Math.max(0, Math.min(100, a ?? 0))}%`, background: valgte[i].farve }} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function hentTabel(liste: Institution[]) {
+  const hoved = ['Kontonummer', 'Institution', 'År', 'Slags', 'Bevilling (mio. kr.)', 'Udgifter i alt (mio. kr.)', 'Forbrug (mio. kr.)', 'Opgaver flyttet bagefter']
+  const raekker = liste.flatMap((r) => {
+    const flyttet = (aar: number) => (r.flyttet.includes(aar) || (aar === NU && r.forslag.type === 'flyttet') ? 'ja' : '')
+    const ud = r.aar.map((a) => [
+      r.kode, r.navn, a.aar, a.aar === NU ? 'Vedtaget finanslov' : 'Endelig bevilling', a.endelig, a.udgifter, a.forbrug, flyttet(a.aar),
+    ])
+    const z = r.forslag
+    if ('f2027' in z && z.type !== 'samlet') ud.push([r.kode, r.navn, NAESTE, 'Forslag', z.f2027, z.f2027Udgifter, undefined, ''])
+    return ud
+  })
+  hentFil(tilCsv(hoved, raekker), 'sammenligning.csv')
 }

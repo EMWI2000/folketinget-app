@@ -1,0 +1,1528 @@
+kode;navn;type;bevilling;regnskab;udgift;indtægt
+011101;Statsydelse;Lovbunden;129.7;132.8;132.8;0.0
+021101;Årpenge mv.;Lovbunden;18.9;18.9;18.9;0.0
+031101;Folketinget;Driftsbev.;593.5;575.9;583.4;7.5
+031103;Folketingets medlemmer;Lovbunden;410.1;408.3;408.3;0.0
+031104;Folketingsmedlemmers efteruddannelse;Driftsbev.;3.1;1.1;1.1;0.0
+031106;Medlemsboliger;Driftsbev.;11.5;9.5;9.5;0.0
+032101;Folketingets Ombudsmand;Driftsbev.;115.7;114.5;115.3;0.8
+033101;Statsrevisorerne;Driftsbev.;6.3;6.7;6.7;0.0
+033111;Rigsrevisionen;Driftsbev.;252.9;254.6;254.6;0.0
+034101;Folketingets pensioner;;105.3;103.9;108.3;4.4
+051101;Departementet;Driftsbev.;147.6;139.2;139.3;0.1
+051203;Rigsombudsmanden i Grønland;Driftsbev.;17.4;14.9;15.0;0.1
+051204;Oversættelser hos Rigsombudsmanden i Grønland;Driftsbev.;3.0;2.1;2.1;0.0
+051251;Rigsombudsmanden på Færøerne;Driftsbev.;12.6;11.9;12.1;0.2
+061101;Udenrigstjenesten;Driftsbev.;2736.4;2801.3;3467.2;665.9
+061102;Regeringens fællesudgifter vedrørende EU-formandskabet;Driftsbev.;365.4;330.9;330.9;0.0
+061106;Renteindtægt af diverse tilgodehavender;;-4.0;-6.1;0.0;6.1
+061113;Institut for Menneskerettigheder - Danmarks Nationale Menneskerettighedsinstitution;;44.1;44.1;44.1;0.0
+061114;Dansk Institut for Internationale Studier;Reservationsbev.;31.3;31.3;31.3;0.0
+061115;Ikke-lovbundne tilskud til internationale formål og institutioner;Reservationsbev.;63.2;59.1;60.1;1.0
+061118;Danmarks bidrag til Den Europæiske Fredsfacilitet;;208.0;208.0;208.0;0.0
+061121;Udlodninger fra IØ og IFU;;0.0;0.0;0.0;0.0
+061122;Risikopræmie vedr. statsgarantier og genudlån;;95.7;95.7;95.7;0.0
+061123;Udviklingsgarantier under Investeringsfonden for Udviklingslande (IFU);;0.0;0.0;0.0;0.0
+061137;Afdrag på statslån;;-48.5;-48.5;0.0;48.5
+062101;Nordisk Ministerråd;Lovbunden;191.1;179.8;179.8;0.0
+062201;Fredsbevarende operationer under de Forenede Nationer;Lovbunden;203.0;180.0;180.0;0.0
+062203;Øvrige organisationer;Lovbunden;331.7;338.4;338.4;0.0
+062205;Den Europæiske Investeringsbank;;-0.1;0.0;0.0;0.0
+062207;Garantiforpligtelse til Europarådets Udviklingsbank (CEB);Reservationsbev.;146.6;146.6;146.6;0.0
+063179;Reserver og budgetreguleringer;Reservationsbev.;0.0;-3.0;-3.0;0.0
+063201;Udviklingslande i Afrika;Reservationsbev.;1612.4;1600.6;1600.6;0.0
+063202;Udviklingslande i Asien, Mellemøsten og Latinamerika;Reservationsbev.;562.0;563.6;563.6;0.0
+063204;Personelbistand;Reservationsbev.;15.0;27.3;27.3;0.0
+063205;Danidas erhvervsplatform;Reservationsbev.;-57.0;-30.6;-30.6;0.0
+063207;Lånebistand;Reservationsbev.;0.6;0.0;0.0;0.0
+063208;Øvrig bistand;Reservationsbev.;1093.5;1083.3;1083.3;0.0
+063209;Dansk-Arabisk Partnerskabsprogram;Reservationsbev.;182.8;182.8;182.8;0.0
+063210;Nærområde- og migrationsfond;Reservationsbev.;710.0;709.5;709.5;0.0
+063211;Ukraine, EU’s øvrige naboskabslande og Den Ny Demokratifond;Reservationsbev.;1401.0;1397.7;1397.7;0.0
+063301;Bistand gennem civilsamfundsorganisationer;Reservationsbev.;328.5;325.3;325.3;0.0
+063401;Naturressourcer, energi og klimaforandringer i udviklingslande mv.;Reservationsbev.;1548.8;1549.9;1549.9;0.0
+063501;Oplysning i Danmark mv.;Reservationsbev.;78.3;77.6;77.6;0.0
+063601;De Forenede Nationers Udviklingsprogram (UNDP);Reservationsbev.;574.0;573.0;573.0;0.0
+063602;De Forenede Nationers Børnefond (UNICEF);Reservationsbev.;183.0;183.0;183.0;0.0
+063603;Befolkning, Sundhed og Ligestilling;Reservationsbev.;998.0;996.0;996.0;0.0
+063604;Uddannelse;Reservationsbev.;335.0;335.0;335.0;0.0
+063605;Globale Miljøprogrammer;Reservationsbev.;0.0;-0.2;-0.2;0.0
+063606;FN's øvrige udviklingsprogrammer og diverse multilaterale bidrag;Reservationsbev.;159.6;159.4;159.4;0.0
+063701;Verdensbankgruppen;Reservationsbev.;962.5;961.8;962.7;0.9
+063702;Regionale udviklingsbanker;Reservationsbev.;65.0;65.0;65.0;0.0
+063703;Regionale udviklingsfonde, gældslettelsesinitiativer og øvrige fonde;Reservationsbev.;335.3;334.9;334.9;0.0
+063704;Bistand gennem Den Europæiske Union (EU);;138.9;135.2;135.2;0.0
+063705;Delegerede Partnerskaber;Reservationsbev.;0.0;0.0;180.2;180.2
+063801;Mobilisering af finansiering til investeringer;Reservationsbev.;1054.7;1054.6;1054.6;0.0
+063802;Rammebetingelser, viden og forretningsmuligheder;Reservationsbev.;882.9;883.7;883.7;0.0
+063901;Generelle bidrag til internationale humanitære organisationer;Reservationsbev.;985.0;985.0;985.0;0.0
+063903;Humanitære bidrag til partnere i akutte og langvarige kriser;Reservationsbev.;2985.6;2984.3;2984.3;0.0
+064103;Særlige eksportfremmetilskud;Reservationsbev.;101.8;101.8;101.8;0.0
+071101;Departementet;Driftsbev.;256.7;265.1;273.6;8.5
+071102;Effektivisering af offentlige institutioner;Driftsbev.;49.6;40.6;40.6;0.0
+071108;DREAM-gruppen;Driftsbev.;13.3;11.4;24.0;12.6
+071178;Risikopræmie vedr. statsgarantier og genudlån;;145.8;145.8;145.8;0.0
+071301;Statens Administration (Statsvirksomhed);;0.0;-4.7;230.1;234.8
+071401;Økonomistyrelsen (Statsvirksomhed);;174.9;170.7;609.7;439.0
+071405;Udvikling og implementering af fællesstatslige løsninger mv.;Driftsbev.;44.8;32.8;32.8;0.0
+071438;Fleksjobordning i staten mv.;Reservationsbev.;0.0;-11.9;587.9;599.8
+071439;Barselsfonden;Reservationsbev.;63.5;67.3;715.4;648.1
+071440;Afdrag på lån under bestyrelse af Økonomistyrelsen;;0.0;-1.8;0.0;1.8
+071441;Afskrivninger af uerholdelige beløb;;0.0;0.0;0.0;0.0
+071442;Diverse indtægter mv.;;-78.4;-91.9;0.0;91.9
+071443;Regulering vedr. Udlodningsloven;Lovbunden;467.4;348.2;348.2;0.0
+071444;Tilskud til modtagere af overskud i henhold til Udlodningsloven;Lovbunden;9.6;3.2;3.2;0.0
+071501;Udbytte fra statslige selskaber;;-540.6;-526.1;0.0;526.1
+071502;Salgsindtægter;;0.0;0.0;0.0;0.0
+071503;Udgifter til statslige selskaber;;400.0;400.0;400.0;0.0
+071505;Indtægter fra Danske Spil A/S' overskud vedrørende spil i Grønland;;-19.0;-36.0;0.0;36.0
+071506;Statens Ejendomssalg A/S;;115.9;115.9;193.1;77.2
+071508;Aktiedispositioner mv.;;62988.8;62991.1;62991.2;0.1
+071509;Renteindtægter fra SAS;;-33.4;-29.6;128.1;157.7
+071601;Medarbejder- og Kompetencestyrelsen;Driftsbev.;87.8;91.5;115.1;23.6
+071602;Vederlag mv. til ministre og eftervederlag til tidligere ministre;Lovbunden;25.8;25.5;25.5;0.0
+071603;Kompetencesekretariatet;Driftsbev.;21.1;22.1;22.9;0.8
+071604;Den Statslige Kompetencefond;Reservationsbev.;58.8;63.0;63.0;0.0
+071605;Initiativer vedr. kompetenceudvikling;Driftsbev.;0.0;0.0;0.0;0.0
+071606;Andre personalemæssige udgifter ved udflytning;Reservationsbev.;0.0;0.0;0.0;0.0
+071608;Lønforskud;;0.0;0.0;0.0;0.0
+071609;Retsomkostninger, gebyrer mv.;;0.5;0.0;0.0;0.0
+071701;Statens It (Statsvirksomhed);;0.0;10.8;1014.9;1004.1
+071803;Børne- og Undervisningsministeriets fond til undervisningsformål;;0.0;0.0;35.9;35.9
+071809;Kulturministeriets fond til humanitære og almennyttige formål;;0.0;0.0;62.9;62.9
+071813;Administration af udlodning;;0.0;0.0;1.1;1.1
+071814;Kulturministeriets fond til idrætsorganisationer mv.;;0.0;0.0;1103.9;1103.9
+071815;Kulturministeriets fond til kulturelle formål mv.;;0.0;0.0;564.6;564.6
+071816;Uddannelses- og Forskningsministeriets fond til forskningsformål;;0.0;0.0;14.4;14.4
+071817;Sundhedsministeriet;;0.0;0.0;65.2;65.2
+071818;Miljøministeriets fond til friluftsliv;;0.0;0.0;105.5;105.5
+071819;Social-, Bolig- og Ældreministeriet;;0.0;0.0;228.3;228.3
+073101;Generelt tilskud til Grønlands Selvstyre;Lovbunden;4453.4;4453.4;4453.4;0.0
+073104;Tilskud til Grønlands Selvstyre i forbindelse med liberalisering af spilleområdet;Lovbunden;53.0;53.0;53.0;0.0
+073211;Generelt tilskud til Færøernes hjemmestyre;Lovbunden;566.8;566.8;566.8;0.0
+073212;Tilskud til Færøernes hjemmestyre i forbindelse med nedlæggelse af bonuspuljen;Reservationsbev.;10.1;10.1;10.1;0.0
+075101;Told;;-4133.3;-4001.2;0.0;4001.2
+075105;Bidrag til EU vedrørende told- og sukkerafgifter;;3109.4;2997.4;2997.4;0.0
+075111;Bidrag til EU vedrørende moms, BNI og plast;;20810.8;20810.8;20810.8;0.0
+081101;Departementet;Driftsbev.;188.3;188.6;192.8;4.2
+082101;Konkurrence- og Forbrugerstyrelsen;Driftsbev.;172.5;188.5;281.5;93.0
+082102;Forskellige indtægter under Konkurrence- og Forbrugerstyrelsen;;-12.7;-28.2;0.0;28.2
+082104;Forbrugerrådet Tænk;;25.3;25.3;25.3;0.0
+082105;Stormflod og stormfald;Lovbunden;0.0;0.0;0.0;0.0
+082106;Rejseudbyderes tilbagebetaling ved afbestilte rejser;;-94.4;-149.7;-38.8;110.9
+082110;Nævnenes Hus;Driftsbev.;151.7;151.2;171.3;20.1
+082114;Forskellige indtægter og udgifter under Nævnenes Hus;;-1.5;-4.0;0.4;4.4
+082120;Erhvervsstyrelsen;Driftsbev.;669.5;638.0;871.5;233.5
+082122;Indefrysningsordning på energiområdet;;-3.6;-27.5;75.4;102.9
+082125;Forskellige indtægter under Erhvervsstyrelsen;;-16.5;-14.5;2.0;16.5
+082141;Patent- og Varemærkestyrelsen (Statsvirksomhed);;0.0;11.7;181.2;169.5
+082241;Sikkerhedsstyrelsen;Driftsbev.;147.0;126.1;215.7;89.6
+082242;Tilskud til Ædelmetalkontrollen mv.;;1.2;1.2;1.2;0.0
+082243;Akkreditering;;2.3;2.3;2.3;0.0
+082301;Finanstilsynet;Driftsbev.;0.0;-4.6;507.3;511.9
+082302;Forskellige indtægter under Finanstilsynet;;0.0;-5.2;0.0;5.2
+082303;Indtægter vedr. risikopræmie for terrorforsikring;;0.0;0.0;0.0;0.0
+082304;Krisehåndteringsopgaver i Finansiel Stabilitet;Reservationsbev.;0.0;0.0;24.3;24.3
+082308;Håndtering af aktiver fra følgeerhverv til minkvirksomheder;;-310.0;-28.4;17.2;45.6
+082502;Nedlukning af anlæg til olie- og gasproduktion (statsgarantier);;0.0;-118.7;-118.7;0.0
+082503;Udbytte fra Nordsøfonden;;-1100.0;-1300.0;0.0;1300.0
+083105;Tilskud til standardisering mv.;;25.1;25.1;25.1;0.0
+083204;Markedsmodningsfonden;Reservationsbev.;0.0;0.0;0.0;0.0
+083207;Styrkede iværksættermiljøer i Danmark;Reservationsbev.;10.3;10.3;10.3;0.0
+083208;Iværksætteri- og innovationsinitiativer;;80.9;-444.9;-444.7;0.2
+083210;Design;;24.6;24.6;24.6;0.0
+083212;Byggeri;Reservationsbev.;0.0;0.0;0.0;0.0
+083218;National organisation til fremme af kliniske forsøg i Danmark;Reservationsbev.;4.7;4.7;4.7;0.0
+083219;Pulje under Danmarks Erhvervsfremmebestyrelse;Reservationsbev.;430.1;411.2;411.2;0.0
+083221;Kompensationsordninger som følge af COVID-19;;489.0;282.5;420.6;138.1
+083224;Puljer relateret til COVID-19;Reservationsbev.;0.0;-0.1;-0.1;0.0
+083226;Pulje til innovative indkøb i sundhedsvæsenet;Reservationsbev.;0.0;-0.6;-0.6;0.0
+083227;Pulje til certificering af CO2-opgørelse og klimamærkning;;5.5;5.5;5.5;0.0
+083228;Pulje til lokal mikroinfrastruktur i Grønland;;1.1;1.1;1.1;0.0
+083231;Pulje til boligforeninger;;0.7;0.0;0.0;0.0
+083235;Donationer til Ukraine;;0.0;0.0;0.8;0.8
+083236;Quantum Denmark;Reservationsbev.;15.4;15.4;15.4;0.0
+083312;Kapitalindskud – Danmarks Eksport- og Investeringsfond;;2745.0;2744.8;2767.0;22.2
+083313;Ordninger under Danmarks Eksport- og Investeringsfond;;1792.7;1618.8;1792.7;173.9
+083315;Vækstfonden;;0.0;-144.0;-144.0;0.0
+083317;Ordninger under EKF Danmarks Eksportkredit;;0.0;-237.2;33.0;270.2
+083318;Den Europæiske Bank for Genopbygning og Udvikling og Den Europæiske Investeringsbank;;72.3;72.3;72.3;0.0
+083319;Afvikling af ophørte tilskuds-, garanti- og støtteordninger;;0.0;0.0;0.0;0.0
+083322;Afvikling af diverse lån mv. (administreret af Udbetaling Danmark);;0.0;0.0;0.0;0.0
+083323;Garantiordning for el- og gasselskaber;;0.0;0.0;0.0;0.0
+083324;Den Nordiske Investeringsbank;;-50.0;-119.4;0.0;119.4
+083326;Udbytte - Danmarks Eksport- og Investeringsfond;;-350.0;-350.0;0.0;350.0
+083327;Risikopræmie vedr. statsgarantier og kapitalindskud;;629.3;629.3;630.7;1.4
+083330;Grønlandsbanken;;11.3;7.6;7.6;0.0
+083332;Kapitalindskud i Nammo Denmark A/S;;15.0;15.0;15.0;0.0
+083401;Markedsføring af Danmark;Reservationsbev.;34.1;34.1;34.1;0.0
+083403;Danmarks deltagelse i verdensudstillinger;Reservationsbev.;0.7;0.7;0.7;0.0
+083501;Regionaludvikling mv.;Reservationsbev.;29.6;21.4;585.7;564.3
+083502;Brexittilpasningsreserven;Reservationsbev.;0.0;0.0;0.0;0.0
+083514;Digital adgang til oplysninger ifm. ejendomshandel (DIADEM);Driftsbev.;0.0;-0.7;16.5;17.2
+087101;Søfartsstyrelsen;Driftsbev.;178.8;172.1;264.8;92.7
+087102;Den Maritime Havarikommission;Driftsbev.;5.0;4.5;5.2;0.7
+087103;Registreringsafgift for skibe;;0.0;0.0;0.0;0.0
+087111;Velfærdsforanstaltninger, forsikring mv.;Lovbunden;2.3;1.1;1.1;0.0
+087115;Forskellige tilskud;;1.5;1.5;1.5;0.0
+091101;Departementet;Driftsbev.;298.7;304.0;305.1;1.1
+091102;Skatteankestyrelsen;Driftsbev.;508.6;479.3;479.6;0.3
+091103;Tilsynet med told- og skatteforvaltningens it-område;Driftsbev.;11.1;11.2;11.2;0.0
+091151;Retssager mv.;;138.5;129.0;161.1;32.1
+091152;Renter;;-1.7;-1.0;0.0;1.0
+091179;Reserver og budgetregulering;;0.0;0.0;0.0;0.0
+093101;Skattestyrelsen;Driftsbev.;3502.5;3520.9;3632.1;111.2
+093102;Gældsstyrelsen;Driftsbev.;1047.8;1028.8;1044.9;16.1
+093103;Vurderingsstyrelsen;Driftsbev.;912.3;1012.8;1030.1;17.3
+093104;Toldstyrelsen;Driftsbev.;573.7;573.6;582.9;9.3
+093105;Motorstyrelsen;Driftsbev.;253.6;252.6;353.6;101.0
+093106;Udviklings- og Forenklingsstyrelsen;Driftsbev.;4669.1;4679.8;4727.2;47.4
+093108;Administrations- og Servicestyrelsen;Driftsbev.;608.6;580.9;632.0;51.1
+094101;Spillemyndigheden;Driftsbev.;18.1;11.9;128.1;116.2
+095112;Gebyrer og formålsbestemte afgifter;;-77.6;-68.0;0.0;68.0
+095113;Godtgørelser mv.;Lovbunden;209.5;211.8;211.8;0.0
+095114;Delvis kompensation for købsmoms for almennyttige foreninger;Reservationsbev.;191.4;191.4;191.4;0.0
+095115;Fordeling af midler i stedet for udlodning fra spillehaller;Reservationsbev.;0.0;0.0;0.0;0.0
+095116;Bo- og gaveafgift;;0.0;0.0;0.0;0.0
+095117;Civilretlige tiltag i udbyttesagen;;1023.8;988.2;988.2;0.0
+095121;Gebyrer, retsafgifter mv.;;-135.2;-137.9;0.0;137.9
+095122;Personlige fordringer;;-550.4;-373.3;367.5;740.8
+095123;Overtagne studielånsfordringer;Lovbunden;-1.1;-4.1;13.9;18.0
+095131;Klagegebyr;;-8.7;-6.9;0.1;7.0
+095141;Toldgebyrer og -afgifter;;-0.7;-2.1;0.0;2.1
+095151;Gebyrer på motorområdet;;-901.7;-959.6;0.0;959.6
+095171;Særligt bidrag til hestevæddeløbssporten;Lovbunden;0.0;0.0;9.0;9.0
+101101;Departementet;Driftsbev.;88.8;88.7;89.1;0.4
+101109;De Økonomiske Råd;Driftsbev.;33.1;32.0;32.5;0.5
+101178;Risikopræmie vedr. statsgarantier og genudlån;;58.4;58.4;58.4;0.0
+101179;Reserver og budgetregulering;Reservationsbev.;0.0;0.0;0.0;0.0
+111101;Departementet;Driftsbev.;348.1;363.9;371.3;7.4
+111104;Tilskud til organisationer mv.;Reservationsbev.;2.5;2.5;2.5;0.0
+111105;Retshjælpsinstitutioner mv.;;24.8;24.3;25.0;0.7
+111106;Retshjælp på grønlandsk til grønlændere i Danmark;Reservationsbev.;1.9;1.3;1.3;0.0
+111111;Civilstyrelsen;Driftsbev.;100.2;89.7;113.4;23.7
+111112;Opsøgende retshjælp;Reservationsbev.;6.9;4.6;4.6;0.0
+111113;Erstatning til ofre for forbrydelser;Lovbunden;311.8;276.4;560.3;283.9
+111151;Politiklagemyndigheden og Bevismiddeltilsynet;Driftsbev.;43.2;43.1;43.1;0.0
+111161;Datatilsynet;Driftsbev.;63.1;64.1;69.3;5.2
+111163;Offerfonden;Reservationsbev.;-1.3;0.3;43.0;42.7
+111171;Informations- og uddannelsesaktiviteter for bistandsværger;Reservationsbev.;0.8;0.7;0.7;0.0
+111172;Forbedring af den fysiske sikkerhed;Anlægsbev.;1.0;2.5;2.5;0.0
+111179;Reserver og budgetregulering;;0.0;0.0;0.0;0.0
+112121;Strafferetspleje mv.;;581.5;549.0;1014.6;465.6
+112301;Politiet og den lokale anklagemyndighed mv.;Driftsbev.;13045.1;12931.7;13083.2;151.5
+112302;Bøder, konfiskationer og parkeringsafgifter samt salg af pas og våbentilladelser mv.;;-2224.7;-1477.2;50.6;1527.8
+112304;Den Centrale Anklagemyndighed;Driftsbev.;331.8;326.8;327.3;0.5
+112306;Erstatning i anledning af strafferetlig forfølgning;Lovbunden;51.2;50.4;50.4;0.0
+112307;Kommunal parkeringskontrol;Lovbunden;-121.3;-129.9;0.0;129.9
+112313;Det Kriminalpræventive Råd;;5.8;5.8;5.8;0.0
+112316;Politiets Efterretningstjeneste;Driftsbev.;1346.8;1415.9;1416.8;0.9
+112317;Danmarks bidrag til Europol;;40.9;40.9;40.9;0.0
+112318;Danmarks bidrag til Eurojust;;11.6;11.6;11.6;0.0
+113101;Kriminalforsorgen;Driftsbev.;4842.5;4834.5;5073.0;238.5
+113105;Bøder;;-1.6;-2.7;0.0;2.7
+113106;Pulje til civilsamfundsorganisationer;Reservationsbev.;11.1;11.7;11.7;0.0
+114101;Domstolsstyrelsen;Driftsbev.;162.4;174.9;175.2;0.3
+114102;Retterne;Driftsbev.;2416.5;2430.7;2454.4;23.7
+114104;Procesbevillingsnævnet;Driftsbev.;29.7;29.0;29.1;0.1
+114105;Tinglysning;Driftsbev.;85.8;71.7;71.7;0.0
+114106;Ungdomskriminalitetsnævnet;Driftsbev.;28.2;27.9;27.9;0.0
+114201;Sagsgodtgørelser mv.;;126.2;123.2;123.2;0.0
+114202;Fri proces og udgifter til advokathjælp;Lovbunden;616.8;625.8;625.8;0.0
+114203;Erstatninger;;3.7;0.0;0.0;0.0
+114301;Retsafgifter mv.;;-442.0;-473.0;0.0;473.0
+121101;Departementet;Driftsbev.;439.1;439.2;453.8;14.6
+121102;Generelle puljer og reserver;Driftsbev.;82.5;60.5;195.4;134.9
+121104;Refusioner fra Den Europæiske Fredsfacilitet;;-488.9;-503.8;0.0;503.8
+121201;Forsvarsministeriets Personalestyrelse, Egen virksomhed;Driftsbev.;502.2;498.6;498.6;0.0
+121202;Forsvarsministeriets Personalestyrelse, Funktionel Virksomhed;Driftsbev.;990.5;967.3;967.3;0.0
+121203;Forsvarsministeriets Personalestyrelse, Centralt Styrede Enheder;Driftsbev.;106.9;107.0;107.0;0.0
+121204;Forsvarsministeriets Personalestyrelse, Arbejdsskadeerstatninger mv.;Driftsbev.;861.9;864.5;864.5;0.0
+121205;Veterancenter;Driftsbev.;170.8;172.4;172.5;0.1
+121210;Erstatning mv. til tidligere udsendte soldater m.fl.;Lovbunden;0.0;0.0;312.7;312.7
+121301;Forsvarsministeriets Materiel- og Indkøbsstyrelse;Driftsbev.;1895.9;1865.0;1875.7;10.7
+121302;Materieldrift;Driftsbev.;28628.0;28130.6;28729.6;599.0
+121303;Kapacitetsplan it;Driftsbev.;1810.1;1785.3;1830.2;44.9
+121304;Materielanskaffelser;Anlægsbev.;19456.6;20929.6;21283.4;353.8
+121305;Tilskud til indsatser i Ukraine mv.;;10229.0;10314.0;21294.0;10980.0
+121306;Ramme til anskaffelser mhp. donationer til Ukraine;Driftsbev.;1639.9;1618.0;1618.0;0.0
+121401;Forsvarsministeriets Ejendomsstyrelse;Driftsbev.;1032.5;1010.7;1011.2;0.5
+121402;Etablissementsdrift og bygningsvedligeholdelse;Driftsbev.;2173.5;2212.5;2440.2;227.7
+121403;Bygge- og anlægsarbejder;Anlægsbev.;1688.2;1520.3;1520.3;0.0
+121404;Provenu ved afhændelse af ejendomme;Anlægsbev.;-3.3;-3.5;0.0;3.5
+121405;Oprydning efter tidligere amerikansk militær tilstedeværelse i Grønland;Driftsbev.;12.6;7.8;7.8;0.0
+121501;Forsvarsministeriets Regnskabsstyrelse;Driftsbev.;132.8;132.5;132.7;0.2
+122301;Forsvarsstaben;Driftsbev.;1092.9;1080.7;1105.5;24.8
+122302;Hæren;Driftsbev.;3979.6;3950.9;3999.6;48.7
+122303;Søværnet;Driftsbev.;1577.5;1516.4;1556.9;40.5
+122304;Flyvevåbnet;Driftsbev.;1962.2;1958.7;2550.7;592.0
+122305;Arktisk Kommando;Driftsbev.;257.2;262.1;272.1;10.0
+122306;Specialoperationskommandoen;Driftsbev.;356.4;364.8;370.5;5.7
+122307;Forsvarets Vedligeholdelsestjeneste;Driftsbev.;926.4;916.0;917.1;1.1
+122320;Forsvarsakademiet;Driftsbev.;663.2;660.4;673.8;13.4
+122321;Forsvarets Sanitetskommando;Driftsbev.;208.2;199.3;199.7;0.4
+122350;Administrative bøder;;0.0;0.0;0.0;0.0
+122401;Hjemmeværnet;Driftsbev.;607.7;602.0;602.5;0.5
+122501;Forsvarets Efterretningstjeneste;Driftsbev.;2480.7;2475.0;2475.0;0.0
+122801;Særlige udgifter vedr. EU;;74.7;75.1;75.1;0.0
+122901;Bidrag til NATOs militære driftsbudgetter mv.;Reservationsbev.;341.7;329.7;329.7;0.0
+122911;Bidrag til internationalt finansieret NATO-investeringsprogram;Reservationsbev.;138.2;138.3;138.3;0.0
+122912;Risikopræmie vedr. kapitalindskud til NATO innovationsfond;Reservationsbev.;1.4;1.4;1.4;0.0
+122913;Internationalt finansieret NATO-investeringsprogram;Anlægsbev.;0.0;0.0;184.9;184.9
+122915;Nationalt finansieret NATO-investeringsprogram;Anlægsbev.;1.1;0.0;0.0;0.0
+124101;Beredskabsstyrelsen;Driftsbev.;0.0;0.0;0.0;0.0
+131101;Departementet;Driftsbev.;88.9;87.6;87.6;0.0
+131170;Reserver til dekommissionering af nukleare anlæg og langsigtet løsning for Danmarks radioaktive;;13.9;0.0;0.0;0.0
+132101;Styrelsen for Samfundssikkerhed;Driftsbev.;268.4;237.9;244.6;6.7
+132102;Beredskabsstyrelsen;Driftsbev.;757.3;742.6;791.7;49.1
+132103;Beredskabsforbundet;Reservationsbev.;17.0;17.0;17.0;0.0
+132105;Radiokommunikationssystem til det samlede beredskab mv.;Driftsbev.;188.2;156.5;250.5;94.0
+132106;EU-nødlager for katastrofemedicinsk udstyr, herunder værnemidler;Reservationsbev.;0.0;0.0;7.0;7.0
+132109;Tilskud til branchespecifikke indsatser på cybersikkerhedsområdet;Reservationsbev.;0.0;-2.5;10.4;12.9
+132120;Anlægsaktiviteter på beredskabsområdet;Anlægsbev.;70.6;29.2;29.2;0.0
+133101;Dansk Dekommissionering;Driftsbev.;114.2;116.0;119.1;3.1
+141101;Departementet;Driftsbev.;217.5;217.3;251.0;33.7
+141102;Evaluering, analyse og styrkelse af integrationsområdet mv.;Reservationsbev.;4.9;2.0;2.0;0.0
+141104;EU-fondsmidler på grænse- og visumområdet;Reservationsbev.;0.0;0.0;98.2;98.2
+141176;Reserver og budgetregulering vedrørende statslige indkomstoverførsler;;0.0;0.0;0.0;0.0
+141177;Reserver og budgetregulering vedrørende kommunale serviceudgifter;;0.0;0.0;0.0;0.0
+142101;Styrelsen for International Rekruttering og Integration;Driftsbev.;137.7;145.8;381.2;235.4
+142102;Udvikling af prøver i dansk mv.;Driftsbev.;6.6;8.8;8.8;0.0
+142103;Finansieringsbidrag vedr. arbejdsmarkedsrettet dansk for au pairs;;-10.8;-7.9;0.3;8.2
+143101;Udlændingestyrelsen;Driftsbev.;453.7;452.7;537.6;84.9
+143102;Tilskud og samarbejdspartnere;Reservationsbev.;21.5;20.4;20.4;0.0
+143103;Medlemsbidrag til internationale organisationer og øvrige aktiviteter på asylområdet;;15.2;9.0;9.0;0.0
+143120;Styrkelse af sammenhængskraft og forebyggelse af ekstremisme;Reservationsbev.;1.3;0.3;0.3;0.0
+143121;Tilskud til brugerorganisationer;Reservationsbev.;1.6;1.6;1.6;0.0
+143201;Drift og tilpasning af indkvarteringssystemet;Driftsbev.;205.2;247.9;250.0;2.1
+143202;Indkvartering og underhold af asylansøgere m.fl.;;483.6;471.6;471.6;0.0
+143203;Øvrige initiativer på indkvarteringsområdet;Reservationsbev.;98.6;98.6;98.6;0.0
+143205;Initiativer vedrørende lokalområdet omkring Udrejsecenter Kærshovedgård;Reservationsbev.;5.7;5.7;5.7;0.0
+143210;Kontante ydelser mv. til asylansøgere m.fl.;Lovbunden;97.2;117.5;117.5;0.0
+143410;It-understøttelse af udlændingesagskæden;Driftsbev.;96.1;90.9;138.0;47.1
+143411;Udvikling og understøttelse af fælleseuropæiske it-systemer;Driftsbev.;51.1;41.5;43.3;1.8
+144101;Hjemrejsestyrelsen;Driftsbev.;234.7;220.0;220.2;0.2
+144102;Flygtningenævnet;Driftsbev.;35.1;26.2;26.2;0.0
+144103;Udlændingenævnet;Driftsbev.;5.5;10.6;11.2;0.6
+144104;Understøttelse af hjemrejseindsatsen;Reservationsbev.;10.1;6.3;6.4;0.1
+144105;Forberedelse af hjemrejse;Reservationsbev.;23.6;20.5;21.1;0.6
+144106;Indsats i forhold til repatrieringsordningen;Reservationsbev.;5.3;7.7;7.7;0.0
+144107;Hjemrejsestøtte;Lovbunden;9.0;5.4;5.4;0.0
+146110;Indsats mod ufrivillige udlandsophold;Reservationsbev.;1.9;1.7;1.7;0.0
+146209;Integration der virker - en mere målrettet kommunal beskæftigelsesindsats;Reservationsbev.;0.0;0.0;0.0;0.0
+146212;IGU-bonus til private virksomheder;Lovbunden;10.0;1.4;1.4;0.0
+146213;Understøttelse af igu-ordningen;Reservationsbev.;5.9;4.9;4.9;0.0
+146901;Tilskud vedrørende indvandrere og flygtninge;Reservationsbev.;3.8;3.8;3.8;0.0
+146903;Formidling af viden;Reservationsbev.;1.4;1.4;1.4;0.0
+146905;Styrkelse af sammenhængskraften og forebyggelse af radikalisering;Reservationsbev.;0.0;0.0;0.0;0.0
+146906;Tilskud til det frivillige integrationsarbejde;Reservationsbev.;11.9;11.9;11.9;0.0
+146908;Styrket indsats til unge, der flygter fra tvangsægteskaber eller andre alvorlige æresrelaterede;;23.2;21.5;21.5;0.0
+146911;Styrket indsats for dobbeltminoriteter;Reservationsbev.;6.0;6.0;6.0;0.0
+146913;Den frivillige integrationsindsats;Reservationsbev.;3.1;3.1;3.1;0.0
+146914;Driftsstøtte til brugerorganisationer mv.;Reservationsbev.;43.6;43.6;43.6;0.0
+146915;Tilskud til etablering af midlertidige boliger til flygtninge;Reservationsbev.;0.0;0.0;0.0;0.0
+146917;Styrket indsats til ligebehandling og bekæmpelse af racisme mod grønlændere i Danmark;;1.7;1.7;1.7;0.0
+147101;Kontanthjælp ifm. integrationsprogrammet og integrationsydelse;Lovbunden;0.0;0.0;0.0;0.0
+147102;Aktive tilbud og danskuddannelse til udlændinge under introduktionsforløbet;Lovbunden;2.5;3.2;3.2;0.0
+147103;Aktive tilbud og danskuddannelse til udlændinge under program;Lovbunden;279.0;282.5;282.5;0.0
+147104;Resultattilskud;Lovbunden;461.0;432.3;432.3;0.0
+147105;Grundtilskud;Lovbunden;768.1;1012.5;1012.5;0.0
+147106;Hjælp i særlige tilfælde;Lovbunden;39.1;14.8;14.8;0.0
+147107;Reintegrationsbistand mv.;Lovbunden;52.5;46.1;46.1;0.0
+147108;Repatriering af udlændinge mv.;Lovbunden;72.7;127.8;127.8;0.0
+147109;Administrationsudgifter til Udbetaling Danmark;;0.0;-0.6;2.1;2.7
+147113;Berigtigelser vedrørende refusion af kommunale udgifter;Lovbunden;49.4;104.1;104.1;0.0
+147114;Resultattilskud ifm. repatriering af udlændinge;Lovbunden;8.1;11.9;11.9;0.0
+147130;Løntilskud til udlændinge;Lovbunden;14.0;13.8;13.8;0.0
+147203;Refusion af kommunernes udgifter til uddannelsesgodtgørelse;Lovbunden;22.4;8.3;8.3;0.0
+151101;Departementet;Driftsbev.;162.1;169.4;175.7;6.3
+151102;Data, statistik og analyser på social-, bolig- og ældreområdet;Driftsbev.;41.4;41.0;41.0;0.0
+151105;Central refusionsordning vedr. udgifter til Housing First-indsatser mv.;Lovbunden;96.5;95.7;95.7;0.0
+151107;Den Sociale Investeringsfond;Reservationsbev.;60.8;60.8;60.8;0.0
+151110;Den centrale refusionsordning;Lovbunden;6922.3;7051.1;7051.1;0.0
+151121;Ankestyrelsen;Driftsbev.;382.9;316.3;501.6;185.3
+151130;Social- og Boligstyrelsen;Driftsbev.;400.0;402.6;498.3;95.7
+151131;Rådgivning og udredning;Reservationsbev.;303.6;268.7;268.7;0.0
+151133;Gebyr ved ansøgning om navneændringer;;-10.7;-10.1;3.6;13.7
+151136;Projekter i nordisk regi mv.;Reservationsbev.;0.8;0.7;0.7;0.0
+151137;Mere investeringstankegang på det sociale område;Reservationsbev.;3.1;2.2;2.2;0.0
+151142;Christiansø, Kgl. resolution af 12. december 1845;Lovbunden;7.1;7.8;7.8;0.0
+151143;Berigtigelser vedrørende det sociale refusionssystem;Lovbunden;20.0;20.0;20.0;0.0
+151144;Facilitering af partnerskaber på socialområdet;Reservationsbev.;0.0;0.0;0.1;0.1
+151179;Reserver og budgetregulering;;0.0;0.0;0.0;0.0
+151201;Familieretshuset;Driftsbev.;510.8;531.1;616.7;85.6
+151202;Børnesagkyndige undersøgelser;Lovbunden;23.4;12.9;12.9;0.0
+151203;Børneloven mv.;Lovbunden;4.7;3.2;3.2;0.0
+151205;Værgevederlag;Lovbunden;18.8;17.5;17.5;0.0
+151207;Nyt adoptionssystem;Reservationsbev.;2.5;3.4;3.4;0.0
+151208;Gebyrordninger for Familieretshuset;Reservationsbev.;0.0;0.0;0.0;0.0
+151212;Ramme til fremtidens adoption;Reservationsbev.;2.0;0.1;0.1;0.0
+151273;Driftsstøtte til organisationer mv. vedr. familieret;Reservationsbev.;0.4;0.4;0.4;0.0
+152504;1.000-dages-program – en bedre start på livet;Reservationsbev.;0.0;-0.3;0.0;0.3
+152603;Behandling af børn og unge;Reservationsbev.;81.1;76.1;78.7;2.6
+152607;Civilsamfundspulje: Hjælp til børn i udsatte familier;Reservationsbev.;0.0;-0.3;0.0;0.3
+152609;Rammebeløb til projekter på det børne- og familiepolitiske område;Reservationsbev.;5.8;5.4;5.5;0.1
+152610;Understøttelse af behandlingstilbud til børn og unge udsat for vold og seksuelle overgreb;;1.5;1.3;1.3;0.0
+152613;Forstærket indsats over for kriminelle og kriminalitetstruede unge;Reservationsbev.;6.5;6.5;6.5;0.0
+152615;Centrale initiativer i forbindelse med styrket indsats mod ungdomskriminalitet;Reservationsbev.;1.1;0.4;0.9;0.5
+152617;Tilskud til frivillige organisationers uddeling af julehjælp;Reservationsbev.;35.7;35.7;35.7;0.0
+152619;Støtte til ungekrisecentre;Reservationsbev.;0.0;0.0;0.0;0.0
+152621;Virksomme indsatser for udsatte børn og unge og deres familier;Reservationsbev.;44.6;19.8;29.8;10.0
+152625;Fritidspas til socialt udsatte børn og unge;Reservationsbev.;0.0;0.0;0.0;0.0
+152626;Hjælp til udsatte børn og unge i Grønland;Reservationsbev.;9.6;15.4;15.4;0.0
+152627;Netværksskabende aktiviteter med faglig støtte til plejefamilier og/eller anbragte børn;;23.0;22.0;22.8;0.8
+152628;Længerevarende efteruddannelse til plejefamilier;Reservationsbev.;0.0;-0.4;0.0;0.4
+152629;Udsatte børn og unge anbragt på en institution skal have mulighed for en venskabsfamilie mm.;;0.0;-0.1;-0.1;0.0
+152630;Flere børn fra familier med misbrug skal have behandling;Reservationsbev.;0.0;0.1;0.1;0.0
+152631;Etablering af rettighedsskoler;Reservationsbev.;0.0;-0.1;0.0;0.1
+152632;Efterværn;Reservationsbev.;0.0;2.9;3.5;0.6
+152633;Støtte for hele familien - flere og bedre familieanbringelser;Reservationsbev.;0.0;0.1;0.1;0.0
+152634;Udbredelse af familiehuse i hele landet mm.;Reservationsbev.;0.0;0.4;0.6;0.2
+152635;Ekstra hjælp til kommuner med mange børnesager;Reservationsbev.;0.0;-0.1;0.0;0.1
+152636;Ansøgningspulje til kompetenceudvikling på opholdssteder og døgninstitutioner;Reservationsbev.;11.5;10.3;11.6;1.3
+152639;Ansøgningspulje til indsatser for børn og unge, der er vokset op med vold i hjemmet;;0.0;-0.3;-0.3;0.0
+152653;Unges ophold i Kriminalforsorgens institutioner;;-12.6;-16.8;0.0;16.8
+152654;Reservation til anbringelsesreformen;Reservationsbev.;7.0;6.4;6.4;0.0
+152657;Samlet indsats til beskyttelse af børn mod overgreb mv.;Reservationsbev.;11.6;11.6;11.6;0.0
+152658;Hjælp til flygtninge mv. i enkelttilfælde;Lovbunden;443.0;672.7;672.7;0.0
+152659;Udgifter til advokatbistand;Lovbunden;43.5;42.7;42.7;0.0
+152660;Bedre psykiatri på børneområdet;Reservationsbev.;0.0;0.0;0.1;0.1
+152661;Stofmisbrugsbehandling målrettet børn og unge;Reservationsbev.;37.0;1.4;1.4;0.0
+152666;Børnerådet;Driftsbev.;9.6;10.0;10.5;0.5
+152670;Red Barnet;Reservationsbev.;14.6;14.6;14.6;0.0
+152673;Driftsstøtte til organisationer mv. vedr. udsatte børn og unge;Reservationsbev.;71.1;71.3;71.8;0.5
+152678;Børns Vilkår;Reservationsbev.;24.7;24.7;24.7;0.0
+152679;Baglandet;Reservationsbev.;8.5;8.5;8.5;0.0
+154101;Ydelsesstøtte til almene boliger;;-125.3;-132.2;-132.2;0.0
+154102;Ungdomsboligbidrag til almene boliger;;174.9;144.5;180.6;36.1
+154103;Tilskud til indretning af servicearealer i tilknytning til ældreboliger;Lovbunden;36.0;20.0;20.0;0.0
+154104;Administrationsgebyr vedr. almene boliger;;-18.7;-12.6;0.0;12.6
+154105;Finansiering af alment nybyggeri;;-346.8;-361.9;0.0;361.9
+154107;Statslån til Landsbyggefonden;;0.0;0.0;1488.6;1488.6
+154108;Administrationsudgifter til støttet byggeri og byfornyelse;;1.3;0.7;9.9;9.2
+154109;Provisioner vedrørende lån til alment byggeri;;0.2;0.0;62.1;62.1
+154110;Blandede byer;;0.0;0.0;237.5;237.5
+154111;Tilskud til etablering af almene boliger til særligt udsatte grupper (skæve boliger);Reservationsbev.;16.7;9.9;9.9;0.0
+154113;Boliger til demente;Reservationsbev.;0.0;-2.5;-2.5;0.0
+154116;Tab på garantier for flygtninges fraflytningsudgifter i alment byggeri;Lovbunden;4.5;4.1;4.1;0.0
+154117;Støtte til beboerindskud;Lovbunden;0.5;1.8;10.4;8.6
+154120;Støtte til almene boliger på øer;Reservationsbev.;0.0;0.0;0.2;0.2
+154136;Grundkapital;;-19.7;0.0;0.0;0.0
+154151;Støtte til boligsocial indsats;Reservationsbev.;0.0;-0.6;-0.6;0.0
+154154;Støtte til boliger til unge;Reservationsbev.;0.0;0.0;0.0;0.0
+154159;Etablering af ladestandere i boligforeninger;Reservationsbev.;0.0;-2.3;-2.3;0.0
+154177;Lån og garantier til almene boliger mv.;;-20.0;-16.9;0.0;16.9
+154178;Afskrivninger på lån til almene boliger mv.;;10.0;0.0;0.0;0.0
+154201;Støtte til andelsboliger;;0.0;-6.7;-6.7;0.0
+154204;Administrationsgebyr vedr. friplejeboliger;;-0.7;-0.9;0.0;0.9
+154205;Støtte til friplejeboliger;;38.7;4.1;4.1;0.0
+154206;Tilskud til indretning af servicearealer i tilknytning til friplejeboliger;Lovbunden;16.0;5.8;5.8;0.0
+154207;Støtte til beboerindskud i friplejeboliger;Lovbunden;0.7;1.6;2.1;0.5
+154221;Refusion vedrørende kommunal anvisningsret;Reservationsbev.;0.0;0.0;0.0;0.0
+154262;Energibesparelser i den private boligsektor;Reservationsbev.;0.0;-2.1;-2.1;0.0
+154277;Lån og garantier til private boliger mv.;;-3.0;-0.7;0.0;0.7
+154278;Afskrivninger på lån til private boliger mv.;;1.0;0.0;0.0;0.0
+154301;Byfornyelse;Reservationsbev.;51.1;43.4;43.4;0.0
+154305;Saneringslån og saneringstilskud;;-1.0;-0.7;0.0;0.7
+154310;Støtte til styrket indsats i udkantsområderne;Reservationsbev.;82.4;82.4;82.4;0.0
+154312;Udredning og forsøg vedrørende byfornyelse;Reservationsbev.;0.0;-1.0;-1.0;0.0
+154377;Lån og garantier vedrørende byfornyelse mv.;;0.0;0.0;0.0;0.0
+154378;Afskrivninger på lån vedrørende byfornyelse;;5.0;0.0;0.0;0.0
+154401;Hensættelse vedrørende ydelsesstøtte til almene boliger;;0.0;631.2;631.2;0.0
+154402;Hensættelse vedrørende ungdomsboligbidrag til almene boliger;;0.0;-13.4;-17.4;-4.0
+154403;Hensættelse vedrørende tilskud til indretning af servicearealer i tilknytning til ældreboliger;;0.0;-3.3;-3.3;0.0
+154405;Hensættelse vedrørende finansiering af alment nybyggeri;;0.0;136.0;0.0;-136.0
+154410;Hensættelse vedrørende blandede byer;;0.0;0.0;0.0;0.0
+154411;Hensættelse vedrørende tilskud til etablering af almene boliger til særligt udsatte grupper (skæve;;0.0;0.0;0.0;0.0
+154420;Hensættelse vedrørende støtte til almene boliger på øer;;0.0;0.0;0.0;0.0
+154452;Hensættelse vedrørende støtte til startboliger til unge;;0.0;0.0;0.0;0.0
+154454;Hensættelse vedrørende støtte til boliger til unge;;0.0;0.0;0.0;0.0
+154457;Hensættelse vedrørende tilskud til etablering og drift af almene boliger til psykisk og sårbare;;0.0;0.0;0.0;0.0
+154461;Forsøg i det almene boligbyggeri;Reservationsbev.;0.0;0.0;0.0;0.0
+154505;Hensættelse vedrørende støtte til friplejeboliger;;0.0;11.6;11.6;0.0
+154506;Hensættelse vedrørende tilskud til indretning af servicearealer i tilknytning til friplejeboliger;;0.0;0.1;0.1;0.0
+154521;Hensættelse vedrørende refusion vedrørende kommunal anvisningsret i private udlejningsboliger;;0.0;0.0;0.0;0.0
+154601;Hensættelse vedrørende byfornyelse;;0.0;-0.7;-0.7;0.0
+154603;Hensættelse vedrørende tilskud til aftalt boligforbedring og privat byfornyelse;;0.0;0.0;0.0;0.0
+154610;Hensættelse vedrørende støtte til styrket indsats i udkantsområderne;;0.0;0.0;0.0;0.0
+154621;Hensættelse vedrørende byfornyelsestilskud;;0.0;0.0;0.0;0.0
+154801;BUILD Institut for byggeri, by og miljø;Reservationsbev.;24.5;24.0;24.0;0.0
+154802;Byggeri;Reservationsbev.;7.7;6.4;6.4;0.0
+154803;Nordisk Ministerråds vision 2030;;0.0;0.0;4.8;4.8
+155202;Udvikling og opretning af Christianiaområdet;Anlægsbev.;0.5;5.9;5.9;0.0
+155203;Vedligeholdelse og drift af Christianiaområdet;Driftsbev.;-0.2;-7.9;-1.1;6.8
+156404;Forsøg med ledsageordning for ældre synshandicappede;Reservationsbev.;3.2;3.2;3.2;0.0
+156405;Den Uvildige Konsulentordning på Handicapområdet;Reservationsbev.;10.7;10.7;10.7;0.0
+156407;Koloniophold mv. for børn og unge med handicap og deres forældre og søskende;Reservationsbev.;14.7;12.7;14.3;1.6
+156411;Døvefilm;Reservationsbev.;7.6;7.6;7.6;0.0
+156414;Pårørendekonsulenter på handicapområdet;Reservationsbev.;0.0;-0.8;0.1;0.9
+156415;Fribefordring af handicappede mv.;Reservationsbev.;2.3;1.6;1.6;0.0
+156416;Mestringsindsats til søskende til børn med handicap;Reservationsbev.;0.0;-0.8;0.0;0.8
+156417;Bedre overgang til voksenlivet for unge med handicap;Reservationsbev.;0.0;-0.6;0.0;0.6
+156420;Bedre retssikkerhed og tillid på handicapområdet;Reservationsbev.;4.8;1.8;4.8;3.0
+156423;Initiativer vedrørende Grønland;Reservationsbev.;1.5;1.5;1.5;0.0
+156424;Socialtilsyn;Reservationsbev.;2.5;2.5;2.5;0.0
+156450;Pulje til ledsagere til deltagere på Sølund Festival;Reservationsbev.;1.8;1.7;1.7;0.0
+156453;Den Fælles Tolkeløsning;Reservationsbev.;52.5;50.2;50.2;0.0
+156457;Mobilityinstruktører;Reservationsbev.;0.4;0.4;0.4;0.0
+156459;Merudgifter til forsørgelse i hjemmet af børn med nedsat fysisk eller psykisk funktionsevne;;1409.0;1584.2;1584.2;0.0
+156460;Merudgifter til personer med varigt nedsat fysisk eller psykisk funktionsevne;Lovbunden;78.7;73.5;73.5;0.0
+156463;Udlodning af spillehalsmidler gennem Danske Handicaporganisationer;Reservationsbev.;4.0;4.0;4.0;0.0
+156465;Handicapuge og samfundskampagne;Reservationsbev.;3.5;3.5;3.5;0.0
+156466;Fællessekretariatet for Det Centrale Handicapråd og Frivilligrådet;Driftsbev.;11.4;12.9;13.3;0.4
+156470;Ordbog over Dansk Tegnsprog;Reservationsbev.;1.9;1.9;1.9;0.0
+156473;Driftsstøtte til organisationer mv. vedr. borgere med handicap;Reservationsbev.;27.6;27.6;27.6;0.0
+157103;Etablering og grundfinansiering af frivilligcentre;Reservationsbev.;31.2;30.5;30.5;0.0
+157104;Frivilligcentre og Selvhjælp Danmark;Reservationsbev.;5.5;5.5;5.5;0.0
+157108;Reserve til videreførelse af tidligere satspuljeprojekter;Reservationsbev.;0.0;0.0;0.0;0.0
+157111;Flere ind i fællesskaber gennem lokale partnerskaber;Reservationsbev.;0.0;0.1;0.1;0.0
+157112;Nationale partnerskaber om velfærdsudfordringer;Reservationsbev.;4.2;4.2;4.2;0.0
+157113;National ensomhedsstrategi;Reservationsbev.;7.8;7.5;7.8;0.3
+157147;Frivilligt socialt arbejde;Reservationsbev.;53.6;50.8;53.7;2.9
+157153;Center for frivilligt socialt arbejde;Reservationsbev.;7.5;7.5;7.5;0.0
+157163;Udlodning af spillehalsmidler gennem ISOBRO;Reservationsbev.;7.4;7.3;7.3;0.0
+157173;Driftsstøtte til organisationer mv. vedr. civilsamfund;Reservationsbev.;12.4;12.4;12.4;0.0
+157201;Generelle udgifter vedrørende forsorgshjem mv.;Lovbunden;911.9;777.8;777.8;0.0
+157202;Kofoeds Skole;Driftsbev.;39.6;39.6;67.7;28.1
+157203;Møltrup Optagelseshjem;Reservationsbev.;10.9;5.2;5.2;0.0
+157204;Kofoeds Skole (Døgnværestedet for Udsatte Grønlændere);Reservationsbev.;5.8;5.8;5.8;0.0
+157205;Kofoeds Skole, afdrag og renter på bygningslån;;2.5;1.9;1.9;0.0
+157502;Ansøgningspulje om retshjælp på gadeplan for de mest sårbare og udsatte borgere i Danmark;;4.9;4.9;4.9;0.0
+157503;Styrket indsats over for voldsramte;Reservationsbev.;14.0;13.4;14.0;0.6
+157504;Civilsamfundspulje: Hjælp til borgere i udsatte positioner;Reservationsbev.;0.0;-0.1;0.0;0.1
+157506;Stærkere social mobilitet – et udviklings- og investeringsprogram på voksenområdet;;30.1;24.1;25.7;1.6
+157507;Exitpakke til mennesker i prostitution;Reservationsbev.;0.0;0.0;0.0;0.0
+157510;Analyser vedrørende Grønland;Reservationsbev.;1.5;1.5;1.5;0.0
+157516;Center for Rusmiddelforskning;Reservationsbev.;7.9;7.9;7.9;0.0
+157521;Hjemløsestrategi;Reservationsbev.;5.8;5.7;5.7;0.0
+157528;Styrket indsats for implementering af Housing First på hjemløseområdet;Reservationsbev.;1.6;0.2;1.4;1.2
+157530;Styrket frivillig økonomi- og gældsrådgivning;Reservationsbev.;21.4;21.4;21.4;0.0
+157533;Tidlig indsats til voldsudsatte og udøvere af partnervold;Reservationsbev.;0.0;-1.2;0.0;1.2
+157537;Forebyggelse af prostitutionslignende relationer blandt unge;Reservationsbev.;0.0;0.1;0.1;0.0
+157538;Ansøgningspulje til en efterværnslignende indsats for unge på herberger;Reservationsbev.;11.0;8.7;8.7;0.0
+157539;Ansøgningspulje til at styrke specialiseret behandling og rådgivning til mennesker med senfølger;;0.0;-0.1;0.1;0.2
+157540;Ansøgningspulje til styrkelse af ambulante forløb til voldsudsatte voksne;Reservationsbev.;0.0;0.0;0.0;0.0
+157541;Tidlig indgriben ved risiko for hjemløshed eller tilbagefald;Reservationsbev.;10.4;8.7;8.7;0.0
+157542;Viden og formidling om tolkning til grønlændere i Danmark;Reservationsbev.;1.5;1.5;1.5;0.0
+157543;Styrket indsats til de mest udsatte borgere med stofmisbrug;Reservationsbev.;0.0;0.0;0.1;0.1
+157552;It-understøttelse af socialt frikort;Reservationsbev.;2.1;2.1;2.1;0.0
+157554;Øget kompetenceudvikling i socialpsykiatrien samt støtte i eget hjem efter udskrivelse af;;0.0;-0.4;0.3;0.7
+157559;Forsøgsordning med etablering af fleksible pladser;Reservationsbev.;0.0;0.0;0.0;0.0
+157560;Bedre psykiatri på voksenområdet;Reservationsbev.;0.0;-0.4;0.1;0.5
+157563;Styrket indsats over for personer udsat for seksuelle overgreb;Reservationsbev.;46.8;46.8;46.8;0.0
+157564;Center for selvmordsforskning;Reservationsbev.;4.6;4.6;4.6;0.0
+157566;Rådet for Socialt Udsatte;Driftsbev.;8.0;7.8;7.8;0.0
+157567;Udsatte borgere med grønlandsk baggrund;Reservationsbev.;2.0;2.0;2.0;0.0
+157568;De Grønlandske Huse;Reservationsbev.;16.0;14.5;16.5;2.0
+157569;KFUK’s Sociale Arbejde;Reservationsbev.;26.0;26.0;26.0;0.0
+157573;Driftsstøtte til organisationer mv. vedr. udsatte voksne;Reservationsbev.;169.4;166.6;167.2;0.6
+157577;Partnerskab om udsatte grønlændere og bedre misbrugsbehandlingsmetoder;Reservationsbev.;0.0;-1.8;0.1;1.9
+157578;Sociale viceværter til understøttelse af kommunal boliganvisning af mennesker i hjemløshed;;6.8;6.8;6.8;0.0
+157579;Socialpsykiatrien;Reservationsbev.;85.4;22.0;22.0;0.0
+157580;Værdighedsreform;Reservationsbev.;42.5;42.0;42.0;0.0
+161101;Departementet;Driftsbev.;332.4;342.5;367.7;25.2
+161111;Sundhedsstyrelsen;Driftsbev.;211.4;199.6;322.4;122.8
+161112;Styrelsen for Patientsikkerhed;Driftsbev.;146.7;150.4;295.6;145.2
+161116;Lægemiddelstyrelsen (Statsvirksomhed);;75.0;61.4;662.1;600.7
+161117;Sundhedsdatastyrelsen;Driftsbev.;450.4;437.6;581.9;144.3
+161118;Styrelsen for Patientklager;Driftsbev.;36.1;35.4;244.2;208.8
+161120;Udvidelse af godtgørelsesordningen for andenhåndseksponerede asbestofre;Reservationsbev.;3.5;0.3;0.3;0.0
+161123;Erstatning til andenhåndseksponerede asbestofre;Reservationsbev.;0.9;2.7;2.7;0.0
+161126;Erstatninger vedrørende lægemiddelskader;Lovbunden;59.3;64.6;64.6;0.0
+161127;Lægemiddelskadeerstatningsordningen, drift af;Driftsbev.;18.0;29.3;29.3;0.0
+161137;Nationalt Genom Center;Driftsbev.;127.5;105.5;167.4;61.9
+161140;Nationalt Center for Etik;Driftsbev.;16.4;15.7;50.9;35.2
+161152;Medlemsbidrag til Verdenssundhedsorganisationen;Lovbunden;22.6;22.6;22.6;0.0
+161155;ICARS;Reservationsbev.;53.2;53.2;53.2;0.0
+161161;Dansk Sundhedstjeneste for Sydslesvig;;34.6;34.6;34.6;0.0
+161165;Benchmarkingenheden;Driftsbev.;7.9;7.1;7.5;0.4
+161166;VIVE - Det Nationale Forsknings- og Analysecenter for Velfærd;Driftsbev.;77.2;79.8;217.4;137.6
+161168;Partistøtte;Lovbunden;137.3;136.6;136.6;0.0
+161170;Kommunal borgerrådgivning;Reservationsbev.;35.0;21.5;21.5;0.0
+161171;Informations- og uddannelsesaktiviteter for patientrådgivere;Reservationsbev.;0.4;0.3;0.3;0.0
+162102;Sundhedsfremme og sygdomsforebyggelse;Reservationsbev.;96.6;96.2;96.2;0.0
+162104;Pilotprojekt om begrænsning af risiko og frygt for voldtægter og vold mod kvinder mv. i;;5.1;4.9;4.9;0.0
+162114;Pilotprojekt vedrørende mobilt stofindtagelsesrum;Reservationsbev.;17.8;17.8;17.8;0.0
+162119;Rygestop i kommuner;Reservationsbev.;14.4;14.3;14.3;0.0
+162120;Pulje målrettet antibiotikaforbrug og resistens samt forebyggelse af infektioner i primær- og;;0.0;-0.1;-0.1;0.0
+162121;Børnevaccinationsprogrammet;Lovbunden;223.3;221.7;221.7;0.0
+162123;Tilskud til influenzavaccination;Lovbunden;155.8;137.2;137.2;0.0
+162124;Videreførelse af partnerskaber om mental sundhed på arbejdspladsen;Reservationsbev.;2.2;2.2;2.2;0.0
+162125;Pandemigaranti mod pandemisk influenza;Reservationsbev.;50.0;40.0;40.0;0.0
+162126;Styrket indsats på området for test og behandling af sexsygdomme;Reservationsbev.;4.0;4.0;4.0;0.0
+162131;Pulje til fremme af seksuel og reproduktiv sundhed ift. udsatte grupper, etniske minoriteter og;;17.5;17.4;17.4;0.0
+162134;Naloxon - overdosisbehandling;Reservationsbev.;5.1;5.1;5.1;0.0
+162139;Tilskud til Center for Sundt Liv og Trivsel;Reservationsbev.;10.5;10.5;10.5;0.0
+162142;Supplerende rådgivning af personer med kønsidentitetsforhold;Reservationsbev.;0.3;0.3;0.3;0.0
+162146;Forebyggelse af astma hos børn;Reservationsbev.;6.9;6.9;6.9;0.0
+162150;Tilskud til udvidet vejledning af astmapatienter;Reservationsbev.;4.3;3.7;3.7;0.0
+162154;Tilskud til Julemærkehjem;Reservationsbev.;3.9;3.9;3.9;0.0
+162163;Behandling med lægeordineret heroin;Reservationsbev.;97.0;85.1;85.1;0.0
+162166;"Initiativer på narkotikaområdet, hvor ""Københavner-modellen"" anvendes";Reservationsbev.;4.7;4.7;4.7;0.0
+162170;Nationalt Kompetencecenter;Reservationsbev.;3.5;3.5;3.5;0.0
+162175;Tilskud til Livslinien;Reservationsbev.;14.9;14.9;14.9;0.0
+162178;Styrket indsats for gravide kvinder med et misbrug;Reservationsbev.;1.3;0.0;0.0;0.0
+162181;National strategi for hepatitis C i udsatte grupper;Reservationsbev.;0.0;1.3;1.3;0.0
+162182;Etablering af Ungdomsenheder for seksuel sundhed og trivsel;Reservationsbev.;0.0;-0.7;-0.7;0.0
+162183;Tilskud til Sorglinjen;Reservationsbev.;2.7;2.7;2.7;0.0
+162184;Tilskud til Forum for Mænds Sundhed;Reservationsbev.;2.0;2.0;2.0;0.0
+162188;Informations- og rådgivningsindsats om abstinensbehandling;Reservationsbev.;3.9;3.9;3.9;0.0
+162190;Udlevering af sterilt injektionsudstyr;Reservationsbev.;3.0;3.0;3.0;0.0
+162191;Diverse mindre tilskud på beredskabsområdet;Reservationsbev.;0.5;0.5;0.5;0.0
+163101;Vurdering af uddannelser samt afholdelse af nødvendige prøver og kurser for udenlandsk;;6.1;6.9;6.9;0.0
+163103;Videreuddannelse af medicinsk personale;Reservationsbev.;102.8;105.1;105.1;0.0
+163106;Understøttelse af job til herværende udenlandske sygeplejersker;Reservationsbev.;10.0;0.0;0.0;0.0
+163301;Opgaver vedrørende Statens Institut for Folkesundhed;Reservationsbev.;12.7;12.7;12.7;0.0
+163305;Analyse- og oplysningsvirksomhed;Reservationsbev.;2.5;2.0;2.0;0.0
+163307;Forskning i almen praksis;Lovbunden;9.3;9.2;9.2;0.0
+163316;Nationalt Videnscenter for Demens;Reservationsbev.;16.4;16.3;16.3;0.0
+163317;Kvalitet i Almen Praksis (Kiap);Reservationsbev.;3.9;3.9;3.9;0.0
+163331;IARC;Lovbunden;6.7;5.7;5.7;0.0
+163335;Historisk udredning vedr. Grønland og Danmark;Reservationsbev.;2.0;1.8;1.8;0.0
+163350;Tilskud til Region Hovedstaden;Reservationsbev.;35.8;35.8;35.8;0.0
+163355;Tilskud til forskningsopgaver;Reservationsbev.;71.0;71.0;71.0;0.0
+163356;Tilskud til Syddansk Universitet vedr. Nordisk Cochrane Centre;Reservationsbev.;9.2;9.2;9.2;0.0
+163360;Videnscenter for Rehabilitering og Palliation;Reservationsbev.;23.7;23.7;23.7;0.0
+163361;Videnscenter for seksuelt misbrugte børn;Reservationsbev.;2.3;2.3;2.3;0.0
+163362;Tilskud til Nationalt Videnscenter for Hovedpine;Reservationsbev.;2.2;2.2;2.2;0.0
+163365;Nationalt Center for Autoimmune Sygdomme;Reservationsbev.;3.8;3.8;3.8;0.0
+163366;Forskningsprojekt til at styrke behandlingen af patienter med lavt stofskifte, herunder behandling;;0.0;-0.4;-0.4;0.0
+163375;Center for overvægt;Reservationsbev.;2.5;2.5;2.5;0.0
+163501;Statens Serum Institut (Statsvirksomhed);;372.4;362.9;1714.2;1351.3
+164301;Sygesikring af søfarende;Lovbunden;0.0;-7.4;13.5;20.9
+164303;Sygesikring i øvrigt;Lovbunden;391.1;440.5;565.8;125.3
+164304;International begravelseshjælp;Lovbunden;0.1;0.3;0.3;0.0
+164501;Apotekervæsenets udligningsordning, bidrag;Lovbunden;-324.5;-358.4;0.0;358.4
+164503;Apotekervæsenets udligningsordning, tilskud og erstatninger;Lovbunden;324.5;342.6;342.6;0.0
+165102;SMILfonden;Reservationsbev.;2.0;2.0;2.0;0.0
+165105;Pulje til NSF-patienter;Reservationsbev.;0.0;0.0;0.0;0.0
+165106;Forgiftningsrådgivning;Reservationsbev.;11.2;11.2;11.2;0.0
+165107;Indsatser på epilepsiområdet i regi af Epilepsihospitalet Filadelfia;Reservationsbev.;0.0;-0.4;-0.4;0.0
+165109;Privat patientrådgivning;Reservationsbev.;19.6;19.3;19.3;0.0
+165112;Tilskud til Dansk Center for Hjernerystelse;Reservationsbev.;2.2;2.2;2.2;0.0
+165113;Tilskud til Danske Patienter;Reservationsbev.;5.9;5.9;5.9;0.0
+165116;Rehabiliteringstilbud for parkinsonpatienter;Reservationsbev.;14.1;14.1;14.1;0.0
+165117;Diverse tilskud;Reservationsbev.;5.7;5.7;5.7;0.0
+165121;Transplantationsvirksomhed mv.;Lovbunden;7.4;4.7;4.7;0.0
+165123;Midler til opgradering af rednings- og ambulancebåden 'Rescue LÍV';Reservationsbev.;1.9;1.9;1.9;0.0
+165124;Specialiseret behandlingstilbud målrettet fysisk sårede veteraner;Reservationsbev.;5.8;5.8;5.8;0.0
+165125;Styrket akutindsats i hele landet;Reservationsbev.;144.6;144.6;144.6;0.0
+165126;Analysecenter for cyber- og informationssikkerhed i sundhedssektoren (SAC);Reservationsbev.;6.6;5.8;5.8;0.0
+165128;Tilskud til Danske Hospitalsklovne;Reservationsbev.;1.5;1.5;1.5;0.0
+165131;National diabeteshandlingsplan;Reservationsbev.;0.0;-0.8;-0.8;0.0
+165138;Patientsikker Kommune;Reservationsbev.;2.9;2.9;2.9;0.0
+165141;Forskellige tilskud;Lovbunden;1.0;0.0;0.0;0.0
+165142;Pulje til pilotprojekt vedr. lungekræftscanning;Reservationsbev.;8.3;8.1;8.1;0.0
+165143;Pulje til produktivitetsfremmende omlægninger på kræftområdet til etablering og drift af;;2.3;2.0;2.0;0.0
+165147;"Pulje til ""Tag Stilling""-partnerskab";Reservationsbev.;0.4;0.4;0.4;0.0
+165150;Rådgivningsindsats om endometriose;Reservationsbev.;0.5;0.5;0.5;0.0
+165151;Tilskud til private sygehuse mv.;;9.2;9.2;9.2;0.0
+165152;Nationalt organdonationscenter;Reservationsbev.;9.3;8.8;8.8;0.0
+165153;Tilskud til forebyggelse og behandling af ludomani;Reservationsbev.;49.3;47.2;47.2;0.0
+165154;Styrket indsats i forhold til sclerose/national helhedsplan for sclerose;Reservationsbev.;1.2;1.2;1.2;0.0
+165155;Centre for voldtægts- og voldsofre;Reservationsbev.;5.2;5.2;5.2;0.0
+165157;Eftersyn af stofskifteområdet og større viden om behandling af patienter med lavt stofskifte;;0.0;-0.7;-0.7;0.0
+165161;Højt specialiseret behandling i udlandet;Lovbunden;54.1;62.9;62.9;0.0
+165165;Tilskud til udbygning af registret for knoglemarvsdonorer;Reservationsbev.;7.9;7.9;7.9;0.0
+165168;Styrket rehabiliteringsindsats for ALS-patienter;Reservationsbev.;1.0;1.0;1.0;0.0
+165173;Etableringen af en national rammeaftale på genoptræningsområdet;Reservationsbev.;5.9;5.6;5.6;0.0
+165174;Statsligt resultatafhængigt tilskud til regionernes sundhedsvæsen;Reservationsbev.;1723.9;1723.9;1723.9;0.0
+165176;Regionale centre for voldtægtsofre;Reservationsbev.;0.0;-0.4;-0.4;0.0
+165179;Sjældne sygdomme, herunder cystisk fibrose;Reservationsbev.;10.4;10.4;10.4;0.0
+165187;Pulje til læge- og sundhedshuse;Reservationsbev.;0.0;-1.0;-1.0;0.0
+165188;Kompliceret sorg;Reservationsbev.;2.1;2.1;2.1;0.0
+165193;Auditiv indsats (AVT-programmet) til børn, der er CI-opererede, og børn med dobbeltsidig;;0.0;-1.3;-1.3;0.0
+165195;Bistand til Grønlands Sundhedsvæsen;Reservationsbev.;35.0;35.0;35.0;0.0
+165310;Opprioritering af psykiatrien;Reservationsbev.;39.0;20.7;20.7;0.0
+165311;Diverse mindre tilskud på psykiatriområdet;Reservationsbev.;18.0;10.8;10.8;0.0
+165319;Pulje til afprøvning af en fremskudt regional funktion i børne- og ungdomspsykiatrien;;6.4;5.8;5.8;0.0
+165322;Styrket indsats for mennesker med spiseforstyrrelser og selvskade;Reservationsbev.;13.8;13.7;13.7;0.0
+165324;Styrket støtte til pårørende til mennesker med psykiske lidelser (Pårørendeindsats);;5.6;5.6;5.6;0.0
+165325;Håb i Psykiatrien;Reservationsbev.;2.0;2.0;2.0;0.0
+165326;DepressionsForeningen;Reservationsbev.;0.5;0.5;0.5;0.0
+165330;Akut psykiatrisk udrykningstjeneste;Reservationsbev.;0.0;-0.1;-0.1;0.0
+165331;BED/Spiseforstyrrelser;Reservationsbev.;9.9;5.4;5.4;0.0
+165333;Lær at tackle angst og depression;Reservationsbev.;2.0;2.0;2.0;0.0
+165337;Udbredelse af headspace;Reservationsbev.;40.0;40.0;40.0;0.0
+165338;Kompetencecenter for børn som pårørende til mennesker med psykiske lidelser;Reservationsbev.;3.0;3.0;3.0;0.0
+165339;Mere viden om behandling med elektrochok (ETC);Reservationsbev.;0.0;0.0;0.0;0.0
+165346;Styrket selvmordsforebyggende indsats;Reservationsbev.;8.2;7.9;7.9;0.0
+165347;Styrket rådgivningskapacitet i Psykiatrifonden;Reservationsbev.;0.9;0.9;0.9;0.0
+165348;Center for Kunst og Mental Sundhed;Reservationsbev.;2.0;2.0;2.0;0.0
+165349;Udbredelse af botilbudsteams;Reservationsbev.;0.0;-1.3;-1.3;0.0
+165350;ABC for Mental Sundhed;Reservationsbev.;3.2;3.2;3.2;0.0
+165351;Center for Digital Psykiatri;Reservationsbev.;20.0;20.0;20.0;0.0
+165352;Projekt UNIK;Reservationsbev.;3.3;3.3;3.3;0.0
+165403;Lukashusets Børne- og Ungehospice;Reservationsbev.;5.9;5.9;5.9;0.0
+165405;Palliativ indsats til børn;Reservationsbev.;12.5;12.5;12.5;0.0
+165406;Korsør Hospice;Reservationsbev.;0.0;0.0;0.0;0.0
+165501;Tilskud til MedCoM, Sundhedsportalen og Institut for Kvalitet og Akkreditering i;;124.8;117.0;117.0;0.0
+165502;Pulje til Strategi for digital sundhed 2018-2022;Reservationsbev.;0.0;-0.2;-0.2;0.0
+165504;Digital understøttelse af vaccinationsindsatsen;Reservationsbev.;0.0;-4.0;-4.0;0.0
+165505;Fremme, udvikling og ibrugtagning af ATMP'er;Reservationsbev.;3.5;3.5;3.5;0.0
+165506;Pulje til digitale kompetencer i sundhedsvæsnet;Reservationsbev.;1.0;0.5;0.5;0.0
+165507;Bedre brug af data til kvalitetsudvikling af indsatser i det nære sundhedsvæsen;Reservationsbev.;19.2;19.2;19.2;0.0
+165508;Vision om mere behandling i eget hjem med digitale løsninger;Reservationsbev.;1.0;1.0;1.0;0.0
+165510;Modernisering af Sundhed.dk;Reservationsbev.;26.0;26.0;26.0;0.0
+165511;Implementering af digital løsning til graviditetsforløb;Reservationsbev.;5.7;5.5;5.5;0.0
+166556;"Ernæringsinitiativ i regi af ""I sikre hænder""";Reservationsbev.;0.0;0.0;0.0;0.0
+166562;I Sikre Hænder;Reservationsbev.;0.0;-0.1;-0.1;0.0
+166607;"Udbredelse af ""I sikre hænder""";Reservationsbev.;0.0;-0.1;-0.1;0.0
+167104;Tilskud til færgedrift;;2.4;2.4;2.4;0.0
+167105;Tilskud til nedsættelse af færgetakster for passagerbefordring til og fra visse øer;Reservationsbev.;173.4;173.4;173.4;0.0
+167106;Kommunale og regionale lønningsnævn og Det Kommunale og Regionale Løndatakontor;;15.2;15.2;15.2;0.0
+167108;Statstilskud til regionerne;Lovbunden;126802.2;126802.2;126802.2;0.0
+167109;Kommunerne;Lovbunden;78298.1;77315.5;80290.0;2974.5
+167110;Særtilskud til kommunerne;Lovbunden;14466.2;14349.3;14349.3;0.0
+167112;Fordeling af skattenedslag som følge af personskattelovens skatteloft;Lovbunden;-290.5;-321.3;0.0;321.3
+167114;Refusion af kommunernes og regionernes udgifter til merværdiafgift;Lovbunden;32725.1;32815.7;32815.7;0.0
+169118;Regional 1-årig ulighedspulje;;172.0;172.0;172.0;0.0
+169160;Fremtidens sygehusstruktur;Reservationsbev.;2049.0;2524.8;2524.8;0.0
+169161;Regulering af kommunal medfinansiering;Reservationsbev.;124.2;-3374.6;-3374.6;0.0
+169164;Kompensation af regionernes covid-19-udgifter;;211.7;210.6;210.6;0.0
+169165;Nærhospitaler til behandling tættere på patientens hjem;Reservationsbev.;57.7;60.4;60.4;0.0
+169167;Donation af medicinske udstyr, lægemidler og værnemidler mv. til Ukraine og nabolande;;0.0;0.1;0.1;0.0
+169168;Gratis tandundersøgelse og -behandling for gruppen 18-21-årige;Reservationsbev.;65.7;60.2;60.2;0.0
+169170;Drift af vacciner.dk;Reservationsbev.;0.0;0.0;0.0;0.0
+169171;Tilskud til vacciner.dk;Reservationsbev.;9.5;9.5;9.5;0.0
+171101;Departementet;Driftsbev.;194.8;195.2;202.5;7.3
+171102;Medlemsbidrag til Den Internationale Arbejdsorganisation;Lovbunden;18.0;17.0;17.0;0.0
+171103;Beskæftigelsespolitisk forsøgs- og udredningsvirksomhed mv.;;15.2;6.6;6.6;0.0
+171109;Udlån af tjenestemænd mv.;Driftsbev.;0.0;0.0;0.0;0.0
+171911;Arbejdsretten;Driftsbev.;8.6;8.6;9.2;0.6
+171921;Forligsinstitutionen;Driftsbev.;5.6;6.5;6.5;0.0
+171932;Tilskud til Lønmodtagernes Garantifond;Lovbunden;164.1;163.9;163.9;0.0
+171933;Administration ved udbetaling af tilgodehavende feriemidler mv.;Reservationsbev.;3.5;0.0;0.0;0.0
+172101;Arbejdstilsynet;Driftsbev.;630.9;625.9;640.9;15.0
+172102;Det Nationale Forskningscenter for Arbejdsmiljø (Statsvirksomhed);;86.4;89.2;168.5;79.3
+172104;Gebyrer for lovbundne virksomhedsbesøg samt administrative bøder;;-27.9;-23.7;1.5;25.2
+172105;Forskning og forsøg på arbejdsmiljøområdet;Reservationsbev.;13.1;9.9;9.9;0.0
+172106;Arbejdsmarkedets Erhvervssikring;Driftsbev.;9.4;9.4;9.4;0.0
+172108;Arbejdsmiljøforskningsfond;Reservationsbev.;47.1;46.7;50.6;3.9
+172110;Arbejdsmiljøindsats i kommuner og regioner;Reservationsbev.;83.0;81.6;81.6;0.0
+172113;Tilskud vedrørende arbejdsmiljø;Lovbunden;2.0;2.1;4.2;2.1
+172122;Statens bidrag til arbejdsmarkedets parters arbejdsmiljøindsats;Lovbunden;10.9;8.9;8.9;0.0
+172131;Arbejdsmiljø i Grønland;;0.8;0.8;0.8;0.0
+172201;Partsindsatsen, jf. § 68 i arbejdsmiljøloven;Lovbunden;-92.7;-96.7;-4.0;92.7
+172212;Sekretariat for Arbejdsmiljørådet;Driftsbev.;2.6;0.1;0.1;0.0
+172213;Udvikling og forsøg i regi af Arbejdsmiljørådet;Reservationsbev.;3.9;3.9;3.9;0.0
+172220;Branchefællesskaber for arbejdsmiljø;Reservationsbev.;151.9;152.0;152.0;0.0
+172311;Erstatning mv. til statens tjenestemænd og arbejdere m.fl.;Lovbunden;16.8;3.3;266.1;262.8
+172312;Forskellige erstatninger mv.;Lovbunden;20.4;39.1;39.1;0.0
+172313;Skadelidte værnepligtige m.fl.;Lovbunden;4.7;12.8;17.6;4.8
+172315;Administrative bøder ved manglende tegning af arbejdsskadeforsikring mv.;;-1.0;-0.9;0.0;0.9
+172322;Tilskadekomne grønlandske søfolk, fiskere, fangere og fåreavlere;Lovbunden;1.7;2.1;2.4;0.3
+172331;Besættelsestidens ofre;Lovbunden;42.1;37.7;37.7;0.0
+172332;Hædersgaver;Lovbunden;8.6;8.8;8.8;0.0
+172341;Uddannelsesgodtgørelse;Lovbunden;37.6;21.5;21.5;0.0
+173103;Gebyrer for inddrivelse af dagpengegodtgørelse hos arbejdsgivere;;0.0;0.0;0.0;0.0
+173108;Styrket kontrol med sociale ydelser på udlandsområdet i Den Fælles Dataenhed i Udbetaling;;6.6;7.4;7.4;0.0
+173109;Administration af forsikringsordninger;Reservationsbev.;16.6;18.1;25.4;7.3
+173118;Ekstra udbetalinger til borgere;Lovbunden;0.0;0.2;0.2;0.0
+173120;Obligatorisk pensionsordning for modtagere af ledighedsafhængige indkomstoverførsler;;495.1;466.0;466.0;0.0
+173121;Obligatorisk pensionsordning for modtagere af øvrige indkomstoverførsler;Lovbunden;2306.2;2247.3;2247.3;0.0
+173124;ATP-bidrag for modtagere af dagpenge;Lovbunden;124.5;138.8;406.5;267.7
+173128;ATP-bidrag for modtagere af kontanthjælp og uddannelseshjælp;Lovbunden;59.8;50.7;50.7;0.0
+173129;ATP-bidrag for modtagere af sygedagpenge;Lovbunden;93.3;68.0;155.0;87.0
+173132;ATP-bidrag for modtagere af barselsdagpenge;Lovbunden;89.0;60.7;91.3;30.6
+173134;ATP-bidrag for modtagere af ressourceforløbsydelse under ressourceforløb;Lovbunden;35.4;35.0;35.0;0.0
+173135;ATP-bidrag for modtagere af ressourceforløbsydelse under jobafklaringsforløb;Lovbunden;9.8;20.2;46.4;26.2
+173137;ATP-bidrag for modtagere af revaliderings- og ledighedsydelse;Lovbunden;38.2;38.8;38.8;0.0
+173138;ATP-bidrag for modtagere af delpension;Lovbunden;0.1;0.0;0.0;0.0
+173139;ATP-bidrag for personer i fleksjob;Lovbunden;226.8;218.4;218.4;0.0
+173141;Berigtigelser vedrørende refusion af kommunale udgifter;Lovbunden;53.2;53.2;53.2;0.0
+173151;Medlemsbidrag fra arbejdsløshedskasser;;-10436.0;-10244.8;964.0;11208.8
+173155;Forsikringsordninger vedrørende dagpenge ved sygdom;;-582.5;-611.0;7.8;618.8
+173201;Dagpenge ved arbejdsløshed;Lovbunden;6317.0;6785.1;17806.3;11021.2
+173202;Feriedagpenge;Lovbunden;462.3;596.4;596.4;0.0
+173203;Lån til uddannelsesløft;Lovbunden;0.0;-0.7;3.1;3.8
+173204;Forrentning af lån til uddannelsesløft;Lovbunden;0.0;0.1;0.3;0.2
+173205;Tab på lån til uddannelsesløft;Lovbunden;0.1;0.2;0.2;0.0
+173502;Tilbagebetalinger;;-2.2;-3.4;0.0;3.4
+173511;Kontant- og uddannelseshjælp;Lovbunden;2552.9;2344.5;2344.5;0.0
+173512;Selvforsørgelses- og hjemrejseydelse og overgangsydelse;Lovbunden;261.3;221.5;221.5;0.0
+173520;Særlig støtte til modtagere af kontanthjælp m.fl.;Lovbunden;38.9;34.0;120.5;86.5
+173522;Ressourceforløbsydelse;Lovbunden;1395.7;1411.1;1411.1;0.0
+173523;Revalideringsydelse mv.;Lovbunden;57.0;51.0;51.0;0.0
+173524;Forrevalidering på kontant- og udd.hjælp;Lovbunden;1.5;0.6;0.6;0.0
+173701;Dagpenge ved barsel;Lovbunden;12897.0;13341.7;13342.3;0.6
+173711;Orlov til pasning af syge børn;Lovbunden;105.7;105.3;105.3;0.0
+173811;Dagpenge ved sygdom;Lovbunden;5913.7;6000.9;6037.7;36.8
+174101;Styrelsen for Arbejdsmarked og Rekruttering;Driftsbev.;308.2;318.2;330.7;12.5
+174110;Udbetaling Danmark;Reservationsbev.;148.8;144.3;144.3;0.0
+174112;Beskæftigelsesrettede aktiviteter;Reservationsbev.;4.7;4.1;4.1;0.0
+174132;Anvendelse af oplysninger fra Indkomstregister og digitalisering af tilsynet;Reservationsbev.;0.6;0.4;0.4;0.0
+174141;Renter;;-20.5;-13.8;0.1;13.9
+174604;Refusion af driftsudgifter og mentorudgifter ved ressourceforløb og jobafklaringsforløb;;167.7;176.7;176.7;0.0
+174608;Uddannelsesløft med ret til en erhvervsuddannelse;Lovbunden;88.8;18.8;18.8;0.0
+174614;Indsats ved større afskedigelser;Reservationsbev.;6.5;-2.6;-2.6;0.0
+174618;Refusion af hjælpemidler mv. til ledige og beskæftigede;Lovbunden;64.4;61.5;61.5;0.0
+174621;Refusion af driftsudgifter ved aktivering af 15-17 årige;Lovbunden;15.2;24.8;24.8;0.0
+174630;Styrket indsats for ledige ordblinde og læse- og skrivesvage;Reservationsbev.;10.4;7.9;7.9;0.0
+174632;Befordringsgodtgørelse;Lovbunden;8.4;6.0;11.8;5.8
+174641;Uddannelsesløft;Reservationsbev.;142.8;120.2;120.2;0.0
+174643;Styrket indsats for ledige;Reservationsbev.;20.0;18.8;18.8;0.0
+174645;Opkvalificeringsinitiativer;Reservationsbev.;3.4;0.7;0.7;0.0
+174646;Styrket opkvalificering af ledige;Reservationsbev.;0.0;-0.4;-0.4;0.0
+174653;Løntilskud til arbejdsgivere ved uddannelsesaftaler for ledige og beskæftigede voksenlærlinge;;497.4;548.3;548.3;0.0
+174664;Kontanthjælpsmodtagere mv. på langvarig offentlig forsørgelse;Reservationsbev.;0.0;-7.3;-7.3;0.0
+174666;Udvikling af indsatsen for sygemeldte;Reservationsbev.;18.0;17.9;17.9;0.0
+174670;Tværgående aktiviteter mellem stat, kommuner og andre aktører;Reservationsbev.;5.0;5.0;5.0;0.0
+174673;Tværgående it-understøtning i beskæftigelsesindsatsen;Driftsbev.;151.4;169.5;172.0;2.5
+174674;Jobrotation;Lovbunden;35.9;20.7;20.7;0.0
+174701;Løntilskud ved ansættelse af forsikrede ledige;Lovbunden;58.2;36.0;36.0;0.0
+174702;Løntilskud ved ansættelse af kontant- og uddannelseshjælpsmodtagere m.fl.;Lovbunden;24.8;21.7;21.7;0.0
+174711;Løntilskud ved ansættelse af revalidender m.fl.;Lovbunden;3.3;1.2;1.2;0.0
+174920;Særlige indsatser for udsatte grupper og personer med handicap;Reservationsbev.;3.0;2.9;2.9;0.0
+174921;Følgeordninger til børns deltagelse i fritidsaktiviteter;Reservationsbev.;6.1;5.9;5.9;0.0
+175103;Fonden for Forebyggelse og Fastholdelse;Reservationsbev.;0.0;0.0;0.0;0.0
+175104;Sporskifte;Reservationsbev.;6.8;7.4;7.4;0.0
+175111;Cabi;Reservationsbev.;20.0;20.0;20.0;0.0
+175113;Forebyggende tværgående aktiviteter;Reservationsbev.;14.1;12.2;12.2;0.0
+175406;Løntilskud til førtidspensionister;Lovbunden;54.4;53.4;53.4;0.0
+175411;Personlig assistance til personer med handicap;Lovbunden;288.5;284.5;284.5;0.0
+175421;Seniorjob;Lovbunden;85.1;52.2;52.2;0.0
+175422;Afløb på servicejob;Lovbunden;0.4;0.2;0.2;0.0
+175430;Hjælp til personer uden ret til fuld førtidspension;Lovbunden;69.5;67.9;67.9;0.0
+175431;Hjælp til personer uden ret til social pension mv.;Lovbunden;24.2;16.6;16.6;0.0
+175432;Forsørgelse af danske statsborgere i udlandet;Lovbunden;1.2;1.1;1.1;0.0
+175435;Delpension;Lovbunden;3.8;1.6;1.6;0.0
+175441;Ikke hævet feriegodtgørelse;Lovbunden;0.0;0.0;0.0;0.0
+175443;Inddrivelse af gæld via Udbetaling Danmark;;0.0;0.0;0.0;0.0
+175501;Efterløn;Lovbunden;5547.6;5769.5;5769.5;0.0
+175602;Ledighedsydelse;Lovbunden;645.8;661.5;661.5;0.0
+175604;Fleksjob;Lovbunden;6834.3;6884.3;6884.3;0.0
+175605;Fleksbidrag til kommunen;Lovbunden;2920.7;2812.0;2812.0;0.0
+175611;Fleksydelse;Lovbunden;118.9;155.2;282.7;127.5
+175911;Arbejdsmarkedstiltag for personer med handicap;Reservationsbev.;53.6;53.5;53.5;0.0
+175919;Nedbringelse af sygefravær på offentlige arbejdspladser;Reservationsbev.;0.0;-0.3;-0.3;0.0
+175921;Forebyggende indsatser for udsatte grupper og personer med handicap;Reservationsbev.;82.9;81.5;81.5;0.0
+175922;Udbredelse af virksomheders sociale ansvar;Reservationsbev.;2.2;2.2;2.2;0.0
+175924;Personer med handicap i job;Reservationsbev.;1.7;1.5;1.5;0.0
+175925;Beskæftigelseskonsulenter i Veterancentret;Reservationsbev.;0.0;-0.3;-0.3;0.0
+175927;Tilskud til Headspace Danmark;Reservationsbev.;3.0;3.0;3.0;0.0
+175931;Seniorer på arbejdsmarkedet;Reservationsbev.;7.5;7.4;7.4;0.0
+176101;Ordinært børnetilskud;Lovbunden;1226.0;1209.6;1211.8;2.2
+176102;Ekstra børnetilskud;Lovbunden;860.8;846.8;846.8;0.0
+176103;Særligt børnetilskud;Lovbunden;410.0;440.6;440.6;0.0
+176104;Tilskud til særlige grupper af børn;Lovbunden;79.3;68.2;68.2;0.0
+176105;Forskudsvis udbetaling af børnebidrag mv.;Lovbunden;527.2;-109.9;1846.5;1956.4
+176106;Forsørgelse efter lov om aktiv socialpolitik;Lovbunden;1.3;1.3;1.3;0.0
+176108;Det midlertidige børnetilskud;Lovbunden;0.0;0.0;0.0;0.0
+176109;Fritidstillæg;Lovbunden;37.7;18.4;18.4;0.0
+176201;Boligydelser til pensionister;Lovbunden;8884.4;8877.5;8895.3;17.8
+176202;Boligsikring;Lovbunden;3142.3;2889.6;2892.4;2.8
+176203;Støtte til betaling af beboerindskud;Lovbunden;177.0;159.6;159.8;0.2
+176204;Tab på garantier for flygtninges fraflytningsudgifter mv.;Lovbunden;74.0;40.6;40.6;0.0
+176205;Afdrag, afskrivninger og genvundne afskrivninger for boligydelseslån, boligsikringslån og;;-289.3;-258.3;52.0;310.3
+176206;Renteindtægter af boligydelseslån, boligsikringslån og beboerindskudslån;Lovbunden;-18.0;-36.8;0.0;36.8
+176301;Sygebehandling, medicin mv.;Lovbunden;84.8;89.1;89.1;0.0
+176302;Flytning og hjælp i enkelttilfælde;Lovbunden;58.9;48.1;48.1;0.0
+176303;Efterlevelseshjælp;Lovbunden;2.3;1.7;1.7;0.0
+176304;Tilskud til hel eller delvis dækning af rejseudgifter til, fra og i Grønland;Reservationsbev.;0.6;0.4;0.4;0.0
+176401;Folkepension;Lovbunden;171188.8;168971.9;168972.2;0.3
+176402;Personlige tillæg til pensionister;Lovbunden;542.1;558.5;558.5;0.0
+176403;Varmetillæg;Lovbunden;251.2;206.5;206.5;0.0
+176405;Førtidspension;Lovbunden;12497.5;12527.0;12527.0;0.0
+176407;ATP-bidrag for førtidspensionister;Lovbunden;552.2;545.2;545.2;0.0
+176408;Supplerende arbejdsmarkedspension for førtidspensionister;Lovbunden;665.5;660.8;660.8;0.0
+176410;Førtidspension med variabel medfinansiering;Lovbunden;6239.7;6277.0;30383.9;24106.9
+176411;Mediecheck;Lovbunden;519.5;477.9;477.9;0.0
+176412;Seniorpræmie;Lovbunden;665.7;751.2;751.2;0.0
+176413;Seniorpension;Lovbunden;1546.5;1400.5;6482.5;5082.0
+176414;ATP-bidrag for seniorpensionister;Lovbunden;76.3;71.4;71.4;0.0
+176415;Supplerende arbejdsmarkedspension for seniorpensionister;Lovbunden;103.0;94.9;94.9;0.0
+176416;Tidlig pension;Lovbunden;2094.7;1839.2;1839.2;0.0
+176417;ATP-bidrag for modtagere af tidlig pension;Lovbunden;31.5;26.9;26.9;0.0
+181101;Departementet;Driftsbev.;63.8;63.5;63.5;0.0
+181102;Data, statistik og analyser på ældreområdet;Driftsbev.;13.7;10.7;10.7;0.0
+181111;Administration af ældreområdet;Driftsbev.;83.3;70.8;74.0;3.2
+182124;Ansøgningspulje til bedre rammer for socialt udsatte ældre på plejehjem;Reservationsbev.;20.5;20.5;20.5;0.0
+182132;Modvirke ensomhed og funktionstab hos ældre borgere;Reservationsbev.;0.0;0.0;0.0;0.0
+182135;Nedbringelse af sygefravær i ældreplejen;Reservationsbev.;0.0;-0.2;0.0;0.2
+182137;Ældrevenlige byer;Reservationsbev.;11.2;1.7;2.1;0.4
+182138;Forsøg med selvvisitation i ældreplejen;Reservationsbev.;0.0;-0.2;0.1;0.3
+182149;Tilskud sfa. Handlingsplan ”Det gode ældreliv”;Reservationsbev.;3.2;3.2;3.2;0.0
+182155;Gruppeterapeutisk behandlingstilbud til ældre med komplicerede sorgreaktioner;Reservationsbev.;1.5;1.5;1.5;0.0
+182164;Styrkede kompetencer for omsorgs- og plejepersonale i arbejdet med ensomhed;Reservationsbev.;0.0;0.0;0.1;0.1
+182165;Flere hænder og højere faglighed i ældreplejen;Reservationsbev.;41.5;23.0;41.7;18.7
+182167;Ældrereformen;Reservationsbev.;24.2;16.1;16.1;0.0
+182172;Leg på plejehjem;Reservationsbev.;2.2;2.2;2.2;0.0
+182181;Støtte til lokale partnerskaber om governancestrukturer;Reservationsbev.;16.5;16.1;16.1;0.0
+182210;Pulje til demensvenlige tiltag, herunder boformer;Reservationsbev.;0.0;0.0;0.0;0.0
+182211;Bedre og mere fleksible aflastningstilbud;Reservationsbev.;0.0;-1.4;0.0;1.4
+182213;Partnerskab for demensvenlighed;Reservationsbev.;2.9;2.9;2.9;0.0
+182214;Understøttelse af et demensvenligt samfund i regi af Demensalliancen;Reservationsbev.;4.0;4.0;4.0;0.0
+182216;Udbredelse af livshistorieteknologi til mennesker med demens og deres pårørende;;0.0;0.0;0.0;0.0
+182217;Ansøgningspulje til forebyggelse af omsorgstræthed og forråelse i ældreplejen;Reservationsbev.;6.4;6.0;6.2;0.2
+182218;Ansøgningspulje til en forsøgsordning med befordring af mennesker med en demensdiagnose;;2.4;1.9;2.3;0.4
+191101;Departementet;Driftsbev.;116.5;159.2;159.9;0.7
+191106;Uddannelses- og Forskningsstyrelsen;Driftsbev.;303.9;370.0;414.9;44.9
+191107;Uddannelses- og Forskningsstyrelsens It (Statsvirksomhed);;78.2;107.3;200.5;93.2
+191111;Reserve til nye initiativer;Reservationsbev.;2.0;1.9;1.9;0.0
+191120;Udlæg for tilskud i Uddannelses- og Forskningsstyrelsens programadministration;;0.0;0.0;0.0;0.0
+191130;Gebyrer vedrørende tilbagebetaling af SU-gæld;Lovbunden;4.7;8.8;55.2;46.4
+191140;Betaling for administration af tilbagebetaling af SU-gæld;Reservationsbev.;10.7;10.7;10.7;0.0
+192201;Københavns Universitet;Selvejebev.;6136.0;6136.0;6136.0;0.0
+192205;Aarhus Universitet;Selvejebev.;4558.2;4558.3;4558.3;0.0
+192211;Syddansk Universitet;Selvejebev.;2730.4;2730.4;2730.4;0.0
+192215;Roskilde Universitet;Selvejebev.;751.6;751.6;751.6;0.0
+192217;Aalborg Universitet;Selvejebev.;2456.5;2456.5;2456.5;0.0
+192221;Copenhagen Business School - Handelshøjskolen;Selvejebev.;1345.3;1345.3;1345.3;0.0
+192237;Danmarks Tekniske Universitet;Selvejebev.;3028.8;3028.8;3028.8;0.0
+192245;IT-Universitetet i København;Selvejebev.;357.9;357.9;357.9;0.0
+192305;Fællesbevillinger;Reservationsbev.;0.0;-2.0;-2.0;0.0
+192306;Det Danske Universitetscenter i Beijing;Reservationsbev.;30.3;30.3;30.3;0.0
+192501;Faste uddannelsestilskud til erhvervsakademier, professionshøjskoler mv.;Selvejebev.;1742.1;1742.0;1742.0;0.0
+192502;Aktivitetstilskud;Selvejebev.;4152.7;4153.0;4153.0;0.0
+192503;Tilskud til internationale aktiviteter;Selvejebev.;7.8;7.8;7.8;0.0
+192504;Resultat- og kvalitetstilskud til erhvervsakademier, professionshøjskoler mv.;Selvejebev.;404.1;404.1;404.1;0.0
+192506;Øvrige uddannelsestilskud;Selvejebev.;440.4;438.3;438.3;0.0
+192601;Åben uddannelse;Selvejebev.;330.9;331.9;331.9;0.0
+192606;Sundhedsplejerskeuddannelsen;Selvejebev.;6.3;6.3;6.3;0.0
+192707;Undervisningsmiddelcenterfunktionen ved professionshøjskolerne;Selvejebev.;159.4;159.4;159.4;0.0
+192708;Tilskud til praksisnære og anvendelsesorienterede forsknings- og udviklingsaktiviteter;Selvejebev.;467.6;467.6;467.6;0.0
+192807;Arkitektskolen Aarhus;Driftsbev.;109.1;109.7;128.4;18.7
+192808;Det Kongelige Danske Kunstakademis Skoler for Arkitektur, Design og Konservering;Driftsbev.;297.8;297.1;367.6;70.5
+192825;Designskolen Kolding;Selvejebev.;55.5;55.5;55.5;0.0
+192903;Maritime grunduddannelser;Selvejebev.;153.7;154.2;154.2;0.0
+193201;Tilskud til mindre institutioner;Reservationsbev.;14.4;14.5;14.5;0.0
+193207;Det Europæiske Universitetsinstitut, Firenze;Lovbunden;5.7;5.6;5.6;0.0
+193213;Internationalt samarbejde;Reservationsbev.;25.8;24.7;26.4;1.7
+193215;Ph.d.-stipendier i udlandet (Firenze);Driftsbev.;3.9;3.9;3.9;0.0
+193217;Fonden for Entreprenørskab;Reservationsbev.;14.3;14.3;14.3;0.0
+193401;Forsøgs- og udviklingsarbejde mv. i forbindelse med videregående uddannelser;Reservationsbev.;21.6;18.5;18.7;0.2
+193403;Lån til institutionsformål og tilskud til institutionsudvikling;Reservationsbev.;20.1;19.3;19.3;0.0
+193404;Lån under Uddannelses- og Forskningsministeriet;;-1.2;-1.1;0.0;1.1
+193405;Tilskud til sekretariatsbetjening af rektorkollegier;Reservationsbev.;1.6;1.6;1.6;0.0
+193406;Bogbevilling til Center for Undervisningsmidler målrettet grundskolen;Reservationsbev.;21.3;21.3;21.3;0.0
+193407;Forsøgs- og udviklingsarbejde mv. i forbindelse med åben uddannelse og efteruddannelse;;2.0;1.8;1.8;0.0
+193521;It-opgaver mv.;Reservationsbev.;15.9;15.9;15.9;0.0
+193524;Studenterrådgivningen;Driftsbev.;47.1;43.5;134.4;90.9
+193525;Danmarks Akkrediteringsinstitution;Driftsbev.;23.8;26.8;29.2;2.4
+193526;Studievalg Danmark;Driftsbev.;59.4;59.2;61.8;2.6
+194112;Danmarks Frie Forskningsfond;Reservationsbev.;2142.4;2140.8;2140.8;0.0
+194401;Danmarks Innovationsfonds uddelinger;Reservationsbev.;1577.4;1572.1;1964.8;392.7
+194402;Danmarks Innovationsfonds sekretariat;Reservationsbev.;45.9;45.9;58.5;12.6
+194501;Forskningsinfrastruktur;Reservationsbev.;218.5;218.5;218.5;0.0
+194502;Nationalt samarbejde om digital forskningsinfrastruktur;Reservationsbev.;94.8;94.8;94.8;0.0
+194601;Videnbaseret innovation;Reservationsbev.;475.3;470.9;470.9;0.0
+194602;Formidling og kvalitet i forskning;Reservationsbev.;21.0;18.7;26.1;7.4
+194603;Særlige forskningsaktiviteter;Reservationsbev.;204.8;204.8;204.8;0.0
+194701;Dansk deltagelse i international forskning og innovation;Reservationsbev.;45.8;43.0;43.0;0.0
+195201;Obligatoriske internationale medlemsskaber;Lovbunden;287.1;295.7;295.7;0.0
+195301;Medlemskaber ved internationale forskningsinfrastrukturer;Reservationsbev.;384.6;384.7;384.7;0.0
+195505;Tilskud til arktisk forskning;Reservationsbev.;35.9;35.5;35.5;0.0
+195601;Obligatorisk medlemsbidrag til Den Europæiske Rumorganisation (ESA);Lovbunden;153.1;153.9;153.9;0.0
+195602;Bidrag til ikke-obligatoriske programmer under Den Europæiske Rumorganisation (ESA);;303.8;303.8;303.8;0.0
+195603;Understøttende aktiviteter på rumområdet;Reservationsbev.;3.7;3.3;3.3;0.0
+198101;Stipendier;Lovbunden;20964.1;20758.2;21108.2;350.0
+198102;Tillæg;;-7.6;-9.4;0.0;9.4
+198103;Bonusstipendium;Lovbunden;1.5;1.3;1.3;0.0
+198201;Lånevirksomhed;Lovbunden;-1493.2;-1892.4;4032.5;5924.9
+198202;Forrentning af lånevirksomhed - studielån;Lovbunden;-1148.1;-897.4;712.3;1609.7
+198203;Forrentning af øvrig lånevirksomhed;;-91.4;-93.9;0.0;93.9
+198204;Tab på studiegæld;Lovbunden;981.1;821.9;821.9;0.0
+198206;Genudlån af studielån;;784.5;1610.7;3538.8;1928.1
+198301;Specialpædagogisk støtte mv.;Reservationsbev.;410.5;321.9;321.9;0.0
+198302;Befordringsrabat til studerende i videregående uddannelser;Lovbunden;236.0;229.8;229.8;0.0
+198303;Udlandsstipendier;Lovbunden;37.9;45.4;45.4;0.0
+198304;Forskellige tilskud;Lovbunden;0.2;0.0;0.0;0.0
+198401;Statens voksenuddannelsesstøtte;Lovbunden;60.3;40.5;40.5;0.0
+198402;Uddannelsesstøtte til maritime voksen- og efteruddannelseskurser;Lovbunden;5.1;4.7;4.7;0.0
+198403;Tilskud til dækning af deltagerbetaling - Omstillingsfonden;Reservationsbev.;83.7;82.6;82.6;0.0
+198404;Deltagerbetaling på diplomuddannelsesmoduler;Reservationsbev.;1.3;1.3;1.3;0.0
+201101;Departementet;Driftsbev.;165.7;189.2;196.7;7.5
+201131;Styrelsen for Undervisning og Kvalitet;Driftsbev.;339.3;331.3;345.7;14.4
+201132;Styrelsen for It og Læring;Driftsbev.;552.6;552.5;598.7;46.2
+201143;Danmarks Evalueringsinstitut;Driftsbev.;38.1;39.1;65.9;26.8
+201144;Dansk Center for Undervisningsmiljø;Driftsbev.;8.6;7.7;8.8;1.1
+202104;1.000-dages-program - en bedre start på livet;Reservationsbev.;0.0;-3.0;-3.0;0.0
+202105;Minimumsnormeringer;Reservationsbev.;126.1;125.4;125.4;0.0
+202106;Mere pædagogisk personale i daginstitutioner med mange børn i udsatte positioner;;373.7;371.1;371.1;0.0
+202130;Bedre fordeling i daginstitutioner, ansøgningspulje;Reservationsbev.;0.0;-0.3;-0.3;0.0
+202201;Frie grundskoler mv.;;8485.4;8486.1;8486.2;0.1
+202202;Specielle tilskud til elever i frie grundskoler;;53.9;53.9;53.9;0.0
+202211;Efterskoler;;2373.5;2390.3;2390.3;0.0
+202212;Grundtilskud mv. til efterskoler;Reservationsbev.;146.6;143.7;143.7;0.0
+202222;Kommunale bidrag vedrørende frie grundskoler og efterskoler;Lovbunden;-7695.4;-7692.4;0.0;7692.4
+202231;Frie fagskoler;;134.8;139.2;139.2;0.0
+202233;Grundtilskud til frie fagskoler;Reservationsbev.;10.3;10.8;10.8;0.0
+202235;Kommunale bidrag vedrørende frie fagskoler;Lovbunden;-20.3;-20.3;0.0;20.3
+202907;It i folkeskolen;Reservationsbev.;-2.4;0.0;0.0;0.0
+202911;Fagligt løft af folkeskolen;Reservationsbev.;0.0;0.0;0.0;0.0
+202915;Sprogprøver mv.;Lovbunden;0.7;1.0;1.0;0.0
+202920;Løft af fritidspædagogikken;Reservationsbev.;139.0;137.1;137.1;0.0
+202921;Styrket undervisning for anbragte og udsatte børn og unge på behandlings- og;;12.9;11.7;11.7;0.0
+202922;Pulje til flere hænder i PPR;Reservationsbev.;81.0;80.8;80.8;0.0
+202924;Bevægelsesstrategi;Reservationsbev.;2.0;2.0;2.0;0.0
+202925;Puljer til udvalgte grundskoler og frie fagskoler;Reservationsbev.;20.2;20.1;20.1;0.0
+202926;National forsøgsordning for skolemad;Reservationsbev.;103.3;102.4;102.4;0.0
+203101;Erhvervsuddannelser;Selvejebev.;5505.4;5527.1;5527.1;0.0
+203102;EUX;Selvejebev.;316.7;318.7;318.7;0.0
+203111;Arbejdsgivernes Uddannelsesbidrag;Lovbunden;609.5;645.4;645.4;0.0
+203112;Skoleoplæring;Selvejebev.;191.2;195.8;195.8;0.0
+203113;Tilskud til skoleydelse;Lovbunden;12.9;18.4;18.4;0.0
+203201;Fodterapeutuddannelsen;Selvejebev.;23.7;24.7;24.7;0.0
+203401;Adgangsgivende kurser mv.;Selvejebev.;0.3;0.3;0.3;0.0
+203501;Lokomotivføreruddannelsen;Selvejebev.;4.5;5.0;5.0;0.0
+203601;Fiskeriuddannelsen;Selvejebev.;2.4;2.1;2.1;0.0
+203802;Grundtilskud mv. til institutioner for erhvervsrettet uddannelse;Selvejebev.;601.2;590.0;590.0;0.0
+203811;Bedre og mere attraktive erhvervsuddannelser;Reservationsbev.;73.5;66.4;66.4;0.0
+203812;Løft af erhvervsuddannelserne;Reservationsbev.;362.2;362.2;362.2;0.0
+203813;Styrkelse af social- og sundhedsuddannelserne;Reservationsbev.;29.3;28.4;28.4;0.0
+203815;Grøn omstilling af erhvervsuddannelserne;Reservationsbev.;106.7;106.7;218.4;111.7
+203816;Tilskud til ekstraordinære tiltag for lærlinge og virksomheder;Reservationsbev.;0.0;-0.1;-0.1;0.0
+203821;Tilskud til kostafdelinger ved institutioner for erhvervsrettet uddannelse;Selvejebev.;283.7;286.3;286.3;0.0
+204101;Erhvervsgymnasiale uddannelser;Selvejebev.;3436.9;3429.2;3429.2;0.0
+204202;Almengymnasiale uddannelser;Selvejebev.;7957.1;7984.0;7984.0;0.0
+204211;Gymnasial supplering;Selvejebev.;109.3;116.7;116.7;0.0
+204212;Gymnasial supplering på private gymnasier og studenterkurser;;9.3;10.1;10.1;0.0
+204251;Sorø Akademis Skole;Driftsbev.;53.8;53.9;66.9;13.0
+204252;Vedligeholdelsesarbejder ved Sorø Akademis Skole;Reservationsbev.;9.1;8.3;8.3;0.0
+204301;Private gymnasier, studenterkurser og hf-kurser;;416.7;426.6;426.6;0.0
+204302;Øvrige tilskud til private gymnasier, studenterkurser og hf-kurser;;45.1;51.2;51.2;0.0
+204802;Grundtilskud mv. til statslige selvejende institutioner med almengymnasiale uddannelser;;734.2;728.8;728.8;0.0
+204804;Grundtilskud mv. til private gymnasier, studenterkurser og hf-kurser;Reservationsbev.;62.8;58.2;58.2;0.0
+204811;Aftale om styrkede gymnasiale uddannelser;Reservationsbev.;81.4;68.2;68.2;0.0
+204821;Tilskud til kostafdelinger ved institutioner for almengymnasiale uddannelser;Selvejebev.;58.3;57.9;57.9;0.0
+205111;Produktionsskoler;;0.0;0.0;0.0;0.0
+205112;Skoleydelse ved produktionsskoler;Lovbunden;0.0;0.0;0.0;0.0
+205113;Kommunale bidrag vedrørende produktionsskoler;Lovbunden;0.0;0.0;0.0;0.0
+205201;Erhvervsgrunduddannelse, kommunal refusion;;15.5;15.5;15.5;0.0
+205203;Egu-bonus;Lovbunden;13.2;9.8;9.8;0.0
+205301;Kombineret Ungdomsuddannelse;Selvejebev.;0.0;0.0;0.0;0.0
+205501;Forberedende grunduddannelse;Selvejebev.;1040.0;1077.9;1077.9;0.0
+205502;Grundtilskud ved forberedende grunduddannelse;Reservationsbev.;294.6;289.8;289.8;0.0
+205503;Skoleydelse ved forberedende grunduddannelse;Lovbunden;384.3;359.2;359.2;0.0
+205504;Kommunale bidrag til forberedende grunduddannelse vedrørende drift;Lovbunden;-739.6;-761.1;0.0;761.1
+205505;Kommunale bidrag til forberedende grunduddannelse vedrørende forsørgelse;Lovbunden;-318.3;-327.6;0.0;327.6
+205510;Implementering mv. af forberedende grunduddannelse;Reservationsbev.;14.7;9.6;9.6;0.0
+207201;Arbejdsmarkedsuddannelser mv.;Selvejebev.;842.7;837.6;837.6;0.0
+207203;Åben uddannelse og deltidsuddannelser under EVE;Selvejebev.;4.5;4.9;4.9;0.0
+207206;Mere og bedre voksen- og efteruddannelse;Reservationsbev.;39.7;34.9;34.9;0.0
+207207;Kvalitetsløft af arbejdsmarkedsuddannelserne;Reservationsbev.;46.2;46.2;46.2;0.0
+207211;Integrationsgrunduddannelse;Selvejebev.;1.5;1.9;1.9;0.0
+207212;Fagspecifikke retninger på integrationsgrunduddannelsen (igu);Reservationsbev.;8.9;8.8;8.8;0.0
+207226;Erstatning til deltagere i erhvervs- og uddannelsespraktik mv.;Lovbunden;1.0;1.1;1.1;0.0
+207241;Træningsskolens arbejdsmarkedsuddannelser;Selvejebev.;96.1;93.0;93.0;0.0
+207242;Grundtilskud til Træningsskolens arbejdsmarkedsuddannelser;Selvejebev.;2.2;2.2;2.2;0.0
+207402;Almene voksenuddannelser;Selvejebev.;1295.3;1298.0;1299.9;1.9
+207404;Opsøgende arbejde;Reservationsbev.;6.1;5.1;5.1;0.0
+207501;Hhx- og htx-enkeltfag;Selvejebev.;0.0;0.0;0.0;0.0
+207502;Adgangskurser;;44.2;54.8;54.8;0.0
+207611;Pædagogikum ved gymnasiale uddannelser;Selvejebev.;106.7;113.6;113.6;0.0
+207802;Tilskud til institutioner for almene voksenuddannelser;Selvejebev.;113.2;110.5;110.5;0.0
+207803;Tilskud til voksenuddannelsescentre med økonomisk udfordrede afdelinger;Reservationsbev.;23.7;23.7;23.7;0.0
+208301;Introduktionskurser og brobygning til ungdomsuddannelser;Selvejebev.;198.3;188.1;188.1;0.0
+208411;De Forenede Nationers Organisation for Undervisning, Videnskab og Kultur (UNESCO);;16.8;12.0;12.0;0.0
+208421;Anden international virksomhed;Reservationsbev.;8.7;7.6;7.6;0.0
+208431;Europaskolerne;Driftsbev.;17.0;16.9;16.9;0.0
+208512;Lokaleforsyning til overførte amtslige uddannelsesinstitutioner;Anlægsbev.;2.0;-15.2;-15.2;0.0
+208604;Lån mv. med pant i fast ejendom;;-0.5;-0.5;0.0;0.5
+208605;Lån til institutionsformål mv.;Reservationsbev.;4.1;-0.9;4.7;5.6
+208606;Tilskud til institutionsformål og institutionsudvikling mv.;Reservationsbev.;39.1;4.6;4.6;0.0
+208701;Prøver og eksamen mv.;Driftsbev.;75.1;67.3;67.3;0.0
+208901;Forsøgs- og udviklingsarbejde mv.;Reservationsbev.;51.3;80.1;80.1;0.0
+208902;Internationale undersøgelser;Reservationsbev.;17.0;15.5;16.6;1.1
+208903;Driftslignende tilskud mv. til foreninger og organisationer mv.;Reservationsbev.;171.3;161.1;161.5;0.4
+208905;Statens selvforsikringsordning;Reservationsbev.;60.0;54.9;54.9;0.0
+208907;Astra - Det nationale naturfagscenter;Reservationsbev.;24.2;24.2;24.2;0.0
+208908;Pulje til grøn efteruddannelse og opkvalificering;Reservationsbev.;0.0;-0.2;-0.2;0.0
+208909;Grøn iværksætterpulje til ungdomsuddannelserne;Reservationsbev.;0.0;-0.1;-0.1;0.0
+208912;Ansøgningspulje til styrket indsats for digital dannelse af børn og unge;Reservationsbev.;14.8;14.5;14.5;0.0
+209201;Befordringsrabat til elever ved lejrskolerejser med DSB;;65.3;65.3;65.3;0.0
+209203;Befordringstilskud mv.;Reservationsbev.;5.0;3.9;3.9;0.0
+209204;Befordringsrabat vedrørende ungdomsuddannelserne mv.;Lovbunden;97.0;94.9;94.9;0.0
+209311;Statens voksenuddannelsesstøtte;Lovbunden;53.3;40.5;40.5;0.0
+209323;Deltagerstøtte vedrørende TAMU-aktiviteten;Lovbunden;68.1;68.5;68.5;0.0
+209831;Specialpædagogisk støtte mv.;Reservationsbev.;326.5;321.4;321.4;0.0
+209851;Statslig elevstøtte til efterskoler;;1198.6;1200.6;1200.6;0.0
+211101;Departementet;Driftsbev.;133.1;124.3;140.7;16.4
+211111;Slots- og Kulturstyrelsen;Driftsbev.;315.0;316.1;530.2;214.1
+211123;Forskellige tilskud;Reservationsbev.;148.8;144.9;154.5;9.6
+211124;Forsøg med kulturpas;Reservationsbev.;61.8;61.8;61.8;0.0
+211132;Kulturel rammebevilling;Reservationsbev.;2.8;2.8;2.8;0.0
+211136;Tilskud til kulturregioner;Reservationsbev.;17.4;16.7;36.7;20.0
+211162;Dagblade, blade, tidsskrifter mv.;Reservationsbev.;565.0;564.8;564.8;0.0
+211168;Pulje- og kompensationsordninger som følge af COVID-19;;8.6;8.5;9.0;0.5
+211169;Kompensationsordninger som følge af COVID-19;;3.8;3.8;4.2;0.4
+211171;Vedligeholdelse af kulturinstitutioners ejendomme;Driftsbev.;11.9;11.9;11.9;0.0
+211172;Puljer til energiudgifter og -tiltag på kulturinstitutioner;Reservationsbev.;0.0;-0.1;-0.1;0.0
+211173;Udlån under Kulturministeriet (administreret af Udbetaling Danmark);;-0.9;-4.7;0.5;5.2
+211179;Reserver og budgetregulering;Reservationsbev.;-7.4;0.0;0.0;0.0
+212101;Statens Kunstfond;Reservationsbev.;484.6;484.4;530.6;46.2
+212103;Statens Kunstfonds hædersydelser;Lovbunden;38.0;34.9;34.9;0.0
+212104;Regionale kunstfonde;Reservationsbev.;5.8;6.1;7.6;1.5
+212105;Den Unge Kunstneriske Elite;Reservationsbev.;4.7;4.7;5.7;1.0
+212106;Tidligere amtslige tilskud (kunsthåndværk);Reservationsbev.;1.2;1.2;1.2;0.0
+212111;Biblioteksafgift;Reservationsbev.;217.7;217.7;217.7;0.0
+212114;Tilskud til billedkunstneriske formål;Reservationsbev.;4.2;4.2;11.9;7.7
+212121;Det Kongelige Akademi for de Skønne Kunster;Driftsbev.;3.6;3.7;4.5;0.8
+212133;Statens Værksteder for Kunst;Driftsbev.;8.1;8.1;9.4;1.3
+212146;International kulturudveksling;Reservationsbev.;0.9;0.9;9.1;8.2
+212150;Tilskudsordning som følge af ændring af momsloven;Reservationsbev.;22.5;22.5;22.5;0.0
+212201;Landsdelsorkestre;;171.6;171.6;171.6;0.0
+212210;Diverse tilskud til musikformål;Reservationsbev.;26.0;26.0;26.0;0.0
+212217;Musikskoler;Reservationsbev.;152.5;153.7;153.7;0.0
+212218;Rytmiske spillesteder;Reservationsbev.;54.5;54.5;72.6;18.1
+212301;Det Kongelige Teater og Kapel (Statsvirksomhed);;612.3;615.4;1001.6;386.2
+212311;Tilskud til teatre mv.;Reservationsbev.;426.1;419.6;448.6;29.0
+212321;Egnsteatre og små storbyteatre;Reservationsbev.;129.4;129.3;131.1;1.8
+212354;Formidling af teaterforestillinger;Reservationsbev.;76.5;76.5;76.5;0.0
+212355;Udviklingstilskud til scenekunst;Reservationsbev.;39.1;39.1;39.1;0.0
+212357;Børneteater og opsøgende teater;Lovbunden;30.2;24.2;24.2;0.0
+212358;Refusion af ikke-kommunale indkøberes køb af forestillinger af børne- og ungdomsteater;;0.0;-3.1;-3.1;0.0
+212372;Etablering af Børneunivers;Anlægsbev.;0.0;-2.1;43.2;45.3
+212402;Det Danske Filminstitut;Driftsbev.;133.1;133.9;179.7;45.8
+212403;Tilskud til filmformål mv.;Reservationsbev.;585.7;582.2;583.8;1.6
+213103;Tilskud til biblioteksformål mv.;Reservationsbev.;99.6;99.5;113.2;13.7
+213104;Drift og udvikling af det digitale fag- og forskningsbibliotek;Reservationsbev.;6.3;6.3;283.1;276.8
+213113;Det Kgl. Bibliotek;Driftsbev.;706.9;706.5;917.8;211.3
+213201;Rigsarkivet;Driftsbev.;167.9;175.9;220.2;44.3
+213202;Rigsarkivets magasiner i København;Reservationsbev.;72.1;63.5;63.5;0.0
+213207;Dansk Sprognævn;Driftsbev.;13.5;13.5;15.8;2.3
+213303;Danefægodtgørelse;Lovbunden;6.7;7.6;7.6;0.0
+213306;Markskadeerstatninger mv.;Lovbunden;0.2;0.5;0.5;0.0
+213311;Nationalmuseet;Driftsbev.;265.4;265.4;544.8;279.4
+213312;Fredede og bevaringsværdige bygninger;Reservationsbev.;53.0;43.1;43.1;0.0
+213317;Det Grønne Museum;Driftsbev.;23.5;23.4;37.8;14.4
+213321;Statens Museum for Kunst;Driftsbev.;90.4;93.3;171.6;78.3
+213323;Den Hirschsprungske Samling;Driftsbev.;8.0;8.0;24.4;16.4
+213325;Ordrupgaard;Driftsbev.;19.2;18.0;39.4;21.4
+213337;Diverse tilskud til museer mv.;Reservationsbev.;85.4;84.5;90.9;6.4
+213338;Istandsættelse af beskyttede fortidsminder;Anlægsbev.;15.0;11.9;11.9;0.0
+213341;Tilskud til drift af statsanerkendte museer;Reservationsbev.;589.4;588.5;609.6;21.1
+213343;Tilskud til udvikling af museumsområdet mv.;Reservationsbev.;0.0;-0.5;9.5;10.0
+213345;Forskning på statslige og statsanerkendte museer;Reservationsbev.;0.0;-0.1;-0.1;0.0
+213347;Anlægstilskud til statsanerkendte museer;Anlægsbev.;0.0;11.1;11.1;0.0
+213354;Tilskud til zoologiske anlæg;;44.7;44.7;44.7;0.0
+213373;Nationalmuseet, anlæg;Anlægsbev.;12.1;10.4;10.4;0.0
+213374;Køb og salg af fredede og bevaringsværdige bygninger;Anlægsbev.;0.1;0.0;0.0;0.0
+213378;Slots- og ejendomsvirksomhed;Anlægsbev.;266.3;229.2;270.7;41.5
+214109;Kunstakademiets Billedkunstskoler;Driftsbev.;53.4;52.6;69.9;17.3
+214121;Det Kgl. Danske Musikkonservatorium;Driftsbev.;106.8;105.5;131.4;25.9
+214126;Rytmisk Musikkonservatorium;Driftsbev.;41.7;41.8;47.9;6.1
+214127;Det Jyske Musikkonservatorium;Driftsbev.;99.2;97.3;106.1;8.8
+214128;Syddansk Musikkonservatorium;Driftsbev.;54.1;54.5;58.4;3.9
+214131;Den Danske Scenekunstskole;Driftsbev.;97.6;97.6;106.2;8.6
+214141;Den Danske Filmskole;Driftsbev.;57.5;57.9;69.0;11.1
+214210;Det Jyske Kunstakademi og Det Fynske Kunstakademi;;4.7;4.7;4.7;0.0
+214224;Forfatterskolen;;3.4;3.4;3.4;0.0
+215101;Folkeoplysning mv.;Reservationsbev.;96.9;94.2;108.3;14.1
+215105;Folkeuniversitetet;Reservationsbev.;24.0;24.0;24.0;0.0
+215701;Folkehøjskoler;;692.6;711.4;711.4;0.0
+215707;Kommunale bidrag vedrørende ungdomshøjskoler;Lovbunden;-1.3;-1.5;0.0;1.5
+215709;Grundtilskud til folkehøjskoler;Reservationsbev.;60.9;57.7;57.7;0.0
+216110;Forskellige tilskud til idrætsformål;Reservationsbev.;105.7;102.7;102.7;0.0
+218101;DR;Lovbunden;3934.0;3934.0;3939.0;5.0
+218102;Tilskud til lokal radio- og tv-produktion;Reservationsbev.;52.3;51.2;51.2;0.0
+218106;Det Europæiske Audiovisuelle Observatorium;Lovbunden;0.2;0.2;0.2;0.0
+218107;De regionale TV 2-virksomheder;Reservationsbev.;613.1;613.1;613.1;0.0
+218108;Refusion af DR's og regionale TV 2 virksomheders udgifter til merværdiafgifter;;807.5;619.0;619.0;0.0
+218116;Public Service-Puljen;Reservationsbev.;19.4;19.4;50.4;31.0
+218117;Kulturbidrag;;-99.4;-99.4;0.0;99.4
+218118;Kulturbidrag og Public-Serviceaktiviteter;Reservationsbev.;3.6;3.6;3.6;0.0
+218127;Udbytte mv.;;-275.0;-251.9;0.0;251.9
+218134;Lydunivers til børn og unge;Reservationsbev.;26.7;26.7;26.7;0.0
+218135;Den fjerde landsdækkende FM-radiokanal;Reservationsbev.;107.7;107.7;107.7;0.0
+218136;Ny public service-radiokanal;Reservationsbev.;0.0;0.0;0.0;0.0
+218142;Forskellige tilskud til medieformål;Reservationsbev.;27.7;27.6;27.6;0.0
+219101;Danske kulturelle anliggender i Sydslesvig;Reservationsbev.;558.8;557.0;557.5;0.5
+219103;Tilskud til nationale mindretal;Reservationsbev.;9.2;6.7;6.7;0.0
+219105;Tilskud til tyske mindretalsskoler;Reservationsbev.;19.6;19.6;19.6;0.0
+221101;Departementet;Driftsbev.;84.6;84.7;89.9;5.2
+221102;Mindelunden, De kgl. begravelseskapeller mv.;Driftsbev.;4.1;4.6;4.8;0.2
+221104;Forskellige tilskud;Reservationsbev.;7.8;7.8;7.8;0.0
+221105;Tilskud til dansk kirkelig virksomhed i Sydslesvig;Reservationsbev.;17.8;17.8;17.8;0.0
+221106;Tilskud til kirkelig betjening af danskere i udlandet;Reservationsbev.;14.4;14.4;14.4;0.0
+221115;Istandsættelse af kirker mv.;Anlægsbev.;24.3;21.9;21.9;0.0
+222103;Biskopper, provster og præster;Lovbunden;583.0;579.2;579.2;0.0
+222108;Kompensation til folkekirken for administration af navneændringer;;13.7;10.3;10.3;0.0
+223101;Turismeinitiativer;;284.2;282.5;282.5;0.0
+225101;Plan- og Landdistriktsstyrelsen;Driftsbev.;123.5;117.9;144.7;26.8
+226101;Pulje til lokale og tværgående turismeprojekter;Reservationsbev.;57.6;57.3;57.3;0.0
+227101;Støtte til udvikling af landdistrikterne under Landdistriktsprogrammet;Reservationsbev.;18.6;29.5;69.0;39.5
+227102;Støtte til udvikling af landdistrikterne under Fiskeriudviklingsprogrammet;Reservationsbev.;0.0;-1.5;-1.5;0.0
+227103;Pulje til forsøgsvirksomhed i landdistrikterne;Reservationsbev.;53.5;53.1;53.1;0.0
+227177;Lån og garantier vedr. landdistrikter mv.;;-1.0;-1.3;0.0;1.3
+227178;Afskrivninger på lån vedrørende landdistrikter mv.;;1.1;0.0;0.0;0.0
+228301;Forsøgsordning med frie bymidter;Reservationsbev.;28.7;28.6;28.6;0.0
+231101;Departementet;Driftsbev.;245.5;267.9;274.2;6.3
+231140;Fremme af kønsligestilling mellem kvinder og mænd;Reservationsbev.;31.2;31.2;31.2;0.0
+232101;Miljøstyrelsen;Driftsbev.;593.7;587.7;822.1;234.4
+232114;Mærkningsordning, formidling mv.;Reservationsbev.;11.4;11.4;11.4;0.0
+232115;Forskellige tilskud;Reservationsbev.;20.8;20.8;20.8;0.0
+232131;Miljøstøtte til Arktis mv.;Reservationsbev.;33.9;33.0;33.0;0.0
+232150;Anlægsprogram;Anlægsbev.;74.0;37.7;37.7;0.0
+232214;Tilskud til drikkevandsbeskyttelse;Reservationsbev.;160.9;173.4;173.4;0.0
+232231;Aktiviteter vedrørende bekæmpelsesmidler;Reservationsbev.;50.8;49.1;49.9;0.8
+232315;Miljøteknologisk Udviklings- og Demonstrationsprogram;Reservationsbev.;143.7;139.3;139.3;0.0
+232330;Ordninger for reduktion af partikeludslip;Reservationsbev.;15.7;13.1;13.1;0.0
+232350;Virksomhedsordningen;Reservationsbev.;0.0;0.8;0.8;0.0
+232360;Forebyggelse og afhjælpning af miljøskader;Lovbunden;0.0;0.0;0.0;0.0
+232408;Vederlag for råstofindvinding;Reservationsbev.;-26.6;-38.5;0.0;38.5
+232450;Afhjælpende foranstaltninger, værditabsordning;Reservationsbev.;31.2;28.3;28.6;0.3
+232454;Støtte til indsats vedrørende generationsforureninger og forureninger med miljøfarlige stoffer mv.;;297.4;381.4;381.4;0.0
+232455;Teknologipulje;Reservationsbev.;3.4;3.3;3.3;0.0
+232460;Indsamlingsordning vedr. dæk og biler;Reservationsbev.;13.8;-71.6;268.8;340.4
+232462;Udvidet producentansvar;Reservationsbev.;-200.2;-186.6;20.8;207.4
+233106;Tilskud til oprensning;;30.5;30.2;30.2;0.0
+233108;Puljer til diger og kystbeskyttelse mv.;Reservationsbev.;0.0;83.6;83.6;0.0
+233109;Kystbeskyttelse, havne mv.;Anlægsbev.;258.6;260.5;292.9;32.4
+234110;Forskningsbaseret myndighedsbetjening ved Danmarks Tekniske Universitet;Reservationsbev.;19.5;19.5;19.5;0.0
+234120;Forskningsbaseret myndighedsbetjening ved Aarhus Universitet;Reservationsbev.;49.6;49.6;49.6;0.0
+234130;Forskningsbaseret myndighedsbetjening ved Københavns Universitet;Reservationsbev.;5.3;5.3;5.3;0.0
+234510;Forskning og udvikling i øvrigt;Reservationsbev.;10.8;6.8;6.8;0.0
+241101;Departementet;Driftsbev.;143.3;153.4;156.4;3.0
+241113;Bidrag til FAO;Lovbunden;18.5;19.8;19.8;0.0
+241116;Tilskud til fødevareaktiviteter i Grønland;;1.1;1.1;1.1;0.0
+241120;Tænketank om forebyggelse af madspild og fødevaretab;Reservationsbev.;3.0;3.0;3.0;0.0
+242102;Forskellige tilskud;Reservationsbev.;12.2;9.8;11.6;1.8
+242104;Forskellige tilskud;;0.0;0.0;0.0;0.0
+242306;Tilskud til fremme af økologi;Reservationsbev.;15.8;15.8;15.8;0.0
+242405;Yngre jordbruger-ordningen;Lovbunden;2.4;-1.4;-0.2;1.2
+242451;Produktions- og promilleafgiftsfonde mv. inden for fødevaresektoren;Reservationsbev.;208.2;208.2;218.3;10.1
+242452;Fonden for Plantebaserede Fødevarer;Reservationsbev.;220.9;220.6;220.6;0.0
+242460;Afdrag og afskrivninger på lån (administreret af Udbetaling Danmark);;-3.2;-2.8;0.0;2.8
+243201;Fødevarestyrelsen (Statsvirksomhed);;721.9;756.7;1635.9;879.2
+243209;Forskellige tilskud;Reservationsbev.;0.0;0.0;0.0;0.0
+243214;Erstatninger ved nedslagning af dyr og andre udgifter ved bekæmpelsesforanstaltninger mm.;;603.6;2697.8;2707.3;9.5
+243220;Markedsføring af fødevareklyngen;Reservationsbev.;4.5;3.5;3.5;0.0
+243230;Madkulturen;Reservationsbev.;16.8;12.8;12.8;0.0
+243235;Forskellige tilskud til madspild, gastronomi og øvrige aktiviteter på fødevareområdet;;6.5;6.5;6.5;0.0
+243245;Støtte til små slagterier;Reservationsbev.;14.7;12.4;12.4;0.0
+243255;Støtte i forbindelse med AM-kontrol;Reservationsbev.;3.8;1.7;1.7;0.0
+243302;Tilskud til udvikling og demonstration;Reservationsbev.;319.7;302.4;302.4;0.0
+243410;Forskningsbaseret myndighedsbetjening ved Danmarks Tekniske Universitet;Reservationsbev.;197.7;197.7;197.7;0.0
+243420;Forskningsbaseret myndighedsbetjening ved Aarhus Universitet;Reservationsbev.;119.4;119.4;119.4;0.0
+243430;Forskningsbaseret myndighedsbetjening ved Københavns Universitet;Reservationsbev.;105.4;105.4;105.4;0.0
+246101;Fiskeristyrelsen;Driftsbev.;263.4;274.8;408.3;133.5
+246106;Renter vedrørende tilskudsordninger på fiskeriområdet;;0.0;0.0;0.0;0.0
+246120;Tilskud til fremme af international fiskeriforskning- og udvikling;Reservationsbev.;8.4;8.7;8.7;0.0
+246251;Fiskeafgiftsfonden;Reservationsbev.;0.0;0.0;0.0;0.0
+246260;Afdrag og afskrivninger på lån (administreret af Udbetaling Danmark);;-5.8;-11.2;-0.3;10.9
+246310;Nationale tilskud inden for fiskerisektoren;Reservationsbev.;51.2;36.8;36.8;0.0
+246330;Tilskud inden for fiskerisektoren med EU-medfinansiering;Reservationsbev.;62.2;46.3;284.0;237.7
+246540;Fiskepleje, herunder udsætninger;Reservationsbev.;25.6;22.7;22.7;0.0
+246545;Fritidsfiskertegn og lystfiskertegn;;-41.0;-35.7;0.0;35.7
+251101;Departementet;Driftsbev.;98.1;91.6;99.7;8.1
+251118;Danmarks Statistik;Driftsbev.;318.4;291.1;528.0;236.9
+251167;CPR-administrationen (Statsvirksomhed);;21.5;21.0;93.7;72.7
+251179;Reserver og budgetregulering;;0.0;0.0;0.0;0.0
+251201;Digitaliseringsstyrelsen;Driftsbev.;409.0;369.7;413.0;43.3
+251202;Fællesoffentlige initiativer;Driftsbev.;543.0;531.7;566.9;35.2
+251203;Tilskud til fællesoffentlig digitalisering;Reservationsbev.;50.1;43.4;92.4;49.0
+251301;Fremme af kønsligestilling mellem kvinder og mænd;Reservationsbev.;0.0;0.0;0.0;0.0
+251442;Diverse indtægter mv.;;0.0;0.0;0.0;0.0
+253208;SMV:Digital;;0.0;-9.3;0.8;10.1
+253209;SMV:Robot;Reservationsbev.;5.3;4.4;4.4;0.0
+253217;Digital Hub Denmark;Reservationsbev.;4.1;4.1;4.1;0.0
+253220;Aktiv deltagelse i EU's digitale programmer;Reservationsbev.;15.2;15.2;15.2;0.0
+253230;Tilskud til center for kunstig intelligens i samfundet;Reservationsbev.;36.6;36.6;36.6;0.0
+254101;Tilskud til indsatser vedr. sociale medier, tech og demokrati;Reservationsbev.;0.6;0.6;0.6;0.0
+257201;Frekvensauktioner;;-428.8;-428.9;0.0;428.9
+257202;Frekvens- og nummerafgifter;;-180.1;-181.3;0.0;181.3
+257203;Bredbåndsdækning og digital infrastruktur mv.;Reservationsbev.;49.1;49.1;49.1;0.0
+257204;Radiobaseret maritim nød- og sikkerhedstjeneste i Grønland;Reservationsbev.;40.1;40.8;40.8;0.0
+271101;Departementet;Driftsbev.;163.8;165.4;165.4;0.0
+272101;Styrelsen for Grøn Arealomlægning og Vandmiljø;Driftsbev.;1467.2;1378.7;1623.1;244.4
+272102;Jagttegnsafgift;Driftsbev.;-5.9;-17.5;97.7;115.2
+272103;Danmarks Miljøportal;Driftsbev.;32.4;30.7;91.2;60.5
+272105;Anlægsprogram;Anlægsbev.;631.2;495.4;894.1;398.7
+272106;Renter;;0.0;1.1;-0.1;-1.2
+272202;Vand- og naturindsatser;Reservationsbev.;1997.7;376.3;119.9;-256.4
+272204;Landbrugsrelaterede indsatser;Reservationsbev.;182.9;134.1;134.2;0.1
+272206;Kommunal omlægningsindsats;Reservationsbev.;80.3;80.3;80.3;0.0
+272303;Indsatser under CAP søjle II;Reservationsbev.;74.0;73.5;1203.0;1129.5
+272304;Forskellige støtteordninger under den fælles markedsordning;Reservationsbev.;0.0;-0.5;113.8;114.3
+272411;Handelslicenser og EU's kriseforanstaltninger;Lovbunden;-0.3;0.4;-0.2;-0.6
+272412;Direkte landbrugsstøtte;Lovbunden;5.0;3.9;6802.6;6798.7
+273101;Naturstyrelsen (Statsvirksomhed);;333.2;286.8;974.8;688.0
+273102;Salg af ejendomme;Anlægsbev.;0.0;-3.9;0.0;3.9
+273103;Testcenter Østerild;;0.0;0.0;0.0;0.0
+273104;Arealforvaltning mv.;Anlægsbev.;1778.6;1163.2;1385.5;222.3
+273107;Tilskud til natur og friluftsliv mv.;Reservationsbev.;2.7;2.7;3.2;0.5
+273120;Tilskud til nationalparker;Reservationsbev.;46.5;46.5;46.5;0.0
+274120;Forskningsbaseret myndighedsbetjening ved Aarhus Universitet;Reservationsbev.;205.1;205.5;205.5;0.0
+274140;Skov-, landskab- og vildtopgaver (alle universiteter);Reservationsbev.;0.0;0.0;13.4;13.4
+274502;Forskning og udvikling i øvrigt;Reservationsbev.;271.9;271.8;271.8;0.0
+275202;Den Danske Klimaskovfond;;222.4;222.4;222.4;0.0
+281101;Departementet;Driftsbev.;159.5;157.9;158.2;0.3
+281112;Transportforskning;Reservationsbev.;16.1;16.1;16.1;0.0
+281113;Den centrale anlægsreserve;Anlægsbev.;-115.1;0.0;0.0;0.0
+281117;Puljer til transportområdet;Reservationsbev.;23.7;0.0;0.0;0.0
+281118;Øget vejvedligehold i stat og kommuner;Anlægsbev.;48.9;0.0;0.0;0.0
+281137;Finansiering af analyser;Reservationsbev.;27.9;20.5;20.5;0.0
+281138;Administration af vejafgift på lastbiler;Reservationsbev.;213.1;213.1;213.1;0.0
+281140;Infrastrukturplan 2035 - anlæg og puljer;Reservationsbev.;423.3;422.4;422.4;0.0
+281142;Udgifter til postale ydelser;Reservationsbev.;126.0;121.1;121.1;0.0
+281166;Aktieudbytte mv.;;-1296.2;-1295.5;0.0;1295.5
+281167;Udgifter og indtægter i forbindelse med statslige selskaber;;572.1;572.1;572.1;0.0
+281171;Analyser mv.;Reservationsbev.;24.4;21.1;27.6;6.5
+281203;Havarikommissionen for Civil Luftfart og Jernbane;Driftsbev.;19.0;18.1;18.1;0.0
+281204;Kommissarius ved statens ekspropriationer på øerne;Driftsbev.;9.7;11.2;11.2;0.0
+281207;Havarikommissionen for Vejtrafikulykker;Driftsbev.;3.5;4.9;4.9;0.0
+281208;Kommissarius ved statens ekspropriationer i Jylland;Driftsbev.;5.6;5.9;5.9;0.0
+282110;Vejdirektoratet;Driftsbev.;282.7;311.5;374.4;62.9
+282111;Rådet for Sikker Trafik - Kampagner;Driftsbev.;25.0;25.6;25.6;0.0
+282115;EU indtægter;;-66.6;-12.6;0.0;12.6
+282120;Anlæg af hovedlandeveje mv.;Anlægsbev.;4087.2;4002.5;4869.7;867.2
+282121;Mindre anlægsprojekter & Transportpuljer mv.;Anlægsbev.;630.9;781.5;794.7;13.2
+282123;Vejdirektoratets tilskudspulje;Reservationsbev.;693.7;479.0;483.8;4.8
+282124;Rådet for Sikker Trafik - Driftstilskud;Reservationsbev.;19.8;19.8;19.8;0.0
+282130;Vedligeholdelse af statsvejnettet;Anlægsbev.;1166.9;1141.9;1148.4;6.5
+282131;Drift og vintertjeneste;Anlægsbev.;792.0;746.0;866.6;120.6
+282201;Færdselsstyrelsen;Driftsbev.;88.2;71.9;72.2;0.3
+282202;Udstedelse af bøder og afgifter;;-36.5;-26.5;0.0;26.5
+282203;Gebyr og afgiftsfinansierede opgaver;Driftsbev.;0.0;35.5;405.7;370.2
+282204;Afgift på køreprøver;;-38.0;-37.3;0.0;37.3
+285101;Trafikstyrelsen;Driftsbev.;83.0;83.8;438.5;354.7
+285103;Betalingsordning for lokomotivføreruddannelsen;Reservationsbev.;0.0;0.0;26.1;26.1
+285104;Udlånte tjenestemænd;Driftsbev.;0.0;0.0;0.0;0.0
+285107;Trafikstyrelsens tilskudspulje;Reservationsbev.;0.0;0.0;0.0;0.0
+285110;Taksationskommissioner;Driftsbev.;6.9;1.9;7.9;6.0
+285113;Tilskud til Søby Havn;Reservationsbev.;30.0;4.0;4.0;0.0
+285115;Havnepuljer;Reservationsbev.;0.0;-3.3;-3.3;0.0
+285116;Erstatningskommissioner;Driftsbev.;548.6;319.3;319.3;0.0
+285117;Verdenspostforeningen;Lovbunden;3.6;3.7;3.7;0.0
+285201;Indkøb af jernbanetrafik, DSB;Reservationsbev.;3806.3;3806.2;3806.2;0.0
+285202;Nattog;Reservationsbev.;0.0;0.0;0.0;0.0
+285203;Indkøb af jernbanetrafik, Midt- og Vestjylland samt Svendborgbanen;Reservationsbev.;197.5;189.5;196.4;6.9
+285207;Øresundstogtrafikken;;-151.0;-189.4;0.0;189.4
+285208;Betaling til Metroselskabet I/S;Reservationsbev.;443.1;443.1;443.1;0.0
+285214;Investeringstilskud til privatbanerne og Lille Nord mv.;Anlægsbev.;327.0;327.0;327.0;0.0
+285215;Driftstilskud til lokal og regional jernbanetrafik;Reservationsbev.;229.4;229.4;229.4;0.0
+285301;Takstnedsættelse i den kollektive trafik;Reservationsbev.;581.7;581.7;581.7;0.0
+285302;Puljer til den kollektive trafik;Reservationsbev.;91.8;118.2;118.2;0.0
+285304;Ungdomskort;Reservationsbev.;301.9;293.8;293.8;0.0
+285305;Puljer til den kollektive trafik mv.;Reservationsbev.;104.5;93.4;93.4;0.0
+285401;Samfundsbegrundede overfarter;Reservationsbev.;55.9;55.6;55.6;0.0
+285402;Vederlag for færgebetjening af Bornholm;Reservationsbev.;440.7;439.9;439.9;0.0
+285403;Statslige aktiver vedr. Bornholm;Reservationsbev.;0.0;0.3;0.3;0.0
+285502;Initiativer til nedsættelse af transportsektorens energiforbrug og CO2-udledning;Reservationsbev.;0.0;0.0;0.0;0.0
+285601;Lufttrafiktjeneste;Reservationsbev.;75.5;84.6;143.4;58.8
+285602;Tilskud til lufthavne;Reservationsbev.;34.8;34.8;34.8;0.0
+285603;Lufthavnsdrift;Driftsbev.;63.9;42.5;52.9;10.4
+285604;Puljer til luftfart;Reservationsbev.;145.9;57.2;57.2;0.0
+285605;Internal tax;;-3.7;-1.4;0.0;1.4
+286301;Banedanmark (Statsvirksomhed);;599.5;681.0;1862.3;1181.3
+286302;Banedanmark - puljeprojekter;Anlægsbev.;21.2;55.2;56.4;1.2
+286304;Banedanmark - drift af jernbanenettet;Anlægsbev.;437.4;431.7;440.7;9.0
+286305;Banedanmark - fornyelse og vedligeholdelse af jernbanenettet;Anlægsbev.;4179.8;4211.4;4274.5;63.1
+286306;Baneafgifter mv.;;-270.8;-273.7;489.2;762.9
+286307;Banedanmarks tilskudspulje;Reservationsbev.;0.0;27.6;27.6;0.0
+286308;Anlægsprojekter på jernbanen;Anlægsbev.;3406.4;2730.1;2730.1;0.0
+286412;Baneprojekter, Vejdirektoratet;Anlægsbev.;1125.6;1710.8;1711.5;0.7
+287101;Bygningsstyrelsen (Statsvirksomhed);;43.1;31.4;337.8;306.4
+287102;Nedrivning af minkerhvervets produktionsanlæg;Anlægsbev.;928.1;442.3;442.3;0.0
+287201;Ejendomsvirksomhed vedrørende kontorbygninger mv. (Statsvirksomhed);;-170.8;-181.6;1082.5;1264.1
+287205;OPP-aftaler som finansiel leasing (Statsvirksomhed);;2.5;2.4;289.7;287.3
+287301;Ejendomsvirksomhed vedrørende uddannelses- og forskningsbygninger (Statsvirksomhed);;-252.1;-347.8;2083.9;2431.7
+287302;Bygherreforpligtelser;Reservationsbev.;9.5;3.7;3.7;0.0
+287303;Særlige anlægsopgaver;Anlægsbev.;0.0;43.1;43.1;0.0
+287410;Byggeprojekter, Vejdirektoratet;Anlægsbev.;0.0;0.0;61.8;61.8
+291101;Departementet;Driftsbev.;264.6;253.2;263.1;9.9
+291103;Monitorering og rapportering af optaget CO2 i jorde og skove;Reservationsbev.;1.7;3.0;3.0;0.0
+292101;Energistyrelsen;Driftsbev.;554.2;556.8;892.3;335.5
+292102;Forsyningstilsynet;Driftsbev.;5.1;14.6;118.2;103.6
+292104;Salg af CO2-kvoter;;-1849.8;-2194.0;0.0;2194.0
+292105;Indtægter ved overskridelse af CO2-udledningstilladelser;;0.0;0.0;0.0;0.0
+292107;Klimarådet;Driftsbev.;26.1;27.7;27.7;0.0
+292108;Puljer til eksportfremme;Reservationsbev.;10.1;14.6;14.6;0.0
+292111;Provenu fra salg af danske VE-andele;;-148.9;-203.8;0.0;203.8
+292115;Overførsel af uforbrugte midler fra grøn pulje;;0.0;0.0;0.0;0.0
+292116;Gebyrindtægter i forbindelse med CO2-lagringstilladelser;;0.0;0.0;0.0;0.0
+292117;Tilskud til understøttelse af ansøgninger til EU's Innovationsfond;Reservationsbev.;10.0;8.9;8.9;0.0
+292120;Udbud af lagerforpligtelse;Reservationsbev.;150.4;150.4;150.4;0.0
+292201;Tilskud til energiforskning;Reservationsbev.;570.9;500.1;500.1;0.0
+292202;Green Labs DK;Reservationsbev.;0.0;-0.2;-0.2;0.0
+292303;Gebyrindtægter i forbindelse med udbudsrunder;;-0.1;-0.1;0.0;0.1
+292304;Overskudsdeling ved statsdeltagelse i Nordsøaktiviteter;;0.0;0.0;0.0;0.0
+292306;Koncessionsafgift fra Akzo Nobel Salt A/S;;-11.1;-7.8;0.0;7.8
+292401;Udnyttelse af vedvarende energi og andre energiøkonomiske projekter;Reservationsbev.;3.7;3.8;3.8;0.0
+292410;Pulje til skrotningspræmie for olie- og gasfyr;Reservationsbev.;15.0;5.9;5.9;0.0
+292414;Infrastruktur til transport;Reservationsbev.;0.0;-0.2;-0.2;0.0
+292418;Energieffektiviseringsindsats;Reservationsbev.;5.6;5.6;5.6;0.0
+292419;Vedvarende energi til proces;Reservationsbev.;0.0;-0.7;-0.7;0.0
+292421;Biogas (til transport og proces);Lovbunden;26.3;5.5;5.5;0.0
+292427;Tilskud til energibesparelser;Reservationsbev.;138.6;38.2;190.3;152.1
+292430;Håndtering af grundbeløbets ophør;Reservationsbev.;0.0;0.9;0.9;0.0
+292432;Tilskud til udrulning af fjernvarme;Reservationsbev.;0.0;-98.4;-17.4;81.0
+292433;Tilskud til afkobling af gasnettet;Reservationsbev.;60.0;37.1;182.8;145.7
+292434;Tilskudspulje til energirenoveringer i offentlige bygninger (kommuner og regioner);;0.0;-11.6;-11.6;0.0
+292435;Pulje til støtte af lokale energifællesskaber;Reservationsbev.;4.5;3.2;3.2;0.0
+292436;Tilskudsordning til PtX-projekter;Lovbunden;0.9;0.0;0.0;0.0
+292509;Tilskud til opgradering eller rensning af biogas;Lovbunden;2191.6;2167.3;2167.3;0.0
+292512;Tilskud til vedvarende energi;Lovbunden;0.0;0.0;0.0;0.0
+292514;Udbetalinger til PSO-ordninger;Lovbunden;0.0;0.0;0.0;0.0
+292515;Moms på tilskud til vedvarende energi uden for udgiftsloft;Lovbunden;844.7;857.7;857.7;0.0
+292517;Screening og forundersøgelser til udbud af havvind;Reservationsbev.;1716.4;1687.6;1687.6;0.0
+292519;Puljer til fangst og lagring af CO2;Lovbunden;32.2;0.0;0.0;0.0
+292522;Tilskud vedrørende havvind;Lovbunden;76.1;118.2;118.2;0.0
+292523;Tilskud vedrørende landvind;Lovbunden;194.3;233.8;233.8;0.0
+292524;Tilskud vedrørende vind diverse;Lovbunden;6.0;24.0;24.0;0.0
+292525;Tilskud vedrørende solceller;Lovbunden;87.7;146.2;146.2;0.0
+292526;Tilskud vedrørende biomasse;Lovbunden;638.4;522.8;522.8;0.0
+292527;Tilskud vedrørende biogas;Lovbunden;215.1;232.0;232.0;0.0
+292528;Tilskud vedrørende teknologineutrale udbud;Lovbunden;25.0;17.6;17.6;0.0
+292529;Tilskud vedrørende decentral kraftvarme;Lovbunden;0.0;0.0;0.0;0.0
+292530;Tilskud vedrørende øvrige kategorier;Lovbunden;11.7;43.1;43.1;0.0
+292531;ELFORSK;Reservationsbev.;25.0;22.6;22.6;0.0
+292537;VE på mindre tilgængelige arealer;Reservationsbev.;9.8;8.2;8.2;0.0
+292538;Investeringsstøtte til grøn omstilling;Reservationsbev.;259.4;251.0;251.0;0.0
+292702;Klimastøtte til Arktis mv.;Reservationsbev.;0.0;-0.2;-0.2;0.0
+293101;Danmarks Meteorologiske Institut;Driftsbev.;228.8;233.8;428.6;194.8
+293102;Tilskud til internationale organisationer;Reservationsbev.;73.4;73.7;73.7;0.0
+293104;Danmarks Meteorologiske Institut, indtægter;;-7.4;-5.5;0.0;5.5
+293108;Klimastøtte til Arktis;Reservationsbev.;19.8;15.8;15.8;0.0
+294101;De Nationale Geologiske Undersøgelser for Danmark og Grønland - GEUS (Statsvirksomhed);;195.7;212.5;338.2;125.7
+296101;Geodatastyrelsen (Statsvirksomhed);;58.2;56.1;214.5;158.4
+296102;Udstykningsafgift;;-35.2;-38.3;0.0;38.3
+297101;Styrelsen for Dataforsyning og Infrastruktur (Statsvirksomhed);;345.6;382.2;448.4;66.2
+297205;Sektorfinansieret dækning af forsyningspligtudbyderes nettoomkostninger (underskudsdækning);;0.0;0.0;0.0;0.0
+351201;Ikke-fradragsberettiget købsmoms, drift;;10118.8;12001.9;12001.9;0.0
+351202;Ikke-fradragsberettiget købsmoms, anlæg;;4978.9;4970.3;4970.3;0.0
+361101;Politivæsenet og anklagemyndigheden;Lovbunden;1555.9;1477.7;2189.2;711.5
+361102;Kriminalforsorgen;Lovbunden;531.8;511.6;650.6;139.0
+361103;Forsvaret;Lovbunden;1687.0;1665.4;2024.1;358.7
+361104;Folkekirkens præster og provster;Lovbunden;267.7;260.3;388.7;128.4
+361108;Tjenestemænd i andre ministerier og styrelser mv.;Lovbunden;2597.9;2554.2;2752.4;198.2
+361110;Pensionsoverførsler;;1673.2;1604.1;1657.7;53.6
+361211;Bidrag i forbindelse med tjenestefrihed;;-6.5;-7.2;0.0;7.2
+361212;Bidrag til dækning af pensionsalderoptjening ved frivillig fratræden og seniorordninger;;-14.7;-2.4;0.0;2.4
+362101;Post Danmark A/S;Lovbunden;2227.3;2175.8;2205.6;29.8
+362102;DSB, sov.;Lovbunden;1232.1;1240.1;1297.5;57.4
+362103;Scandlines A/S;Lovbunden;144.3;147.6;145.4;-2.2
+362104;Danske Bank A/S, tidl. BG Bank A/S;Lovbunden;141.8;140.0;142.3;2.3
+362105;TDC A/S;Lovbunden;256.1;252.3;252.3;0.0
+362106;Naviair selvstændig offentlig virksomhed;Lovbunden;31.2;36.8;66.4;29.6
+362110;Øvrige selskabsansatte mv. med tjenestemandspensionsret;Lovbunden;93.3;85.3;87.7;2.4
+363101;Pensionsudgifter i folkeskolen mv.;Lovbunden;9239.3;9173.3;9267.1;93.8
+363102;Københavns kommunale skolevæsen;Lovbunden;429.9;426.3;426.3;0.0
+363103;Overtagne pensionsforpligtelser ved visse selvejende institutioner;Lovbunden;227.6;224.8;231.7;6.9
+363201;Civilarbejderloven;Lovbunden;722.3;680.5;708.9;28.4
+363220;Pensionsforpligtelser i Grønland og på Færøerne;Lovbunden;326.4;325.0;330.6;5.6
+363230;Øvrige statslige pensionsordninger;Lovbunden;4438.9;4341.6;4625.3;283.7
+363301;Understøttelser til ikke-tjenestemænd;Lovbunden;11.8;8.5;16.8;8.3
+364101;Pensionsberegnings- og anvisningsopgaver uden for statstjenestemandspensionsordningen;;0.0;0.0;166.7;166.7
+365101;Indekstillæg;Lovbunden;499.7;416.5;416.5;0.0
+366101;Betaling til Udbetaling Danmark for administration af pensionsvæsenet;Reservationsbev.;50.2;47.3;47.3;0.0
+366120;Afskrivning af uerholdelige pensionsbeløb;Lovbunden;1.8;1.6;1.6;0.0
+366121;Renter;;0.0;0.6;0.6;0.0
+371101;Renter;;9437.4;8546.2;9767.5;1221.3
+371103;Øvrige driftsudgifter;;47.7;44.5;44.5;0.0
+371104;Renter af egne værdipapirer og derivater;;191.8;705.5;705.5;0.0
+371111;Fordelte emissionskurstab;;-0.4;-486.4;-486.4;0.0
+371112;Indeksopskrivning;;750.6;988.7;988.7;0.0
+371201;Renter;;-83.5;289.4;1421.6;1132.2
+371203;Øvrige driftsudgifter;;10.5;8.0;8.0;0.0
+371211;Fordelte emissionskurstab;;0.1;94.7;94.7;0.0
+371213;Realiserede valutakursreguleringer på den udenlandske statsgæld;;0.0;19.3;1700.7;1681.4
+372101;Renter af statens mellemværende med Danmarks Nationalbank;;-5423.6;-4179.6;0.0;4179.6
+372102;Overskud fra Danmarks Nationalbank;;0.0;0.0;0.0;0.0
+372301;Fællesstatslige mellemværender;;0.2;-1.2;0.0;1.2
+372303;SKB/OBS, pengeformidling og selvstændig likviditet;;-2609.1;-2920.3;313.7;3234.0
+375201;Driftsbudget;;359.3;278.2;465.5;187.3
+375401;Driftsbudget;;-19.0;-13.7;-1.1;12.6
+375501;Renter vedr. almene boligobligationer;;-798.9;-791.9;823.2;1615.1
+375601;Renter vedr. friplejeboligobligationer;;0.0;-0.7;0.1;0.8
+375701;Renter vedr. KommuneKredits obligationer;;0.0;-106.9;299.5;406.4
+376102;Genudlån til Investeringsfonden for Udviklingslande;;-7.5;-12.0;-1.1;10.9
+376103;Genudlån til Udbetaling Danmark;;-3.7;-4.0;0.0;4.0
+376105;Genudlån til Danmarks Radio;;-34.0;-32.5;1.0;33.5
+376106;Genudlån til Danmarks Grønne Fremtidsfond;;-16.2;-15.8;-6.7;9.1
+376107;Genudlån til Kalaallit International A/S;;-48.4;-36.4;8.0;44.4
+376109;Genudlån til LD Fonde;;-1102.0;-1005.6;0.0;1005.6
+376110;Genudlån til Evida;;11.8;11.8;24.3;12.5
+376113;Genudlån til Naviair;;-0.1;-0.1;-0.1;0.0
+376114;Genudlån til SAS;;0.0;0.0;0.0;0.0
+376115;Genudlån til Danmarks Eksport- og Investeringsfond;;-929.1;-745.1;-174.3;570.8
+376120;Genudlån til Uddannelses- og Forskningsstyrelsen;;-548.1;-712.3;0.0;712.3
+376122;Genudlån til Beskæftigelsesministeriets departement;;-0.1;-0.1;0.0;0.1
+376126;Statslån til Landsbyggefonden, Social- og Boligministeriet;;-203.2;-181.2;0.0;181.2
+376140;Genudlån til Sund og Bælt Holding A/S;;-12.1;-11.3;-1.8;9.5
+376141;Genudlån til Femern Bælt A/S;;-11.0;-11.0;7.0;18.0
+376142;Genudlån til A/S Femern Landanlæg;;-280.7;-205.8;219.6;425.4
+376143;Genudlån til Ring 3 Letbane I/S;;-145.9;-145.4;-54.1;91.3
+376150;Genudlån til Metroselskabet I/S;;-272.1;-273.5;119.2;392.7
+376151;Genudlån til Udviklingsselskabet By og Havn I/S;;-351.6;-349.6;-17.2;332.4
+376152;Genudlån til A/S Storebælt;;-161.3;-103.9;121.3;225.2
+376153;Genudlån til A/S Øresundsforbindelsen;;-173.8;-196.7;13.4;210.1
+376154;Genudlån til Energinet;;-667.4;-538.1;162.7;700.8
+376156;Genudlån til Nordsøfonden;;0.0;0.0;0.0;0.0
+376160;Indenlandske genudlån til Danmarks Skibskredit A/S;;0.0;0.0;0.0;0.0
+376161;Udenlandske genudlån til Danmarks Skibskredit A/S;;0.0;0.0;0.0;0.0
+376162;Genudlån til EKF Danmarks Eksportkredit;;0.0;0.0;0.0;0.0
+376201;Provision af lån med statsgaranti mv.;;-368.8;-358.3;0.0;358.3
+376301;Renter af særlige mellemværender;;-7.7;-8.1;6.8;14.9
+376401;Kreditrisici i forbindelse med lån og garantier;;-1229.1;-1392.5;0.0;1392.5
+377101;Diskontering af tilsagnsordninger;;-826.3;-672.4;253.2;925.6
+381101;Personskatter;;-428335.9;-438079.8;0.0;438079.8
+381111;Afgift af dødsboer og gaver;;-5304.0;-8508.9;0.0;8508.9
+381201;Børne- og ungeydelse;Lovbunden;16647.6;16580.7;16588.1;7.4
+381301;Indkomstskat af selskaber;;-113422.0;-103314.9;0.0;103314.9
+381311;Kulbrinteskat;;-2612.0;-1574.0;0.0;1574.0
+381401;Pensionsafkastskat;;-17800.0;-42507.4;0.0;42507.4
+381501;Tilbagebetalingsordning vedr. ejendomsskatter;Lovbunden;3300.0;3146.1;3146.1;0.0
+381502;Kompensation af kommuner for tilbagebetaling vedr. ejendomsskatter;;50.0;0.0;0.0;0.0
+381503;Kompensation til kommuner for eftergivelse af efterreguleret grundskyld;Lovbunden;13.0;0.0;0.0;0.0
+381601;Tinglysningsafgift mv.;;-6450.0;-8610.3;0.0;8610.3
+381701;Grundskyld og dækningsafgift af erhvervsejendomme mv.;;5500.0;5162.1;0.0;-5162.1
+381702;Kompensation til kommunerne for stigningsbegrænsning på dækningsafgift for visse;;362.6;362.6;0.0;-362.6
+381971;Bøder, konfiskationer mv.;;-475.0;-573.8;0.0;573.8
+382101;Merværdiafgift;;-273600.0;-283649.5;0.0;283649.5
+382201;Afgifter på el, gas og kul;;-10489.1;-10410.8;0.0;10410.8
+382203;Afgift af olieprodukter;;-6283.9;-5525.1;0.0;5525.1
+382205;Benzinafgift;;-5495.0;-5452.3;0.0;5452.3
+382301;Ejerafgift mv.;;-10200.0;-9152.5;0.0;9152.5
+382303;Registreringsafgift;;-7300.0;-5041.1;0.0;5041.1
+382305;Afgift af ansvarsforsikringer;;-1400.0;-1628.8;0.0;1628.8
+382307;Afgift af vejbenyttelse;;-19.0;5.4;0.0;-5.4
+382308;Kilometerbaseret vejafgift for lastbiler;;-2150.0;-1960.3;0.0;1960.3
+382401;Miljøafgifter;;-18162.0;-18189.5;0.0;18189.5
+382701;Afgifter på spil;;-2561.5;-2701.0;0.0;2701.0
+382801;Afgift på øl, vin og spiritus;;-3670.0;-3471.9;0.0;3471.9
+382803;Tobaksafgift;;-7445.0;-7109.3;0.0;7109.3
+382805;Afgifter på chokolade mv. og konsumis;;-2780.0;-2707.2;0.0;2707.2
+382811;Afgifter i henhold til lov om forskellige forbrugsafgifter;;-840.0;-1096.6;0.0;1096.6
+382821;Afgift af lystfartøjsforsikringer;;-130.0;-118.3;0.0;118.3
+382871;Diverse afgifter;;-120.0;-119.2;0.0;119.2
+384102;Lønsumsafgift;;-11770.0;-12237.0;0.0;12237.0
+384201;Afgift på arbejdsskader;;-680.0;-980.4;0.0;980.4
+386101;Renteindtægter mv.;;-7220.0;-4870.0;7190.0;12060.0
+387101;Udlån i forbindelse med lov om rentefrie lån mv. i forbindelse med COVID-19;;0.0;-32.5;85.5;118.0
+387102;Udlån i medfør af ejendomsskatteloven;;1800.0;1641.4;1840.8;199.4
+389101;Tilskud fra EU ifm. EU's genopretningsfond;;-780.0;-780.0;0.0;780.0
+402103;Genudlån til Udbetaling Danmark;;-17.8;26.0;38.1;12.1
+402105;Genudlån til Danmarks Radio;;-101.0;-97.6;521.4;619.0
+402106;Genudlån til Danmarks Grønne Fremtidsfond;;124.0;316.3;316.3;0.0
+402107;Genudlån til Kalaallit International A/S;;1112.5;778.4;778.4;0.0
+402109;Genudlån til LD Fonde;;-1907.0;-2043.6;1006.7;3050.3
+402110;Genudlån til Evida;;0.0;0.0;0.0;0.0
+402111;Genudlån til Vækstfonden;;0.0;0.0;0.0;0.0
+402113;Genudlån til Naviair;;0.0;0.0;0.0;0.0
+402115;Genudlån til Danmarks Eksport- og Investeringsfond;;1512.3;-2461.4;7193.2;9654.6
+402120;Genudlån til Uddannelses- og Forskningsstyrelsen;;-774.5;-1610.7;1928.1;3538.8
+402122;Genudlån til Beskæftigelsesministeriets departement;;-0.5;0.5;1.9;1.4
+402126;Statslån til Landsbyggefonden, Social- og Boligministeriet;;1329.4;1307.4;1307.4;0.0
+402140;Genudlån til Sund og Bælt Holding A/S;;0.0;-500.0;0.0;500.0
+402141;Genudlån til Femern Bælt A/S;;0.0;0.0;0.0;0.0
+402142;Genudlån til A/S Femern Landanlæg;;8200.0;8551.8;8901.8;350.0
+402143;Genudlån til Ring 3 Letbane I/S;;1200.0;1039.0;1639.0;600.0
+402150;Genudlån til Metroselskabet I/S;;1800.0;-314.6;5135.4;5450.0
+402151;Genudlån til Udviklingsselskabet By og Havn I/S;;2900.0;1291.7;3091.0;1799.3
+402152;Genudlån til A/S Storebælt;;-425.0;-1044.4;3024.8;4069.2
+402153;Genudlån til A/S Øresundsforbindelsen;;-1400.0;566.0;2666.0;2100.0
+402154;Genudlån til Energinet;;6027.5;-761.1;9338.9;10100.0
+404101;Ordningen om selvstændig likviditets nettoinvesteringer;;2426.5;1669.5;6063.9;4394.4
+411101;Fordelte emissionskurstab;;-1455.7;-3.8;-974.6;-970.8
+411111;Indeksopskrivning;;389.4;63.0;-988.7;-1051.7
+411201;Periodiserede renter;;216.6;306.8;0.0;-306.8
+412101;Statens almindelige beholdningsbevægelser;;7582.6;2515.6;-3655.6;-6171.2
+412201;Fondenes beholdningsbevægelser;;0.0;0.9;0.0;-0.9
+413101;Realiserede valutakursreguleringer på den udenlandske statsgæld;;0.0;-19.3;1681.4;1700.7
+413102;Valutakursreguleringer på udenlandske genudlån;;0.0;0.0;0.0;0.0
+421101;Indenlandsk statsgæld;;-3179.5;36402.2;202705.4;166303.2
+421201;Udenlandsk statsgæld;;-1544.4;873.1;59326.1;58453.0
+421301;Træk på Danmarks Nationalbank;;19655.3;-50238.5;0.0;50238.5
