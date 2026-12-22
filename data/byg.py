@@ -138,6 +138,14 @@ def ansatte(kode):
     return kvartaler, sorted(([n, r1(a), round(b / a)] for n, (a, b) in grupper.items()), key=lambda t: -t[1])
 
 
+def soegning(kode):
+    """Søgeord og mønster, så siden selv kan hente det nyeste fra Folketinget. None, når navnet er for almindeligt."""
+    ord_, moenster, versaler = inst.soegeord(kode)
+    if not ord_:
+        return None
+    return {'ord': ord_, 'moenster': re.sub(r'\\([ \-&])', r'\1', moenster), 'versaler': versaler}
+
+
 def byg_institution(kode, omtale):
     S = inst.konti(kode)
     punkter = beregn_aar(kode, S)
@@ -178,9 +186,9 @@ def byg_institution(kode, omtale):
     return {
         'kode': kode, 'navn': navn, 'alias': alias, 'note': note, 'ministerium': m, 'ministerium2026': m26,
         'aar': punkter, 'forslag': z, 'udgifter': udgift, 'andreKonti': andre, 'flyttet': flyttede_aar(punkter),
-        'indtaegtsdaekket': abs(nu['endelig']) < 0.1 * max(1, nu['udgifter']),  # lever næsten kun af egne indtægter
+        'indtaegtsdaekket': nu['udgifter'] > 1 and abs(nu['endelig']) < 0.1 * nu['udgifter'],  # lever næsten kun af egne indtægter
         'loen': kvartaler, 'grupper': grupper, 'departement': dep,
-        'spoergsmaal': omtale.get(kode, 0), 'soegbar': bool(inst.soegeord(kode)[0]),
+        'spoergsmaal': omtale.get(kode, 0), 'soeg': soegning(kode),
     }
 
 

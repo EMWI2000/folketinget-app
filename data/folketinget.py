@@ -233,7 +233,7 @@ def main():
         kilder_ = [z for z in (sv, x) if z]
         sag = next((k['Sag'] for z in kilder_ for k in z.get('SagDokument') or [] if k.get('Sag')), None)
         url = next((f['filurl'] for z in kilder_ for f in z.get('Fil') or [] if f.get('filurl')), None)
-        poster.append({'type': 'spoergsmaal', 'dato': (sv or y)['dato'][:10], 'stillet': y['dato'][:10], 'emne': emne(y['titel']), 'svar': svarstatus(x, sv, sag),
+        poster.append({'type': 'spoergsmaal', 'dok': q, 'dato': (sv or y)['dato'][:10], 'stillet': y['dato'][:10], 'emne': emne(y['titel']), 'svar': svarstatus(x, sv, sag),
                        'spoergere': (stillere(x) if x else []) or (stillere(sv) if sv else []), 'nr': (sag['nummer'] or sag['titelkort']) if sag else '',
                        'url': url, 'institutioner': sorted(ks)})
     for s in sager:
