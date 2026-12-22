@@ -12,6 +12,7 @@ import { aksedecimaler } from '../lib/graf'
 import { NAESTE, NU, institutionslink } from '../lib/institution'
 import type { Maal } from '../lib/institution'
 import { HOEJST, NOEGLETAL, aarspunkter, basisaar, laesValg, skrivValg, somIndeks, tilfoej, udgiftsandele } from '../lib/sammenlign'
+import { kolonneantal } from '../lib/tabel'
 
 const FORSLAG: [string, string][] = [
   ['Politi, domstole og fængsler', '112301,114102,113101'],
@@ -111,8 +112,6 @@ function Hovedraekke({ valgte }: { valgte: Valgt[] }) {
   )
 }
 
-const tabelbredde = (antal: number) => ({ minWidth: 170 + antal * 118 })
-
 function Noegletal({ valgte }: { valgte: Valgt[] }) {
   return (
     <>
@@ -123,7 +122,7 @@ function Noegletal({ valgte }: { valgte: Valgt[] }) {
         </button>
       </div>
       <div className="rul">
-        <table className="modhinanden" style={tabelbredde(valgte.length)}>
+        <table className="modhinanden" style={kolonneantal(valgte.length)}>
           <Hovedraekke valgte={valgte} />
           <tbody>
             {NOEGLETAL.map((n) => (
@@ -214,7 +213,7 @@ function Udvikling({ valgte }: { valgte: Valgt[] }) {
         <details className="mt-3.5">
           <summary>Vis tallene som tabel</summary>
           <div className="rul">
-            <table className="modhinanden" style={tabelbredde(valgte.length)}>
+            <table className="modhinanden" style={kolonneantal(valgte.length)}>
               <Hovedraekke valgte={valgte} />
               <tbody>
                 {aar.map((y) => (
@@ -252,7 +251,7 @@ function Fordeling({ valgte }: { valgte: Valgt[] }) {
         <h2>Hvad pengene bruges på</h2>
         <p className="under">Procent af udgifterne i finansloven for {NU}</p>
         <div className="rul mt-3">
-          <table className="modhinanden" style={tabelbredde(valgte.length)}>
+          <table className="modhinanden" style={kolonneantal(valgte.length)}>
             <Hovedraekke valgte={valgte} />
             <tbody>
               {andele.map((x) => (

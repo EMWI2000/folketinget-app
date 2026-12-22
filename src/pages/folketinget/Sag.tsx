@@ -82,7 +82,7 @@ function Visning({ sag }: { sag: OdaSag }) {
             {udfald && <Stemmer udfald={udfald} afstemning={afstemning} />}
             <Dokumenter id={sag.id} link={link} />
           </div>
-          <aside>
+          <div>
             {trin.length > 0 && (
               <>
                 <h2>Forløb</h2>
@@ -114,7 +114,7 @@ function Visning({ sag }: { sag: OdaSag }) {
                 </a>
               </p>
             )}
-          </aside>
+          </div>
         </div>
       </section>
     </>

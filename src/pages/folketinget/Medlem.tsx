@@ -87,7 +87,7 @@ function OmInstitutioner({ spoergsmaal }: { spoergsmaal: Spoergsmaal[] }) {
             </button>
           )}
         </div>
-        <aside>
+        <div>
           <h2>Spørger mest om</h2>
           <p className="under">Antal spørgsmål siden {datoLang(omtale.fra)}</p>
           <Bjaelker
@@ -96,7 +96,7 @@ function OmInstitutioner({ spoergsmaal }: { spoergsmaal: Spoergsmaal[] }) {
               return { id: kode, navn: <Link to={institutionslink(r)}>{r.navn}</Link>, vaerdi: n, tekst: tal(n) }
             })}
           />
-        </aside>
+        </div>
       </div>
     </section>
   )

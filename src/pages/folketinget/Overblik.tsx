@@ -46,7 +46,7 @@ export default function Overblik() {
       <section className="band sektion">
         <div className="delt">
           <Sagsliste institutioner={institutioner} omtale={omtale} />
-          <aside>
+          <div>
             <DuFoelger institutioner={institutioner} omtale={omtale} />
             <h2>Mest nævnt</h2>
             <p className="under">Antal spørgsmål siden {datoLang(omtale.fra)}</p>
@@ -71,7 +71,7 @@ export default function Overblik() {
                 tekst: tal(n),
               }))}
             />
-          </aside>
+          </div>
         </div>
       </section>
     </>

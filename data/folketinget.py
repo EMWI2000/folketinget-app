@@ -144,7 +144,7 @@ def emne(t):
     t = re.sub(r'^(foreløbigt |endeligt |supplerende )?svar på ', '', t, flags=re.I)
     t = re.sub(r'^((MFU|Samråds|Spm\./MFU|Ministersamråds)[- ]?)?\s*(spm\.?|spørgsmål)( nr\.)?(\s+[A-ZÆØÅ]{0,3}\s?\d+)?[,:]?\s*', '', t, flags=re.I)
     t = re.sub(r'^(om|:)[,:]?\s+', '', t, flags=re.I)
-    t = re.sub(r',?\s*(til|fra) (den |det )?[a-zæøå,\- ]*(minister(en)?|udvalget)( og [a-zæøå,\- ]*ministeren)?\.?$', '', t).strip()
+    t = re.sub(r',?\s*(til|fra) (den |det )?[a-zæøå,\- ]*(minister(en)?|udvalget)( og [a-zæøå,\- ]*ministeren)?\.?$', '', t).strip(' ,:;')
     t = re.sub(r'(?<!m\.v)(?<!mv)(?<!m\.m)(?<!mm)(?<!m\.fl)(?<!mfl)(?<!kr)\.$', '', t)
     return t[:1].upper() + t[1:]
 

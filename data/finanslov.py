@@ -242,10 +242,11 @@ def byg_finanslov(institutioner):
         'summer': {**{str(y): sum_paragraf(y) for y in AAR}, str(FORSLAG_AAR): {p: [r1(a), r1(b)] for p, (a, b) in sorted(sum_2027.items())}},
         'konti': sorted(oversigt, key=lambda o: (o['kode'], -o['slut'])),
     }
-    print(f'{len(oversigt)} konti i alt, {len(par)} af {sum(1 for K in kaeder if SIDSTE in K)} konti i finansloven for 2026 er genfundet i forslaget for 2027')
+    i_2026 = sum(SIDSTE in K for K in kaeder)
+    print(f'{len(oversigt)} konti i alt, {len(par)} af {i_2026} konti i finansloven for 2026 er genfundet i forslaget for 2027')
     foelges = [K for K in kaeder if SIDSTE in K and inst.stoerrelse(K[SIDSTE], SIDSTE) > 0]
     print(f'{sum(1 for K in foelges if FOERSTE in K)} af {len(foelges)} konti i 2026 kan følges tilbage til 2020, {sum(1 for K in foelges if len(set(K.values())) > 1)} har skiftet nummer')
     print('finanslov.json', skriv('finanslov.json', ud) // 1024, 'KB')
     ialt = sum(skriv(f'konti/{p}.json', sorted(L, key=lambda d: d['id']), linjevis=True) for p, L in detaljer.items())
     print(f'konti/*.json {ialt // 1024} KB i {len(detaljer)} filer')
-    return fejl
+    return fejl, {'ens': len(par), 'ialt': i_2026}

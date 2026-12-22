@@ -83,7 +83,7 @@ class Fil:
             naeste = linjer[i + 1][0] if i + 1 < len(linjer) else ''
             # Paragraffer og standardkonti har begge to cifre. En paragraf efterfølges af et hovedområde på tre.
             if len(kode) == 2 and len(naeste) == 3 and naeste.startswith(kode):
-                self.paragraf[kode] = navn
+                self.paragraf[kode] = navn.replace(' f. ', ' for ')
                 hoved = under = None
             elif len(kode) == 3:
                 hoved = under = None

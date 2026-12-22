@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import { NU } from '../lib/institution'
+import { AFRUNDING, NU } from '../lib/institution'
 import type { Soejle } from '../lib/institution'
 import { beloeb, fortegn, tal } from '../lib/format'
 import { akse, aksedecimaler } from '../lib/graf'
@@ -45,7 +45,6 @@ export function Aarsgraf({ soejler, beskrivelse }: { soejler: Soejle[]; beskrive
   const [ref, bredde] = useBredde<HTMLDivElement>()
   const [vist, setVist] = useState<number | null>(null)
   const [iFokus, setIFokus] = useState(0)
-  const skravering = useId()
 
   return (
     <div className="graf" ref={ref}>
@@ -54,14 +53,12 @@ export function Aarsgraf({ soejler, beskrivelse }: { soejler: Soejle[]; beskrive
           soejler={soejler}
           bredde={bredde}
           beskrivelse={beskrivelse}
-          skravering={skravering}
           vist={vist}
           setVist={setVist}
           iFokus={Math.min(iFokus, soejler.length - 1)}
           setIFokus={setIFokus}
         />
       )}
-      <Forklaring soejler={soejler} skravering={skravering} />
     </div>
   )
 }
@@ -70,14 +67,14 @@ interface TegningProps {
   soejler: Soejle[]
   bredde: number
   beskrivelse: string
-  skravering: string
   vist: number | null
   setVist: (nr: number | null) => void
   iFokus: number
   setIFokus: (nr: number) => void
 }
 
-function Tegning({ soejler, bredde, beskrivelse, skravering, vist, setVist, iFokus, setIFokus }: TegningProps) {
+function Tegning({ soejler, bredde, beskrivelse, vist, setVist, iFokus, setIFokus }: TegningProps) {
+  const skravering = useId()
   const smal = bredde < 560
   const nogetFlyttet = soejler.some((x) => x.flyttet)
   const hoejde = (smal ? 250 : 330) + (nogetFlyttet ? 14 : 0)
@@ -187,8 +184,17 @@ function Tegning({ soejler, bredde, beskrivelse, skravering, vist, setVist, iFok
           ))}
         </Tip>
       )}
+      <Forklaring soejler={soejler} mellemrum={mellemrum} skravering={skravering} />
     </>
   )
+}
+
+/** Hvordan søjlen tegnes. En ændring vises kun, når den er til at se og ikke bare er afrunding. */
+function soejleform({ beloeb: endelig, vedtaget, aendret }: Soejle, mellemrum: number): 'ens' | 'haevet' | 'saenket' | 'ukendt' {
+  if (aendret == null || vedtaget == null) return 'ukendt'
+  const mindst = Math.max(mellemrum, AFRUNDING)
+  if (aendret > mindst && vedtaget >= 0) return 'haevet'
+  return aendret < -mindst && endelig >= 0 ? 'saenket' : 'ens'
 }
 
 interface AarssoejleProps {
@@ -199,9 +205,11 @@ interface AarssoejleProps {
 
 /** Vedtaget bevilling med årets ændring oven på eller skåret af */
 function Aarssoejle({ x, sti, mellemrum }: AarssoejleProps) {
-  const { beloeb: endelig, vedtaget, aendret } = x
-  if (aendret == null || vedtaget == null) return <path className="g-ukendt" d={sti(0, endelig)} />
-  if (aendret > mellemrum && vedtaget >= 0) {
+  const endelig = x.beloeb
+  const vedtaget = x.vedtaget ?? 0
+  const form = soejleform(x, mellemrum)
+  if (form === 'ukendt') return <path className="g-ukendt" d={sti(0, endelig)} />
+  if (form === 'haevet') {
     return (
       <>
         <path className="g-vedtaget" d={sti(0, vedtaget, false)} />
@@ -209,7 +217,7 @@ function Aarssoejle({ x, sti, mellemrum }: AarssoejleProps) {
       </>
     )
   }
-  if (aendret < -mellemrum && endelig >= 0) {
+  if (form === 'saenket') {
     return (
       <>
         <path className="g-vedtaget" d={sti(0, endelig, false)} />
@@ -241,13 +249,13 @@ export function Tip({ x, afstand, bredde, titel, children }: TipProps) {
   )
 }
 
-function Forklaring({ soejler, skravering }: { soejler: Soejle[]; skravering: string }) {
+function Forklaring({ soejler, mellemrum, skravering }: { soejler: Soejle[]; mellemrum: number; skravering: string }) {
   const har = (f: (x: Soejle) => boolean) => soejler.some(f)
   const firkant = (klasse: string, fill?: string) => <rect className={klasse} fill={fill} x="1" y="1" width="12" height="12" rx="3" />
   const punkter: [string, ReactNode][] = []
   if (har((x) => x.vedtaget != null)) punkter.push(['Vedtaget finanslov', firkant('g-vedtaget')])
-  if (har((x) => (x.aendret ?? 0) > 0.05)) punkter.push(['Hævet i årets løb', firkant('g-haevet')])
-  if (har((x) => (x.aendret ?? 0) < -0.05)) punkter.push(['Sænket i årets løb', firkant('g-saenket')])
+  if (har((x) => soejleform(x, mellemrum) === 'haevet')) punkter.push(['Hævet i årets løb', firkant('g-haevet')])
+  if (har((x) => soejleform(x, mellemrum) === 'saenket')) punkter.push(['Sænket i årets løb', firkant('g-saenket')])
   if (har((x) => x.slags === 'aar' && x.aendret == null)) punkter.push(['Endelig bevilling, kan ikke deles op', firkant('g-ukendt')])
   if (har((x) => x.forbrug != null)) punkter.push(['Forbrug', <circle className="g-forbrug" cx="7" cy="7" r="6" />])
   if (har((x) => x.slags === 'forslag')) punkter.push(['Forslag for 2027', firkant('g-forslag', `url(#${skravering})`)])

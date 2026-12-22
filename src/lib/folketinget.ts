@@ -159,11 +159,6 @@ export function nuvaerendeSamling(perioder: Periode[], idag: string): Periode | 
   return perioder.find((p) => p.startdato.slice(0, 10) <= idag) ?? perioder[perioder.length - 1]
 }
 
-/** Første dag i samlingen, der er i gang, som "2026-10-06" */
-export function samlingstart(p: Periode): string {
-  return p.startdato.slice(0, 10)
-}
-
 const FT_MAPPE: Record<number, [mappe: string, foran: string]> = {
   2: ['forespoergsel', 'F'],
   3: ['lovforslag', 'L'],
@@ -232,7 +227,7 @@ export function emne(titel: string): string {
     .replace(/^((MFU|Samråds|Spm\.\/MFU|Ministersamråds)[- ]?)?\s*(spm\.?|spørgsmål)( nr\.)?(\s+[A-ZÆØÅ]{0,3}\s?\d+)?[,:]?\s*/i, '')
     .replace(/^(om|:)[,:]?\s+/i, '')
     .replace(/,?\s*(til|fra) (den |det )?[a-zæøå,\- ]*(minister(en)?|udvalget)( og [a-zæøå,\- ]*ministeren)?\.?$/, '')
-    .trim()
+    .replace(/^[\s,:;]+|[\s,:;]+$/g, '')
     .replace(/(?<!m\.v|mv|m\.m|mm|m\.fl|mfl|kr)\.$/, '')
   return t.charAt(0).toUpperCase() + t.slice(1)
 }

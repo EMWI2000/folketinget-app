@@ -20,7 +20,7 @@ const ORDEN: [Orden, string][] = [
 
 const VAERDI: Record<Exclude<Orden, 'navn'>, (r: Institution) => number> = {
   bevilling: (r) => sidste(r).endelig,
-  aarsvaerk,
+  aarsvaerk: (r) => aarsvaerk(r) ?? -Infinity,
   spoergsmaal: (r) => r.spoergsmaal,
   siden2020: (r) => siden2020(r) ?? -Infinity,
   til2027: (r) => til2027(r)?.procent ?? -Infinity,
@@ -67,6 +67,7 @@ export default function Institutioner() {
   const liste = sorter(fundne, orden)
   const stoerst = Math.max(...alle.map((r) => sidste(r).endelig))
   const medSpoergsmaal = alle.filter((r) => r.spoergsmaal).length
+  const medLoen = alle.filter((r) => aarsvaerk(r) != null)
   const kanFoelges = alle.filter((r) => siden2020(r) != null).length
 
   return (
@@ -76,9 +77,9 @@ export default function Institutioner() {
         fane="Statens institutioner"
         fund={
           <>
-            Se, hvad de får på finansloven, hvad de bruger, og hvad Folketinget spørger om. De har{' '}
-            {tal(alle.reduce((t, r) => t + aarsvaerk(r), 0))} årsværk tilsammen, og {medSpoergsmaal} af dem er nævnt i spørgsmål siden 7.
-            oktober 2025.
+            Se, hvad de får på finansloven, hvad de bruger, og hvad Folketinget spørger om. {medSpoergsmaal} af dem er nævnt i
+            spørgsmål siden 7. oktober 2025. De {medLoen.length}, der er løntal for, har{' '}
+            {tal(medLoen.reduce((t, r) => t + aarsvaerk(r)!, 0))} årsværk tilsammen.
           </>
         }
       />

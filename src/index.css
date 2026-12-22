@@ -349,7 +349,7 @@
 
   .undermenu {
     display: flex;
-    gap: 0 22px;
+    gap: 0 clamp(6px, 2.6vw, 22px);
     overflow-x: auto;
     border-top: 1px solid color-mix(in srgb, #fff 28%, transparent);
     scrollbar-width: none;
@@ -360,7 +360,7 @@
     flex: none;
     align-items: center;
     min-height: 44px;
-    font-size: 15px;
+    font-size: clamp(13px, 3.6vw, 15px);
     font-weight: 500;
     text-decoration: none;
     border-bottom: 2px solid transparent;
@@ -809,9 +809,14 @@
   .maerker {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-top: 2px;
+    gap: 2px 14px;
+    margin-top: 1px;
     font-size: 14px;
+  }
+
+  /* Mindst 24 px at ramme på en telefon */
+  .maerker > * {
+    padding-block: 2px;
   }
 
   .afstemninger {
@@ -923,6 +928,37 @@
     margin-top: 4px;
   }
 
+  .ordliste {
+    margin-top: 12px;
+    border-top: 1px solid var(--streg);
+  }
+
+  .ordliste > div {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 2px 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--streg);
+  }
+
+  .ordliste dt {
+    font-weight: 600;
+  }
+
+  .ordtabel {
+    margin-top: 8px;
+  }
+
+  .ordtabel th,
+  .ordtabel td {
+    width: 50%;
+    text-align: left;
+  }
+
+  .ordtabel td:first-child {
+    padding-right: 20px;
+  }
+
   /* ---------- Tabeller ---------- */
   .rul {
     overflow-x: auto;
@@ -968,7 +1004,11 @@
 
   /* Én kolonne pr. institution. Rækkens navn bliver stående, når tabellen rulles til siden. */
   .modhinanden {
+    --foerste: 190px;
+    --kolonne: 114px;
     table-layout: fixed;
+    min-width: calc(var(--foerste) + var(--kolonner) * var(--kolonne));
+    max-width: calc(var(--foerste) + var(--kolonner) * 240px);
   }
 
   .modhinanden th[scope='col'] {
@@ -987,6 +1027,7 @@
   .modhinanden th:first-child {
     position: sticky;
     left: 0;
+    width: var(--foerste);
     z-index: 1;
     padding-right: 10px;
     background: var(--bg);
@@ -1014,12 +1055,164 @@
     text-align: left;
   }
 
-  .aarstabel {
-    min-width: 720px;
+  /* ---------- Løn ---------- */
+  .loenvalg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    align-items: start;
+    gap: 12px;
   }
 
+  .delt.loen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .filtre .hele {
+    grid-column: 1 / -1;
+  }
+
+  .flervalg {
+    font-size: 14px;
+  }
+
+  .flervalg summary {
+    display: block;
+    min-height: 0;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .flervalg summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Ligner de almindelige valgfelter ved siden af */
+  .flervalg summary b {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    border: 1px solid var(--graa);
+    border-radius: 8px;
+  }
+
+  .flervalg summary b::after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+
+  .flervalg[open] summary b::after {
+    margin-top: 4px;
+    rotate: 225deg;
+  }
+
+  .flervalg > div {
+    margin-top: 6px;
+    padding: 10px;
+    background: var(--flade);
+    border-radius: 8px;
+  }
+
+  .flervalg .knapper {
+    gap: 4px 16px;
+    margin-top: 6px;
+  }
+
+  .flervalg .tekstknap {
+    min-height: 32px;
+  }
+
+  .flervalg .krydsliste {
+    max-height: 300px;
+  }
+
+  .krydsliste {
+    max-height: min(68vh, 640px);
+    margin-top: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kryds {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 8px 7px 2px;
+    font-size: 15px;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .kryds:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+
+  .kryds input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    translate: 0 3px;
+    accent-color: var(--ink);
+  }
+
+  .kryds > span:not(.meta) {
+    flex: 1;
+    overflow-wrap: break-word;
+  }
+
+  .kryds small {
+    display: block;
+    font-size: 13px;
+    color: var(--svag);
+  }
+
+  .kryds b,
+  .kryds .meta {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arbejdspladser .krydsliste > li {
+    border-bottom: 1px solid var(--streg);
+  }
+
+  /* Listen bliver stående, mens man læser resultatet ved siden af */
+  @media (min-width: 941px) {
+    .arbejdspladser {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+    }
+  }
+
+  .aarstabel {
+    --foerste: 200px;
+    table-layout: fixed;
+    min-width: calc(var(--foerste) + var(--kolonner) * 68px);
+  }
+
+  .aarstabel th:first-child,
   .aarstabel td:first-child {
-    min-width: 200px;
+    position: sticky;
+    left: 0;
+    width: var(--foerste);
+    z-index: 1;
+    padding-right: 10px;
+    background: var(--bg);
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 
   .venstre {
@@ -1029,8 +1222,13 @@
   /* ---------- Små skærme ---------- */
   @media (max-width: 940px) {
     .delt,
-    .delt.lige {
+    .delt.lige,
+    .delt.loen {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .krydsliste {
+      max-height: 380px;
     }
 
     .filtre,
@@ -1069,7 +1267,18 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .filtre.to {
+    /* To valgte og en kolonne mere kan være på en telefon */
+    .modhinanden {
+      --foerste: 114px;
+      --kolonne: 78px;
+    }
+
+    .aarstabel {
+      --foerste: 126px;
+    }
+
+    .filtre.to,
+    .ordliste > div {
       grid-template-columns: minmax(0, 1fr);
     }
 

@@ -7,6 +7,7 @@ import type { Finanslov, Kontodetalje, Kontolinje } from '../data/typer'
 import { bevillingstype, fundKonto } from '../lib/finanslov'
 import { beloeb, kontonr, og, tal } from '../lib/format'
 import { NAESTE, NU, institutionslink } from '../lib/institution'
+import { kolonneantal } from '../lib/tabel'
 import Findesikke from './Findesikke'
 
 export default function KontoSide() {
@@ -91,7 +92,7 @@ function Arter({ k, f }: { k: Kontodetalje; f: Finanslov }) {
   const vis = (liste: typeof poster) =>
     liste.slice(0, HOEJST_ARTER).map((x) => ({ id: x.art, navn: x.navn, vaerdi: Math.abs(x.v), tekst: tal(Math.abs(x.v), 1) }))
   return (
-    <aside>
+    <div>
       <h2>Udgifter i {aar}</h2>
       <p className="under">{aar === NU ? 'Vedtaget finanslov' : 'Endelig bevilling'}, mio. kr.</p>
       {udgifter.length ? <Bjaelker liste={vis(udgifter)} /> : <p className="tom">Ingen udgifter.</p>}
@@ -101,7 +102,7 @@ function Arter({ k, f }: { k: Kontodetalje; f: Finanslov }) {
           <Bjaelker liste={vis(indtaegter)} />
         </>
       )}
-    </aside>
+    </div>
   )
 }
 
@@ -112,8 +113,8 @@ function Underkonti({ k }: { k: Kontodetalje }) {
       <div>
         <h2>Underkonti</h2>
         <p className="under">Endelig bevilling i mio. kr. For {NU} er det den vedtagne finanslov.</p>
-        <div className="rul">
-          <table className="aarstabel mt-3">
+        <div className="rul" role="region" aria-label="Underkonti" tabIndex={0}>
+          <table className="aarstabel mt-3" style={kolonneantal(aar.length)}>
             <thead>
               <tr>
                 <th scope="col">Underkonto</th>

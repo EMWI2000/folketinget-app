@@ -76,6 +76,12 @@ export function maaned(nr: number): string {
   return KORTE[nr - 1]
 }
 
+/** "2024 K4" bliver til "4. kvartal 2024" */
+export function kvartalstekst(periode: string): string {
+  const [aar, kvartal] = periode.split(' K')
+  return `${kvartal}.\u00a0kvartal ${aar}`
+}
+
 /** Dagens dato som "2026-12-22" i brugerens egen tid */
 export function idag(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

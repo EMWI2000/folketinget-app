@@ -12,9 +12,9 @@ import { useInstitutioner, useOmtale } from '../data/hooks'
 import type { Institution, Omtale, Post } from '../data/typer'
 import { hentFil, tilCsv } from '../lib/csv'
 import type { Celle } from '../lib/csv'
-import { antal, beloeb, datoLang, fortegn, kontonr, og, tal } from '../lib/format'
+import { antal, beloeb, datoLang, kontonr, og, tal } from '../lib/format'
 import {
-  FINANSLOV_2027, aarsvaerk, fund, fundNaeste, institutionslink, kontonumre, kontoperioder, kontroltekst, maanedsloen, sidste,
+  FINANSLOV_2027, aarsvaerkstekst, fund, fundNaeste, institutionslink, kontonumre, kontoperioder, kontroltekst, maanedsloen, sidste, udenLoental,
 } from '../lib/institution'
 import { erSpoergsmaal, hyppigste, udenSvar } from '../lib/omtale'
 import Findesikke from './Findesikke'
@@ -38,7 +38,6 @@ function Visning({ r, institutioner, omtale }: { r: Institution; institutioner: 
   const om = poster.filter((p) => p.institutioner.includes(r.kode))
   const spoergsmaal = om.filter(erSpoergsmaal)
   const nu = sidste(r)
-  const foer = r.loen.find(([periode]) => periode === '2024 K1')
 
   return (
     <>
@@ -62,12 +61,8 @@ function Visning({ r, institutioner, omtale }: { r: Institution; institutioner: 
         <NoegletalRaekke
           liste={[
             { navn: 'Bevilling 2026', tal: beloeb(nu.endelig), under: 'mio. kr., efter egne indtægter' },
-            { navn: 'Udgifter i alt 2026', tal: beloeb(nu.udgifter), under: `mio. kr., heraf ${beloeb(nu.indtaegter)} dækket af indtægter` },
-            {
-              navn: 'Årsværk',
-              tal: tal(aarsvaerk(r)),
-              under: foer ? `${fortegn(aarsvaerk(r) - foer[1], 0)} siden 1. kvartal 2024` : '1. kvartal 2026',
-            },
+            { navn: 'Udgifter i alt 2026', tal: beloeb(nu.udgifter), under: nu.indtaegter > 0 ? `mio. kr., heraf ${beloeb(nu.indtaegter)} dækket af indtægter` : 'mio. kr., ingen egne indtægter' },
+            { navn: 'Årsværk', ...aarsvaerkstekst(r) },
             {
               navn: 'Spørgsmål',
               tal: r.soeg ? tal(spoergsmaal.length) : '–',
@@ -129,14 +124,14 @@ interface OmtaleProps {
 function Seneste({ r, om, poster, medlemmer }: OmtaleProps & { medlemmer: Omtale['medlemmer'] }) {
   const liste = udvalgte(om, poster)
   return (
-    <aside>
+    <div>
       <h2>Seneste fra Folketinget</h2>
       {!om.length && (
         <p className="under">{r.soeg && 'Ingen sager nævner institutionen ved navn. '}Her er ministeriets nyeste aktstykker.</p>
       )}
       <ul className="liste">
         {liste.map((p) => (
-          <Postkort key={postnoegle(p)} p={p} medlemmer={medlemmer} />
+          <Postkort key={postnoegle(p)} p={p} medlemmer={medlemmer} ministerium={bagAktstykke(p, r)} />
         ))}
         {!liste.length && <li className="tom">Ingen sager fundet.</li>}
       </ul>
@@ -147,7 +142,7 @@ function Seneste({ r, om, poster, medlemmer }: OmtaleProps & { medlemmer: Omtale
           </a>
         </p>
       )}
-    </aside>
+    </div>
   )
 }
 
@@ -155,15 +150,25 @@ function postnoegle(p: Post): string {
   return erSpoergsmaal(p) ? `d${p.dok}` : `s${p.sag}`
 }
 
+/** Ministeriets aktstykker handler sjældent om institutionen selv, så der skal stå, hvem de kommer fra */
+function bagAktstykke(p: Post, r: Institution): string | undefined {
+  return p.type === 'aktstykke' && !p.institutioner.includes(r.kode) ? r.ministerium : undefined
+}
+
 const HOEJST_UDGIFTER = 7
+
+function udgiftstitel(udgifter: [string, number][], ialt: number): string {
+  if (!udgifter.length) return 'Udgifter'
+  if (udgifter.length === 1) return 'Finansloven deler ikke udgifterne op'
+  return `${udgifter[0][0]} er ${tal((udgifter[0][1] / ialt) * 100)} procent af udgifterne`
+}
 
 function Udgifter({ r }: { r: Institution }) {
   const udgifter = r.udgifter.filter(([, v]) => v > 0)
   const resten = [...udgifter.slice(HOEJST_UDGIFTER), ...r.udgifter.filter(([, v]) => v < 0)]
-  const ialt = sidste(r).udgifter
   return (
     <div>
-      <h2>{udgifter.length ? `${udgifter[0][0]} er ${tal((udgifter[0][1] / ialt) * 100)} procent af udgifterne` : 'Udgifter'}</h2>
+      <h2>{udgiftstitel(udgifter, sidste(r).udgifter)}</h2>
       <p className="under">Finansloven for 2026, mio. kr.</p>
       {udgifter.length ? (
         <Bjaelker
@@ -181,6 +186,14 @@ const HOEJST_GRUPPER = 8
 
 function Ansatte({ r }: { r: Institution }) {
   const resten = r.grupper.slice(HOEJST_GRUPPER)
+  if (!r.grupper.length) {
+    return (
+      <div>
+        <h2>Løntal mangler</h2>
+        <p className="under">{udenLoental(r)}</p>
+      </div>
+    )
+  }
   return (
     <div>
       <h2>{r.grupper[0][0]} er den største gruppe</h2>
@@ -260,7 +273,7 @@ function Omtalt({ r, om, poster, omtale, frisk }: OmtaleProps & { omtale: Omtale
           </div>
           <ul className="liste">
             {liste.slice(0, vis).map((p) => (
-              <Postkort key={postnoegle(p)} p={p} medlemmer={omtale.medlemmer} />
+              <Postkort key={postnoegle(p)} p={p} medlemmer={omtale.medlemmer} ministerium={bagAktstykke(p, r)} />
             ))}
             {!liste.length && (
               <li className="tom">
@@ -275,7 +288,7 @@ function Omtalt({ r, om, poster, omtale, frisk }: OmtaleProps & { omtale: Omtale
           )}
         </div>
         {spoergere.length > 0 && (
-          <aside>
+          <div>
             <h2>Hvem spørger</h2>
             <p className="under">Antal spørgsmål om institutionen</p>
             <Bjaelker
@@ -286,7 +299,7 @@ function Omtalt({ r, om, poster, omtale, frisk }: OmtaleProps & { omtale: Omtale
                 tekst: tal(n),
               }))}
             />
-          </aside>
+          </div>
         )}
       </div>
     </section>
@@ -341,7 +354,7 @@ function Metode({ r, omtale }: { r: Institution; omtale: Omtale }) {
           </Afsnit>
           <Afsnit navn="Ansatte">
             Grupper med under tre årsværk er udeladt i kilden. Lønoverblik er kun hentet for 2024 og 1. kvartal 2026.{' '}
-            <Link to="/loendata">Se løn og årsværk for flere grupper</Link>.
+            <Link to={`/loendata?i=${r.kode}`}>Se løn og årsværk for flere grupper</Link>.
           </Afsnit>
           <Afsnit navn="Folketinget">
             Der er søgt på navnet i titler og spørgsmål siden {datoLang(omtale.fra)}. At blive nævnt er ikke det samme som at være emnet.

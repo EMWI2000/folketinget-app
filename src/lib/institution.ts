@@ -1,6 +1,6 @@
 /** Beregninger og tekster om en institutions eller en kontos penge. */
 import type { Aar, Forslag, Institution, Serie } from '../data/typer'
-import { adressetekst, aendring, fortegn, kontonr, kr, og, saetninger, tal, talord } from './format'
+import { adressetekst, aendring, fortegn, kontonr, kr, kvartalstekst, og, saetninger, tal, talord } from './format'
 
 /** Året for den nyeste vedtagne finanslov i data */
 export const NU = 2026
@@ -19,13 +19,45 @@ export function institutionslink(r: Pick<Institution, 'kode' | 'navn'>): string 
   return `/institution/${r.kode}-${adressetekst(r.navn)}`
 }
 
-/** Årsværk i det nyeste kvartal */
-export function aarsvaerk(r: Institution): number {
-  return r.loen[r.loen.length - 1][1]
+/** Det nyeste kvartal i Lønoverblik */
+const NYESTE_KVARTAL = '2026 K1'
+
+function loental(r: Institution, kvartal: string) {
+  return r.loen.find(([periode]) => periode === kvartal)
 }
 
-export function maanedsloen(r: Institution): number {
-  return r.loen[r.loen.length - 1][2]
+/** Årsværk i det nyeste kvartal. Null, når Lønoverblik ikke har tal for institutionen. */
+export function aarsvaerk(r: Institution): number | null {
+  return loental(r, NYESTE_KVARTAL)?.[1] ?? null
+}
+
+/** Gennemsnitlig månedsløn i det nyeste kvartal. Null, når Lønoverblik ikke har tal for institutionen. */
+export function maanedsloen(r: Institution): number | null {
+  return loental(r, NYESTE_KVARTAL)?.[2] ?? null
+}
+
+/** Årsværk med en forklaring på, hvad tallet er, eller hvorfor det mangler */
+export function aarsvaerkstekst(r: Institution): { tal: string; under: string } {
+  const nu = aarsvaerk(r)
+  if (nu != null) {
+    const foer = loental(r, '2024 K1')
+    return { tal: tal(nu), under: foer ? `${fortegn(nu - foer[1], 0)} siden 1. kvartal 2024` : '1. kvartal 2026' }
+  }
+  const sidst = r.loen[r.loen.length - 1]
+  return { tal: '–', under: sidst ? `for 2026, men ${tal(sidst[1])} i ${kvartalstekst(sidst[0])}` : 'findes ikke i kilden' }
+}
+
+/** Hvad der vides om løn og ansatte, når det nyeste kvartal mangler */
+export function udenLoental(r: Institution): string {
+  const sidst = r.loen[r.loen.length - 1]
+  const loen = r.udgifter.find(([navn]) => navn === 'Løn')
+  return [
+    `Lønoverblik, som tallene om ansatte kommer fra, har ingen tal for ${r.navn} i 2026.`,
+    sidst && `I ${kvartalstekst(sidst[0])} var der ${tal(sidst[1])} årsværk med en månedsløn på ${tal(sidst[2])} kr. i gennemsnit.`,
+    loen && loen[1] > 0 && `Finansloven sætter ${kr(loen[1])} af til løn i 2026.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }
 
 /** Udviklingen fra den vedtagne finanslov for 2020 til 2026 i procent. Null, når opgaverne ikke er de samme. */
@@ -161,15 +193,21 @@ function budskabNaeste(r: Institution): string {
 
 const AARSAG = ' Det sker med aktstykker og den årlige lov om tillægsbevilling.'
 
+/** Beløbene er rundet af til 0,1 mio. kr., så mindre ændringer end dette kan være afrunding */
+export const AFRUNDING = 0.15
+
 /** Hvor meget bevillingen er blevet ændret, efter at finansloven var vedtaget */
 export function fundAendret(r: Serie): string {
   const aar = r.aar.filter((a): a is Aar & { aendret: number } => a.aar < NU && a.aendret != null)
   if (!aar.length) return 'Ændringen i årets løb kan ikke opgøres, fordi kontoen eller opgaverne er lavet om.'
-  const op = aar.filter((a) => a.aendret > 0.15)
-  const ned = aar.filter((a) => a.aendret < -0.15)
+  const op = aar.filter((a) => a.aendret > AFRUNDING)
+  const ned = aar.filter((a) => a.aendret < -AFRUNDING)
   const sum = aar.reduce((t, a) => t + a.aendret, 0)
   const flereAar = aar.length > 1
   if (!op.length && !ned.length) {
+    if (aar.some((a) => !ingen(a.aendret))) {
+      return `Bevillingen er højst ændret med 0,1 mio. kr. i årets løb i ${flereAar ? `de ${talord(aar.length)} år, der kan opgøres` : aar[0].aar}.`
+    }
     return `Bevillingen er ikke ændret i årets løb i ${flereAar ? `nogen af de ${talord(aar.length)} år, der kan opgøres` : aar[0].aar}.`
   }
   const m = aar.reduce((x, a) => (Math.abs(a.aendret) > Math.abs(x.aendret) ? a : x))

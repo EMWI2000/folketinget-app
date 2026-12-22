@@ -1,15 +1,19 @@
 /** Tal, der stiller institutioner op mod hinanden */
 import type { Institution } from '../data/typer'
-import { beloeb, fortegn, procent, tal } from './format'
-import { NAESTE, NU, aarsvaerk, maanedsloen, siden2020, sidste, til2027 } from './institution'
+import { beloeb, procent, tal } from './format'
+import { NAESTE, NU, aarsvaerkstekst, maanedsloen, siden2020, sidste, til2027 } from './institution'
 import type { Maal } from './institution'
 
 export const HOEJST = 5
 
+interface MedKode {
+  kode: string
+}
+
 /** Adressens valg, fx "113101,,112301". En tom plads holder farverne på de andre, når én bliver fjernet. */
-export function laesValg(tekst: string, alle: Institution[]): (Institution | null)[] {
-  const ud: (Institution | null)[] = []
-  for (const kode of tekst.split(',').slice(0, HOEJST)) {
+export function laesValg<T extends MedKode>(tekst: string, alle: T[], hoejst = HOEJST): (T | null)[] {
+  const ud: (T | null)[] = []
+  for (const kode of tekst.split(',').slice(0, hoejst)) {
     const r = alle.find((x) => x.kode === kode)
     ud.push(r && !ud.includes(r) ? r : null)
   }
@@ -17,18 +21,18 @@ export function laesValg(tekst: string, alle: Institution[]): (Institution | nul
   return ud
 }
 
-export function skrivValg(valg: (Institution | null)[]): string {
+export function skrivValg(valg: (MedKode | null)[]): string {
   return valg
     .map((r) => r?.kode ?? '')
     .join(',')
     .replace(/,+$/, '')
 }
 
-/** Lægger en institution på den første ledige plads */
-export function tilfoej(valg: (Institution | null)[], r: Institution): (Institution | null)[] {
+/** Lægger en institution eller arbejdsplads på den første ledige plads */
+export function tilfoej<T extends MedKode>(valg: (T | null)[], r: T, hoejst = HOEJST): (T | null)[] {
   if (valg.includes(r)) return valg
   const ledig = valg.indexOf(null)
-  if (ledig < 0) return valg.length < HOEJST ? [...valg, r] : valg
+  if (ledig < 0) return valg.length < hoejst ? [...valg, r] : valg
   return valg.map((x, i) => (i === ledig ? r : x))
 }
 
@@ -130,8 +134,8 @@ export const NOEGLETAL: Noegletalslinje[] = [
     navn: 'Årsværk',
     under: '1. kvartal 2026',
     vis: (r) => {
-      const foer = r.loen.find(([periode]) => periode === '2024 K1')
-      return [tal(aarsvaerk(r)), foer && `${fortegn(aarsvaerk(r) - foer[1], 0)} siden 2024`]
+      const x = aarsvaerkstekst(r)
+      return [x.tal, x.under]
     },
   },
   { navn: 'Månedsløn', under: 'kr. i gennemsnit med pension og tillæg', vis: (r) => [tal(maanedsloen(r))] },

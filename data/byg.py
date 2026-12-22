@@ -2,8 +2,8 @@
 
     python3 data/byg.py
 
-Skriver public/data/institutioner.json, finanslov.json og konti/PARAGRAF.json. Programmet stopper med en fejl,
-hvis tallene ikke går op mod finanslovens egen gentagelse af dem.
+Skriver public/data/institutioner.json, finanslov.json, konti/PARAGRAF.json og loen/OPDELING.json. Programmet stopper
+med en fejl, hvis tallene ikke går op mod finanslovens egen gentagelse af dem.
 """
 import collections
 import json
@@ -14,12 +14,13 @@ import institutioner as inst
 from finanslov import byg_finanslov
 from kilder import (BEV, F, FFL, FL, FORSLAG_AAR, INDTAEGT, LOEN, REGN, RG, SIDSTE, SR25, STANDARDKONTO, UD, B, R, r1, skriv,
                     udgifter_indtaegter)
+from loen import byg_loen
 
 LOEN_PERIODER = ['2024, 1. kvt.', '2024, 2. kvt.', '2024, 3. kvt.', '2024, 4. kvt.', '2026, 1. kvt.']
 
 
 def ministerium(p):
-    return FL[SIDSTE].paragraf[p].replace(' f. ', ' for ')
+    return FL[SIDSTE].paragraf[p]
 
 
 def sum_eller_none(L):
@@ -101,6 +102,11 @@ def forslag(kode, konti_2026, endelig_2026):
     """
     if kode in inst.FORSLAG_NEDLAGT:
         return {'type': 'nedlagt'}
+    if kode in inst.FORSLAG_DEL_AF:
+        ny = inst.FORSLAG_DEL_AF[kode]
+        h = FFL.konto[ny]
+        return {'type': 'samlet', 'konti': [ny], 'navn': h['navn'], 'ministerium': FFL.paragraf[ny[:2]], 'sammenMed': [ny],
+                'b2026': r1(h['netto'][2]), 'f2027': r1(h['netto'][3])}
     if kode in inst.FORSLAG_SAMLET:
         ny, med = inst.FORSLAG_SAMLET[kode]
         h = FFL.konto[ny]
@@ -119,19 +125,20 @@ def forslag(kode, konti_2026, endelig_2026):
             'overslag': [[FORSLAG_AAR + 1 + j, r1(n[4 + j]), r1(u[4 + j])] for j in range(3)]}
 
 
-def ansatte(kode):
-    """(årsværk og løn pr. kvartal, de samme tal pr. personalegruppe i det nyeste kvartal)"""
-    K = inst.kaede(kode)
+def ansatte(S):
+    """(årsværk og løn pr. kvartal, de samme tal pr. personalegruppe i det nyeste kvartal). S er {år: [konti]}."""
+    nu = set(S[SIDSTE])
     kvartaler = []
     for p in LOEN_PERIODER:
-        konti = {kode} if p.startswith('2026') else {K.get(2024), K.get(2025), kode}
+        # Lønoverblik har allerede flyttet mange af de gamle tal til de nye kontonumre
+        konti = nu if p.startswith(str(SIDSTE)) else nu.union(S.get(2024, []), S.get(2025, []))
         rk = [x for x in LOEN if x['periode'] == p and x['kode'] in konti]
         if rk:
             a = sum(x['aarsvaerk'] for x in rk)
             kvartaler.append([f'{p[:4]} K{p[6]}', r1(a), round(sum(x['aarsvaerk'] * x['loen'] for x in rk) / a)])
     grupper = collections.defaultdict(lambda: [0.0, 0.0])
     for x in LOEN:
-        if x['periode'] == inst.LOEN_PERIODE and x['kode'] == kode:
+        if x['periode'] == inst.LOEN_PERIODE and x['kode'] in nu:
             g = grupper[re.sub(r'^\d+\s*-\s*', '', x['gruppe']).strip().replace('Institutiions', 'Institutions')]
             g[0] += x['aarsvaerk']
             g[1] += x['aarsvaerk'] * x['loen']
@@ -174,7 +181,7 @@ def byg_institution(kode, omtale):
     m26 = ministerium(kode[:2])
     m = z.pop('ministerium', None) or f'{m26} (nedlagt)'
     dep = inst.er_departement(kode)
-    navn = inst.NAVN.get(kode, inst.LOEN_NAVN[kode])
+    navn = inst.NAVN.get(kode) or inst.kildenavn(kode)
     alias, note = inst.ANDET_NAVN.get(kode, ''), inst.NOTE.get(kode, '')
     if dep:
         navn = f'{m26 if kode in inst.FORSLAG_NEDLAGT else m}, departementet'
@@ -182,7 +189,7 @@ def byg_institution(kode, omtale):
             note = f'Ministeriet findes ikke i finanslovforslaget for {FORSLAG_AAR}.'
         elif m != m26:
             alias, note = m26, f'Hed {m26} i finansloven for {SIDSTE}.'
-    kvartaler, grupper = ansatte(kode)
+    kvartaler, grupper = ansatte(S)
     return {
         'kode': kode, 'navn': navn, 'alias': alias, 'note': note, 'ministerium': m, 'ministerium2026': m26,
         'aar': punkter, 'forslag': z, 'udgifter': udgift, 'andreKonti': andre, 'flyttet': flyttede_aar(punkter),
@@ -193,14 +200,16 @@ def byg_institution(kode, omtale):
 
 
 def kontroller(I):
-    """Regnskab over, hvor godt tallene passer sammen. Kendte tal, der ikke må ændre sig, kontrolleres enkeltvis."""
-    fejl = []
+    """Regnskab over, hvor godt tallene passer sammen. Kendte tal, der ikke må ændre sig, kontrolleres enkeltvis.
+    Returnerer (fejl, de tal siden Om tallene viser)."""
+    fejl = [f'{x} har lønudgifter, men er hverken institution eller valgt fra i institutioner.py' for x in inst.glemte()]
     punkter = [a for r in I for a in r['aar']]
     kontrolleret = [a for a in punkter if a.get('afvigelse') is not None]
     paa_kronen = sum(a['afvigelse'] == 0 for a in kontrolleret)
     fulgt = sum('aendret' in a for a in punkter)
-    print(f'{len(I)} institutioner, {sum(1 for r in I if r["flyttet"])} med flyttede opgaver')
-    print(f'{len(kontrolleret)} institutionsår kan kontrolleres mod finansloven to år senere, {paa_kronen} stemmer på kronen')
+    print(f'{len(I)} institutioner, {sum(1 for r in I if r["flyttet"])} med flyttede opgaver, {sum(1 for r in I if not r["grupper"])} uden løntal for {SIDSTE}')
+    flyttet = sum(bool(a.get('afvigelse')) and a['aar'] in r['flyttet'] for r in I for a in r['aar'])
+    print(f'{len(kontrolleret)} institutionsår kan kontrolleres mod finansloven to år senere, {paa_kronen} stemmer på kronen, {flyttet} har flyttede opgaver')
     print(f'ændringen i årets løb kan regnes ud for {fulgt} af {sum(a["aar"] < SIDSTE for a in punkter)} institutionsår')
     print('forslaget for 2027:', dict(collections.Counter(r['forslag']['type'] for r in I)))
     if paa_kronen < 0.85 * len(kontrolleret):
@@ -216,7 +225,10 @@ def kontroller(I):
                                    ('112301', 2026, 'endelig', 11151.8), ('112301', 2025, 'vedtaget', 12409.4)):
         if by[kode][aar].get(felt) != facit:
             fejl.append(f'{kode} {aar} {felt}: {by[kode][aar].get(felt)}, men {facit} i kilden')
-    return fejl
+    return fejl, {
+        'institutionsaar': {'ens': paa_kronen, 'flyttet': flyttet, 'ialt': len(kontrolleret)},
+        'bevilling2025': {'ens': len(SR25) - len(afvig), 'ialt': len(SR25)},
+    }
 
 
 def main():
@@ -234,9 +246,11 @@ def main():
         return 'nedlagt' in r['ministerium'], konto[:2], not r['departement'], konto
 
     I.sort(key=raekkefoelge)
-    fejl = kontroller(I)
+    fejl, kontrol = kontroller(I)
     print('institutioner.json', skriv('institutioner.json', I, linjevis=True) // 1024, 'KB')
-    fejl += byg_finanslov(I)
+    flere_fejl, genfundet = byg_finanslov(I)
+    fejl += flere_fejl + byg_loen(I)
+    skriv('kontrol.json', {**kontrol, 'genfundet2027': genfundet})
     if fejl:
         print('\nFEJL:', *fejl, sep='\n  ')
         sys.exit(1)

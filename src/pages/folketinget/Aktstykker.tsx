@@ -133,7 +133,7 @@ export default function Aktstykker() {
             )}
           </div>
           {alle.length > 0 && (
-            <aside>
+            <div>
               <h2>Hvem søger</h2>
               <p className="under">Aktstykker i samlingen {samling}. Vælg et ministerium for at se dets sager.</p>
               <Bjaelker
@@ -149,7 +149,7 @@ export default function Aktstykker() {
                 }))}
               />
               <Maaneder liste={alle} />
-            </aside>
+            </div>
           )}
         </div>
       </section>

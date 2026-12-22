@@ -110,6 +110,53 @@ export interface Kontodetalje extends Serie {
   standard: Record<string, Record<string, [number, number | null]>>
 }
 
+interface Afstemning {
+  ens: number
+  ialt: number
+}
+
+/** Hvor godt kilderne passer sammen, talt op af data/byg.py */
+export interface Kontrol {
+  /** Institutionernes bevilling mod det beløb, finansloven gentager to år senere */
+  institutionsaar: Afstemning & { flyttet: number }
+  /** Bevillingen for 2025 i finanslovsfilen mod statsregnskabet, alle konti */
+  bevilling2025: Afstemning
+  /** Konti i finansloven for 2026, der er genfundet i forslaget for 2027 */
+  genfundet2027: Afstemning
+}
+
+export type Opdeling = 'pkat' | 'pkat_klasse' | 'pkat_stilling' | 'pkat_loentrin' | 'pkat_klasse_loentrin' | 'pkat_stilling_loentrin' | 'stilling'
+export type Dimension = 'gruppe' | 'klasse' | 'stilling' | 'trin'
+export type Loendel = 'basis' | 'pension' | 'centrale' | 'lokale' | 'midlertidige' | 'engangs' | 'plustid' | 'andre'
+
+export interface Arbejdsplads {
+  /** Pladsen på listen, som rækkerne henviser til */
+  nr: number
+  kode: string
+  navn: string
+  ministerium: string
+  type: 'Departement' | 'Styrelse' | 'Andet'
+  /** Har en institutionsside med samme kode */
+  side: boolean
+  konti: string[]
+}
+
+/** Én opdeling af løndata. Rækkerne ligger som én liste pr. kolonne, fordi det fylder mindst. Løn er kr. om måneden pr. årsværk. */
+export interface Loenfil {
+  /** Fx "2026 K1", ældste først */
+  perioder: string[]
+  dimensioner: Dimension[]
+  navne: Partial<Record<Dimension, string[]>>
+  enheder: Arbejdsplads[]
+  /** {kvartal: [årsværk, månedsløn]} for alle i den groveste opdeling, som har flest med */
+  ialt: Record<string, [number, number]>
+  /** Det samme for det nyeste kvartal pr. type */
+  typer: Record<Arbejdsplads['type'], [number, number]>
+  /** {kvartal: årsværk pr. arbejdsplads} i den groveste opdeling */
+  daekning: Record<string, number[]>
+  raekker: Record<'enhed' | 'periode' | 'aarsvaerk' | 'samlet' | Loendel, number[]> & Partial<Record<Dimension, number[]>>
+}
+
 export type Svarstatus = 'ubesvaret' | 'besvaret' | 'samraad' | 'mundtligt' | 'trukket' | 'afventer'
 
 export interface Spoergsmaal {
