@@ -1,7 +1,7 @@
 /** Tal, der stiller institutioner op mod hinanden */
 import type { Institution } from '../data/typer'
-import { beloeb, procent, tal } from './format'
-import { NAESTE, NU, aarsvaerkstekst, maanedsloen, siden2020, sidste, til2027 } from './institution'
+import { beloeb, kvartalstekst, procent, tal } from './format'
+import { NAESTE, NU, NYESTE_KVARTAL, aarsvaerkstekst, maanedsloen, siden2020, sidste, til2027 } from './institution'
 import type { Maal } from './institution'
 
 export const HOEJST = 5
@@ -132,7 +132,7 @@ export const NOEGLETAL: Noegletalslinje[] = [
   },
   {
     navn: 'Årsværk',
-    under: '1. kvartal 2026',
+    under: kvartalstekst(NYESTE_KVARTAL),
     vis: (r) => {
       const x = aarsvaerkstekst(r)
       return [x.tal, x.under]

@@ -16,7 +16,7 @@ Om tallene.
 | --- | --- | --- |
 | `public/Finanslovsdatabasen/ÅR.csv` | Finansloven pr. konto | [Finanslovsdatabasen](https://portal.oes.dk/finanslovsdatabase) |
 | `public/Regnskabsdatabasen/ÅR.csv` | Bevilling og forbrug pr. konto, 2020–2024 | [Regnskabsdatabasen](https://portal.oes.dk/regnskabsdatabase) |
-| `public/loendata/*.csv` | Årsværk og løn | [Lønoverblik](https://loenoverblik.dk) |
+| `public/loendata/*.csv` | Årsværk og løn pr. kvartal siden 2024 | Hentet med `loenoverblik.py` fra [Lønoverblik](https://loenoverblik.dk) |
 | `data/kilder/statsregnskab-2025.csv` | Bevilling og forbrug pr. konto, 2025 | Læst med `laes_statsregnskab.py` i [Statsregnskabets specifikation](https://oes.dk/media/bshp4wud/budget-og-regnskabsspecifikation.pdf) |
 | `data/kilder/finanslovforslag-2027.csv` | Forslaget for 2027 med overslag for 2028–2030 | Læst med `laes_finanslovforslag.py` i [Finansministeriets forslag](https://fm.dk/media/4hcpr0jv/forslag-til-finanslov-2027-fuld-version.pdf) |
 | `public/data/omtale.json` | Spørgsmål, lovforslag og aktstykker | Hentet med `folketinget.py` fra [Folketingets åbne data](https://oda.ft.dk) |
@@ -37,7 +37,7 @@ Standardkonto 74 er årets budgetterede resultat og tæller hverken som udgift e
 
 En hovedkonto i den nyeste finanslov, hvor staten har ansatte. Listen i `institutioner.py` findes sådan:
 
-1. Alle konti, der står i Lønoverblik for det nyeste kvartal og i finansloven.
+1. Alle konti, der står i Lønoverblik for det nyeste år og i finansloven.
 2. Minus `IKKE_INSTITUTION`: puljer, tekniske konti og tilskud til mange modtagere, fx gymnasierne.
 3. Plus `UDEN_LOENTAL`: institutioner, som Lønoverblik ikke har tal for, fx Politiets Efterretningstjeneste.
 
@@ -51,11 +51,16 @@ Navne, søgeord, noter og flyttede konti står samme sted.
 `loen.py` laver én fil pr. opdeling i `public/data/loen`. En arbejdsplads er en institution med alle dens konti, eller en
 enkelt konto, når den ikke er en institution.
 
-Kilden udelader grupper med under tre årsværk, så de fine opdelinger mangler flere end de grove. For 1. kvartal 2026 mangler
-1,7–8,9 procent af årsværkene i forhold til `pkat`, og små arbejdspladser kan falde helt ud. Gennemsnitslønnen for en
-arbejdsplads afviger typisk 1–3 procent og højst 30. Sammenlign derfor kun inden for samme opdeling.
+Kilden udelader grupper med under tre årsværk, så de fine opdelinger mangler flere end de grove. For 3. kvartal 2026 mangler
+1,7–8,7 procent af årsværkene i forhold til `pkat`, og små arbejdspladser kan falde helt ud. Gennemsnitslønnen for en
+arbejdsplads afviger typisk 1–3 procent og højst 30. Sammenlign derfor kun inden for samme opdeling. Grænsen beskytter de
+ansatte i små grupper og må ikke fjernes i `loenoverblik.py`.
 
-Kun `pkat_stilling_loentrin` har tal for 2025.
+Lønoverblik skifter kontonummer på et andet tidspunkt end finansloven, så `loenkonti` i `institutioner.py` samler de gamle og
+de nye numre. Når to institutioner er lagt sammen, ligger tallene hos den, der har opgaven nu.
+
+Tallene må bruges frit efter licensen CC BY, når Lønoverblik.dk står som kilde, og det fremgår, at de er bearbejdet. Kolonnen
+`Type` i filerne er sat af `loenoverblik.py` ud fra kontoens navn.
 
 ## Når der kommer nye tal
 
@@ -66,8 +71,9 @@ i `src/lib/institution.ts` og de tekster på siden, der nævner forslaget, følg
 **Et nyt regnskab.** Læg filen i `public/Regnskabsdatabasen`, og ret `RG_AAR` i `kilder.py`. Når 2025 findes som CSV, er
 `statsregnskab-2025.csv` ikke længere nødvendig.
 
-**Nye løndata.** Læg filerne i `public/loendata`, og ret `LOEN_PERIODE` i `institutioner.py`, `LOEN_PERIODER` i `byg.py` og
-`NYESTE_KVARTAL` i `src/lib/institution.ts`. Gennemgå derefter `UDEN_LOENTAL`: institutioner, der har fået tal, skal af listen.
+**Nye løndata.** Kør `python3 data/loenoverblik.py`. Det henter alle kvartaler på ny og skriver, hvad der er ændret siden sidst.
+Kør derefter `python3 data/byg.py`, og ret `NYESTE_KVARTAL` i `src/lib/institution.ts`. `byg.py` stopper, hvis en institution på
+listen `UDEN_LOENTAL` har fået tal. Så skal den af listen.
 
 **Folketinget.** Kør `python3 data/folketinget.py --forfra` og derefter `python3 data/byg.py`. Siden henter selv det,
 der er kommet til siden sidste kørsel. Ved en ny samling skal `SAMLINGER`, `NYESTE` og `FRA` rettes.

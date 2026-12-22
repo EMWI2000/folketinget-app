@@ -12,9 +12,10 @@ import { useInstitutioner, useOmtale } from '../data/hooks'
 import type { Institution, Omtale, Post } from '../data/typer'
 import { hentFil, tilCsv } from '../lib/csv'
 import type { Celle } from '../lib/csv'
-import { antal, beloeb, datoLang, kontonr, og, tal } from '../lib/format'
+import { antal, beloeb, datoLang, kontonr, kvartalstekst, og, tal } from '../lib/format'
 import {
-  FINANSLOV_2027, aarsvaerkstekst, fund, fundNaeste, institutionslink, kontonumre, kontoperioder, kontroltekst, maanedsloen, sidste, udenLoental,
+  FINANSLOV_2027, FOERSTE_KVARTAL, NYESTE_KVARTAL, aarsvaerkstekst, fund, fundNaeste, institutionslink, kontonumre, kontoperioder, kontroltekst,
+  maanedsloen, sidste, udenLoental,
 } from '../lib/institution'
 import { erSpoergsmaal, hyppigste, udenSvar } from '../lib/omtale'
 import Findesikke from './Findesikke'
@@ -198,7 +199,7 @@ function Ansatte({ r }: { r: Institution }) {
     <div>
       <h2>{r.grupper[0][0]} er den største gruppe</h2>
       <p className="under">
-        Årsværk og månedsløn med pension og tillæg, 1. kvartal 2026. Gennemsnittet er {tal(maanedsloen(r))} kr.
+        Årsværk og månedsløn med pension og tillæg, {kvartalstekst(NYESTE_KVARTAL)}. Gennemsnittet er {tal(maanedsloen(r))} kr.
       </p>
       <Bjaelker
         liste={r.grupper.slice(0, HOEJST_GRUPPER).map(([navn, aarsv, loen]) => ({
@@ -353,7 +354,7 @@ function Metode({ r, omtale }: { r: Institution; omtale: Omtale }) {
             <Link to={`/sag/${FINANSLOV_2027.sag}`}>Loven blev vedtaget {datoLang(FINANSLOV_2027.vedtaget)}</Link>, men de vedtagne tal er ikke med her endnu.
           </Afsnit>
           <Afsnit navn="Ansatte">
-            Grupper med under tre årsværk er udeladt i kilden. Lønoverblik er kun hentet for 2024 og 1. kvartal 2026.{' '}
+            Grupper med under tre årsværk er udeladt i kilden. Siden har kildens tal fra {kvartalstekst(FOERSTE_KVARTAL)} til {kvartalstekst(NYESTE_KVARTAL)}.{' '}
             <Link to={`/loendata?i=${r.kode}`}>Se løn og årsværk for flere grupper</Link>.
           </Afsnit>
           <Afsnit navn="Folketinget">

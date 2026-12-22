@@ -3,8 +3,8 @@ import { Hoved } from '../components/Hoved'
 import { useInstitutioner } from '../data/hooks'
 import type { Institution } from '../data/typer'
 import { hentFil, tilCsv } from '../lib/csv'
-import { beloeb, procent, tal } from '../lib/format'
-import { aarsvaerk, institutionslink, maanedsloen, siden2020, sidste, til2027 } from '../lib/institution'
+import { beloeb, kvartalstekst, procent, tal } from '../lib/format'
+import { NYESTE_KVARTAL, aarsvaerk, institutionslink, maanedsloen, siden2020, sidste, til2027 } from '../lib/institution'
 import { useFilter } from '../components/useFilter'
 
 type Orden = 'bevilling' | 'aarsvaerk' | 'spoergsmaal' | 'siden2020' | 'til2027' | 'navn'
@@ -37,7 +37,7 @@ function hentTabel(liste: Institution[]) {
   const hoved = [
     'Kontonummer', 'Institution', 'Også kendt som', 'Ministerium', 'Bevilling 2026 (mio. kr.)', 'Udgifter 2026 (mio. kr.)',
     'Vedtaget 2020 (mio. kr.)', 'Ændring siden 2020 (pct.)', '2026 omregnet til 2027 (mio. kr.)', 'Forslag 2027 (mio. kr.)',
-    'Ændring til 2027 (pct.)', 'Årsværk 1. kvartal 2026', 'Gennemsnitlig månedsløn (kr.)', 'Spørgsmål i Folketinget',
+    'Ændring til 2027 (pct.)', `Årsværk ${kvartalstekst(NYESTE_KVARTAL)}`, 'Gennemsnitlig månedsløn (kr.)', 'Spørgsmål i Folketinget',
     'Opgaver flyttet efter',
   ]
   const raekker = liste.map((r) => {

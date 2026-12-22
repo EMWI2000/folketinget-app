@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { Hoved } from '../components/Hoved'
 import { useInstitutioner, useKontrol, useOmtale } from '../data/hooks'
 import type { Institution, Kontrol, Omtale } from '../data/typer'
-import { datoLang, og, tal } from '../lib/format'
-import { FINANSLOV_2027, sidste } from '../lib/institution'
+import { datoLang, kvartalstekst, og, tal } from '../lib/format'
+import { FINANSLOV_2027, FOERSTE_KVARTAL, NYESTE_KVARTAL, sidste } from '../lib/institution'
 
 export default function OmTallene() {
   const institutioner = useInstitutioner()
@@ -94,8 +94,11 @@ function Ansatte({ institutioner }: { institutioner: Institution[] }) {
         med under tre årsværk.
       </p>
       <p>
-        {uden.length} institutioner har ingen løntal for 2026 i kilden, bl.a. {og(eksempler.map((r) => r.navn))}. På <Link to="/loendata">lønsiden</Link> kan
-        du se løn pr. personalegruppe, stilling og løntrin.
+        {uden.length} institutioner har ingen løntal for {kvartalstekst(NYESTE_KVARTAL)} i kilden, bl.a. {og(eksempler.map((r) => r.navn))}.{' '}
+        {uden.filter((r) => r.loen.length).length} har tal fra tidligere kvartaler. De fleste af dem er lagt sammen med andre eller nedlagt.
+      </p>
+      <p>
+        På <Link to="/loendata">lønsiden</Link> kan du se løn pr. personalegruppe, stilling og løntrin.
       </p>
     </>
   )
@@ -198,7 +201,7 @@ function Kilderne({ omtale }: { omtale: Omtale }) {
       <Ud til="https://fm.dk/media/4hcpr0jv/forslag-til-finanslov-2027-fuld-version.pdf">Forslag til finanslov for 2027</Ud>,
       'Finansministeriets forslag fra oktober 2026, læst i pdf.',
     ],
-    [<Ud til="https://loenoverblik.dk">Lønoverblik</Ud>, 'Årsværk og løn i 2024 og 1. kvartal 2026.'],
+    [<Ud til="https://loenoverblik.dk">Lønoverblik</Ud>, `Årsværk og løn fra ${kvartalstekst(FOERSTE_KVARTAL)} til ${kvartalstekst(NYESTE_KVARTAL)}. Tallene må bruges frit efter licensen CC BY og er her lagt sammen pr. institution.`],
     [
       <Ud til="https://oda.ft.dk">Folketingets åbne data</Ud>,
       `Sager, spørgsmål, afstemninger og medlemmer hentes, når du åbner siderne. Institutionernes omtale er samlet ${datoLang(omtale.hentet)}, og det nyeste lægges til, når du åbner en institution.`,

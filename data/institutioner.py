@@ -6,26 +6,23 @@ import re
 
 from kilder import FFL, FL, FOERSTE, LOEN, RG, SIDSTE, fil
 
-LOEN_PERIODE = '2026, 1. kvt.'
+LOEN_PERIODER = sorted({x['periode'] for x in LOEN})
+LOEN_AAR = int(LOEN_PERIODER[-1][:4])
 LOENKONTI = ('18', '19')  # standardkonti med løn
 
 # Konti med ansatte, der ikke er en institution: tilskud til mange modtagere, puljer og tekniske konti
 IKKE_INSTITUTION = {
-    '063211', '063606', '063802', '071102', '082503', '083514', '121102', '121105', '122345', '142102', '143202', '143410',
-    '143411', '171109', '192501', '192903', '193215', '193520', '203101', '204202', '204301', '205501', '207241', '207402',
+    '063211', '063603', '063606', '063802', '071102', '082503', '083514', '121102', '121105', '122345', '142102', '143202', '143410',
+    '143411', '171109', '192501', '192903', '193215', '193520', '202222', '203101', '204202', '204301', '205501', '207241', '207402',
     '208431', '208701', '213103', '273120', '282203', '285110', '285116', '285603',
 }
 
-# Institutioner, som Lønoverblik ikke har tal for i det nyeste kvartal, med deres fulde navn. Halvdelen har heller ingen tal for 2024.
+# Institutioner, som Lønoverblik ikke har tal for i det nyeste år, med deres fulde navn
 UDEN_LOENTAL = {
     '033101': 'Statsrevisorerne', '051203': 'Rigsombudsmanden i Grønland', '082241': 'Sikkerhedsstyrelsen',
-    '087102': 'Den Maritime Havarikommission', '111161': 'Datatilsynet og Tilsynet med Efterretningstjenesterne',
-    '112316': 'Politiets Efterretningstjeneste', '122331': 'Personelkommandoen', '122335': 'Veterancentret',
-    '122341': 'Etablissement- og Terrænkommandoen', '122501': 'Forsvarets Efterretningstjeneste',
-    '122601': 'Forsvarsministeriets Materiel- og Indkøbsstyrelse', '144102': 'Flygtningenævnet', '144103': 'Udlændingenævnet',
-    '156466': 'Det Centrale Handicapråd', '171911': 'Arbejdsretten', '171921': 'Forligsinstitutionen',
-    '212121': 'Det Kongelige Akademi for de Skønne Kunster', '212133': 'Statens Værksteder for Kunst',
-    '246101': 'Landbrugs- og Fiskeristyrelsen', '297101': 'Klimadatastyrelsen',
+    '087102': 'Den Maritime Havarikommission', '112316': 'Politiets Efterretningstjeneste',
+    '122501': 'Forsvarets Efterretningstjeneste', '144102': 'Flygtningenævnet', '144103': 'Udlændingenævnet',
+    '171911': 'Arbejdsretten', '171921': 'Forligsinstitutionen', '212133': 'Statens Værksteder for Kunst',
 }
 
 # Samme kontonummer, men nyt navn: {(konto, sidste år med det gamle navn): det gamle navn}
@@ -68,7 +65,8 @@ FORSLAG_UNDERKONTO = {'156411': '15647370'}  # Døvefilm ligger på en konto med
 
 # Navne på siden, når finanslovens navn er forældet eller langt
 NAVN = {
-    '061113': 'Institut for Menneskerettigheder', '112301': 'Politiet', '113101': 'Danmarks Fængsler', '151130': 'Socialstyrelsen',
+    '061113': 'Institut for Menneskerettigheder', '112301': 'Politiet', '113101': 'Danmarks Fængsler',
+    '122331': 'Personelkommandoen', '122335': 'Veterancentret', '151130': 'Socialstyrelsen',
     '161166': 'VIVE', '192221': 'Copenhagen Business School', '192808': 'Det Kongelige Akademi', '212301': 'Det Kongelige Teater',
     '272103': 'Danmarks Miljøportal', '294101': 'GEUS',
 }
@@ -160,13 +158,11 @@ SOEGEORD = {
     '297101': (['Klimadatastyrelsen', 'Kort og Grunddata'], r'Klimadatastyrelsen|Kort og Grunddata', False),
 }
 
-LOEN_NAVN = {}
-for _x in LOEN:
-    if _x['periode'] == LOEN_PERIODE:
-        LOEN_NAVN.setdefault(_x['kode'], _x['navn'])
+LOEN_NAVN = {x['kode']: x['navn'] for x in sorted(LOEN, key=lambda x: x['periode']) if x['periode'].startswith(str(LOEN_AAR))}
+_UNDERKONTI = {k for hoved, S in FLERE_KONTI.items() for k in S[SIDSTE] if k != hoved}
 
 # En institution er en hovedkonto i den nyeste finanslov, hvor staten har ansatte
-INSTITUTIONER = sorted({k for k in LOEN_NAVN if k in FL[SIDSTE].konto and k not in IKKE_INSTITUTION} | set(UDEN_LOENTAL))
+INSTITUTIONER = sorted({k for k in LOEN_NAVN if k in FL[SIDSTE].konto and k not in IKKE_INSTITUTION | _UNDERKONTI} | set(UDEN_LOENTAL))
 
 
 def kildenavn(kode):
@@ -236,6 +232,19 @@ def kaede(kode, sidste=SIDSTE):
 def konti(kode):
     """{år: [konti]} for en institution."""
     return FLERE_KONTI.get(kode) or {y: [k] for y, k in kaede(kode).items()}
+
+
+def loenkonti(kode):
+    """{år: konti} i Lønoverblik, som skifter til et nyt kontonummer på et andet tidspunkt end finansloven.
+
+    Mange af de gamle tal er flyttet til det nye nummer. Omvendt får en institution, der skifter ministerium midt i året,
+    sit nye nummer med det samme, og det står først i det næste finanslovforslag.
+    """
+    S = konti(kode)
+    nu = set(S[SIDSTE])
+    nye = {k for k in forslag_konti(S[SIDSTE]) or [] if k not in FL[SIDSTE].konto}
+    foer = nu.union(*(S.get(y, []) for y in range(int(LOEN_PERIODER[0][:4]), SIDSTE)))
+    return {int(p[:4]): nu | nye if p.startswith(str(SIDSTE)) else foer for p in LOEN_PERIODER}
 
 
 def glemte():

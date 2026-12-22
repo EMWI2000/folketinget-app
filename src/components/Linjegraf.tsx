@@ -33,8 +33,6 @@ interface Props {
   vis: (v: number) => string
   visAkse: (v: number, trin: number) => string
   beskrivelse: string
-  /** Stykker af aksen uden tal */
-  huller?: { fra: number; til: number; navn: string }[]
   fraNul?: boolean
 }
 
@@ -63,7 +61,7 @@ export function Maerke({ farve }: { farve: string }) {
   return <i className="maerke" style={{ background: farve }} aria-hidden="true" />
 }
 
-function Tegning({ serier, positioner, vis, visAkse, beskrivelse, huller = [], fraNul = false, bredde }: Props & { bredde: number }) {
+function Tegning({ serier, positioner, vis, visAkse, beskrivelse, fraNul = false, bredde }: Props & { bredde: number }) {
   const [vist, setVist] = useState<number | null>(null)
   const [iFokus, setIFokus] = useState(0)
   const smal = bredde < 560
@@ -105,14 +103,6 @@ function Tegning({ serier, positioner, vis, visAkse, beskrivelse, huller = [], f
     <>
       <svg viewBox={`0 0 ${bredde} ${hoejde}`} style={{ height: hoejde }} role="group" aria-label={beskrivelse}>
         <g aria-hidden="true">
-          {huller.map((h) => (
-            <g key={h.fra}>
-              <rect className="g-hul" x={x(h.fra)} y={top} width={x(h.til) - x(h.fra)} height={plads} />
-              <text x={(x(h.fra) + x(h.til)) / 2} y={top + 16} textAnchor="middle">
-                {h.navn}
-              </text>
-            </g>
-          ))}
           {streger.map((t) => (
             <g key={t}>
               <line className={t === 0 ? 'g-nul' : 'g-linje'} x1={venstre} x2={bredde} y1={y(t)} y2={y(t)} />

@@ -16,8 +16,6 @@ from kilder import (BEV, F, FFL, FL, FORSLAG_AAR, INDTAEGT, LOEN, REGN, RG, SIDS
                     udgifter_indtaegter)
 from loen import byg_loen
 
-LOEN_PERIODER = ['2024, 1. kvt.', '2024, 2. kvt.', '2024, 3. kvt.', '2024, 4. kvt.', '2026, 1. kvt.']
-
 
 def ministerium(p):
     return FL[SIDSTE].paragraf[p]
@@ -125,20 +123,18 @@ def forslag(kode, konti_2026, endelig_2026):
             'overslag': [[FORSLAG_AAR + 1 + j, r1(n[4 + j]), r1(u[4 + j])] for j in range(3)]}
 
 
-def ansatte(S):
-    """(årsværk og løn pr. kvartal, de samme tal pr. personalegruppe i det nyeste kvartal). S er {år: [konti]}."""
-    nu = set(S[SIDSTE])
+def ansatte(kode):
+    """(årsværk og løn pr. kvartal, de samme tal pr. personalegruppe i det nyeste kvartal)"""
+    S = inst.loenkonti(kode)
     kvartaler = []
-    for p in LOEN_PERIODER:
-        # Lønoverblik har allerede flyttet mange af de gamle tal til de nye kontonumre
-        konti = nu if p.startswith(str(SIDSTE)) else nu.union(S.get(2024, []), S.get(2025, []))
-        rk = [x for x in LOEN if x['periode'] == p and x['kode'] in konti]
+    for p in inst.LOEN_PERIODER:
+        rk = [x for x in LOEN if x['periode'] == p and x['kode'] in S[int(p[:4])]]
         if rk:
             a = sum(x['aarsvaerk'] for x in rk)
             kvartaler.append([f'{p[:4]} K{p[6]}', r1(a), round(sum(x['aarsvaerk'] * x['loen'] for x in rk) / a)])
     grupper = collections.defaultdict(lambda: [0.0, 0.0])
     for x in LOEN:
-        if x['periode'] == inst.LOEN_PERIODE and x['kode'] in nu:
+        if x['periode'] == inst.LOEN_PERIODER[-1] and x['kode'] in S[inst.LOEN_AAR]:
             g = grupper[re.sub(r'^\d+\s*-\s*', '', x['gruppe']).strip().replace('Institutiions', 'Institutions')]
             g[0] += x['aarsvaerk']
             g[1] += x['aarsvaerk'] * x['loen']
@@ -189,7 +185,7 @@ def byg_institution(kode, omtale):
             note = f'Ministeriet findes ikke i finanslovforslaget for {FORSLAG_AAR}.'
         elif m != m26:
             alias, note = m26, f'Hed {m26} i finansloven for {SIDSTE}.'
-    kvartaler, grupper = ansatte(S)
+    kvartaler, grupper = ansatte(kode)
     return {
         'kode': kode, 'navn': navn, 'alias': alias, 'note': note, 'ministerium': m, 'ministerium2026': m26,
         'aar': punkter, 'forslag': z, 'udgifter': udgift, 'andreKonti': andre, 'flyttet': flyttede_aar(punkter),
@@ -203,11 +199,12 @@ def kontroller(I):
     """Regnskab over, hvor godt tallene passer sammen. Kendte tal, der ikke må ændre sig, kontrolleres enkeltvis.
     Returnerer (fejl, de tal siden Om tallene viser)."""
     fejl = [f'{x} har lønudgifter, men er hverken institution eller valgt fra i institutioner.py' for x in inst.glemte()]
+    fejl += [f'{k} {navn} står i UDEN_LOENTAL, men har løntal for {inst.LOEN_AAR}' for k, navn in inst.UDEN_LOENTAL.items() if k in inst.LOEN_NAVN]
     punkter = [a for r in I for a in r['aar']]
     kontrolleret = [a for a in punkter if a.get('afvigelse') is not None]
     paa_kronen = sum(a['afvigelse'] == 0 for a in kontrolleret)
     fulgt = sum('aendret' in a for a in punkter)
-    print(f'{len(I)} institutioner, {sum(1 for r in I if r["flyttet"])} med flyttede opgaver, {sum(1 for r in I if not r["grupper"])} uden løntal for {SIDSTE}')
+    print(f'{len(I)} institutioner, {sum(1 for r in I if r["flyttet"])} med flyttede opgaver, {sum(1 for r in I if not r["grupper"])} uden løntal i {inst.LOEN_PERIODER[-1]}')
     flyttet = sum(bool(a.get('afvigelse')) and a['aar'] in r['flyttet'] for r in I for a in r['aar'])
     print(f'{len(kontrolleret)} institutionsår kan kontrolleres mod finansloven to år senere, {paa_kronen} stemmer på kronen, {flyttet} har flyttede opgaver')
     print(f'ændringen i årets løb kan regnes ud for {fulgt} af {sum(a["aar"] < SIDSTE for a in punkter)} institutionsår')

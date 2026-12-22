@@ -168,11 +168,9 @@ export function muligheder(fil: Loenfil, valg: Loenvalg, kvartal: string, dimens
   return ud.sort((a, b) => b.aarsvaerk - a.aarsvaerk)
 }
 
-/** Hvor stor en del af årsværkene opdelingen mangler, i procent. Null, når det ikke kan måles. */
-export function mangler(fil: Loenfil, kvartal: string): number | null {
-  const ialt = fil.ialt[kvartal]
-  if (!ialt) return null
-  return Math.max(0, (1 - (foralle(fil, {}, kvartal)?.aarsvaerk ?? 0) / ialt[0]) * 100)
+/** Hvor stor en del af årsværkene opdelingen mangler, i procent */
+export function mangler(fil: Loenfil, kvartal: string): number {
+  return Math.max(0, (1 - (foralle(fil, {}, kvartal)?.aarsvaerk ?? 0) / fil.ialt[kvartal][0]) * 100)
 }
 
 /** Kvartalet som et tal, så afstanden mellem dem er rigtig på en akse: "2024 K3" bliver til 8098 */

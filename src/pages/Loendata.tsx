@@ -70,14 +70,14 @@ function Side({ fil, opdeling, henter }: { fil: Loenfil; opdeling: Opdeling; hen
   const saetValg = (nyt: Loenvalg) => vaelgFlere(Object.fromEntries(fil.dimensioner.map((d) => [d, nyt[d] ?? []])))
 
   const mangel = mangler(fil, kvartal)
-  const [ialt, snit] = fil.ialt[nyesteGrove(fil)]
+  const [ialt, snit] = fil.ialt[nyeste]
   return (
     <>
       <Hoved
         titel="Løn i staten"
         fane="Løn"
         fund={`Månedslønnen er ${tal(snit)} kr. i gennemsnit, når pension og tillæg er regnet med. I departementerne er den ${tal(fil.typer.Departement[1])} kr.`}
-        note={`Tallene er fra Lønoverblik for ${kvartalstekst(nyesteGrove(fil))} og dækker ${tal(ialt)} årsværk. Frie grundskoler, efterskoler, Folkekirken og nogle af DSB’s ansatte er med i kilden.`}
+        note={`Tallene er fra Lønoverblik for ${kvartalstekst(nyeste)} og dækker ${tal(ialt)} årsværk. Frie grundskoler, efterskoler, Folkekirken og nogle af DSB’s ansatte er med i kilden.`}
       />
       <section className="band sektion">
         <div>
@@ -117,11 +117,9 @@ function Side({ fil, opdeling, henter }: { fil: Loenfil; opdeling: Opdeling; hen
           <p className="under lille" role="status">
             {henter
               ? 'Henter den nye opdeling …'
-              : mangel == null
-                ? 'Kun den fineste opdeling har tal for 2025. Små grupper er udeladt, så årsværkene kan ikke lægges sammen til hele staten.'
-                : mangel < 0.05
-                  ? 'Grupper med under tre årsværk er udeladt i kilden. Vælg en finere opdeling for at se stillinger, klasser eller løntrin.'
-                  : `Grupper med under tre årsværk er udeladt i kilden. I denne opdeling mangler der ${tal(mangel, 1)} procent af årsværkene.`}
+              : mangel < 0.05
+                ? 'Grupper med under tre årsværk er udeladt i kilden. Vælg en finere opdeling for at se stillinger, klasser eller løntrin.'
+                : `Grupper med under tre årsværk er udeladt i kilden. I denne opdeling mangler der ${tal(mangel, 1)} procent af årsværkene.`}
           </p>
         </div>
       </section>
@@ -152,11 +150,6 @@ function Side({ fil, opdeling, henter }: { fil: Loenfil; opdeling: Opdeling; hen
       <Metode fil={fil} opdeling={opdeling} />
     </>
   )
-}
-
-/** Det nyeste kvartal i den groveste opdeling, som er målestok for de andre */
-function nyesteGrove(fil: Loenfil): string {
-  return Object.keys(fil.ialt).sort().pop()!
 }
 
 const VIS_FILTRE = 12
@@ -381,8 +374,8 @@ function Sammenligning({ fil, valg, kvartal, valgte, onFjern, onKvartal }: Samme
   const tallene = prArbejdsplads(fil, valg, kvartal)
   const alle = foralle(fil, valg, kvartal)
   const spalter = [
-    ...valgte.map(({ a, farve }) => ({ id: a.kode, x: tallene.get(a.nr), ialt: fil.daekning[kvartal]?.[a.nr], farve })),
-    { id: 'alle', x: alle, ialt: fil.ialt[kvartal]?.[0], farve: 'var(--graa)' },
+    ...valgte.map(({ a, farve }) => ({ id: a.kode, x: tallene.get(a.nr), ialt: fil.daekning[kvartal][a.nr], farve })),
+    { id: 'alle', x: alle, ialt: fil.ialt[kvartal][0], farve: 'var(--graa)' },
   ]
   const stoerst = Math.max(1, ...spalter.flatMap(({ x }) => (x ? LOENDELE.map((d) => x.dele[d.id]) : [])))
   const dele = LOENDELE.filter((d) => spalter.some(({ x }) => x && Math.abs(x.dele[d.id]) >= 0.5))
@@ -420,7 +413,7 @@ function Sammenligning({ fil, valg, kvartal, valgte, onFjern, onKvartal }: Samme
                   {spalter.map(({ id, x, ialt }) => (
                     <td key={id}>
                       {tal(x?.aarsvaerk)}
-                      {x && ialt != null && ialt - x.aarsvaerk >= 0.5 && <small>af {tal(ialt)}</small>}
+                      {x && ialt - x.aarsvaerk >= 0.5 && <small>af {tal(ialt)}</small>}
                     </td>
                   ))}
                 </tr>
@@ -507,8 +500,6 @@ function Udvikling({ fil, valg, valgte }: { fil: Loenfil; valg: Loenvalg; valgte
     const kvartal = `${Math.floor(x / 4)} K${(x % 4) + 1}`
     return { x, navn: x % 4 === 0 ? String(x / 4) : '', titel: `${kvartalstekst(kvartal)}, ${maal === 'loen' ? 'kr.' : 'årsværk'}` }
   })
-  const numre = fil.perioder.map(kvartalsnummer)
-  const huller = numre.slice(1).flatMap((x, i) => (x - numre[i] > 1 ? [{ fra: numre[i], til: x, navn: 'Ingen tal for 2025' }] : []))
   return (
     <div className="mt-11">
       <div className="linje">
@@ -538,7 +529,6 @@ function Udvikling({ fil, valg, valgte }: { fil: Loenfil; valg: Loenvalg; valgte
           })),
         }))}
         positioner={positioner}
-        huller={huller}
         vis={(v) => tal(v)}
         visAkse={(v) => tal(v)}
         beskrivelse={`Linjediagram over ${maal === 'loen' ? 'månedsløn' : 'årsværk'} pr. kvartal for ${og(serier.map((s) => s.navn))}`}
@@ -648,7 +638,7 @@ function Metode({ fil, opdeling }: { fil: Loenfil; opdeling: Opdeling }) {
           </p>
           <p>
             <b>Små grupper mangler.</b> Kilden udelader grupper med under tre årsværk. Jo finere opdeling, jo mere mangler der. For hele staten er
-            det op til 9 procent af årsværkene, men for en enkelt arbejdsplads kan det være langt over halvdelen, og små arbejdspladser kan mangle
+            det op til 10 procent af årsværkene, men for en enkelt arbejdsplads kan det være langt over halvdelen, og små arbejdspladser kan mangle
             helt. Derfor står der, hvor mange årsværk tallet dækker, og hvor mange der er i alt.
           </p>
           <p>
@@ -656,7 +646,8 @@ function Metode({ fil, opdeling }: { fil: Loenfil; opdeling: Opdeling }) {
             enkelte steder over 20.
           </p>
           <p>
-            <b>Kvartaler.</b> Der er tal for 2024 og 1. kvartal 2026. Kun opdelingen efter personalegruppe, stilling og løntrin har også 2025.
+            <b>Kvartaler.</b> Der er tal for hvert kvartal fra {kvartalstekst(fil.perioder[0])} til {kvartalstekst(fil.perioder[fil.perioder.length - 1])}.
+            Kilden retter også gamle kvartaler, så alle er hentet på ny hver gang.
           </p>
           <p>
             <b>Arbejdspladser.</b> En arbejdsplads er en eller flere hovedkonti i finansloven. Er en institution flyttet til et nyt kontonummer,
@@ -667,7 +658,8 @@ function Metode({ fil, opdeling }: { fil: Loenfil; opdeling: Opdeling }) {
             <a href="https://loenoverblik.dk" target="_blank" rel="noopener">
               Lønoverblik
             </a>
-            . <a href={`/loendata/${opdeling}.csv`}>Hent kildens egen tabel for {OPDELINGER.find(([id]) => id === opdeling)![1].toLowerCase()}</a> som
+            , hvor de må bruges frit efter licensen CC BY, og lagt sammen pr. arbejdsplads her på siden.{' '}
+            <a href={`/loendata/${opdeling}.csv`}>Hent kildens egen tabel for {OPDELINGER.find(([id]) => id === opdeling)![1].toLowerCase()}</a> som
             CSV. Den har {tal(fil.raekker.enhed.length)} rækker.
           </p>
         </div>

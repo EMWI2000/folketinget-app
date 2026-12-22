@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Finanslov, Institution, Loenfil, Omtale } from '../data/typer'
 import { kontiIAar, laegSammen } from './finanslov'
-import { aarsvaerkstekst, fund, fundAendret, fundNaeste, institutionslink, kontroltekst, siden2020, soejler, til2027 } from './institution'
-import { LOENDELE, foralle, grupper, muligheder, prArbejdsplads } from './loen'
+import {
+  FOERSTE_KVARTAL, NYESTE_KVARTAL, aarsvaerkstekst, fund, fundAendret, fundNaeste, institutionslink, kontroltekst, siden2020, soejler, til2027, udenLoental,
+} from './institution'
+import { LOENDELE, foralle, grupper, kvartalsnummer, muligheder, prArbejdsplads } from './loen'
 import { moenster } from './omtale'
 
 const fil = <T>(navn: string): T => JSON.parse(readFileSync(`public/data/${navn}.json`, 'utf8')) as T
@@ -21,7 +23,7 @@ describe('institutioner', () => {
 
   it('har tekster uden huller', () => {
     for (const r of institutioner) {
-      const tekster = [fund(r), fundNaeste(r), fundAendret(r), kontroltekst(r), aarsvaerkstekst(r).under]
+      const tekster = [fund(r), fundNaeste(r), fundAendret(r), kontroltekst(r), aarsvaerkstekst(r).under, r.grupper.length ? '' : udenLoental(r)]
       for (const t of tekster) expect(t, r.navn).not.toMatch(/undefined|null|NaN|Infinity|kr\.\.|\s{2}/)
     }
   })
@@ -98,6 +100,25 @@ describe('omtalen i Folketinget', () => {
 describe('løndata', () => {
   const pkat = fil<Loenfil>('loen/pkat')
   const nyeste = pkat.perioder[pkat.perioder.length - 1]
+
+  it('har de kvartaler, teksterne nævner, og ingen huller imellem dem', () => {
+    expect([pkat.perioder[0], nyeste]).toEqual([FOERSTE_KVARTAL, NYESTE_KVARTAL])
+    const numre = pkat.perioder.map(kvartalsnummer)
+    expect(numre).toEqual(numre.map((_, i) => numre[0] + i))
+  })
+
+  it('forklarer, hvorfor en institution mangler løntal', () => {
+    const uden = (kode: string) => [aarsvaerkstekst(find(kode)).under, udenLoental(find(kode))].map(bloed)
+    expect(uden('112316')).toEqual([
+      'findes ikke i kilden',
+      'Lønoverblik, som tallene om ansatte kommer fra, har ingen tal for Politiets Efterretningstjeneste. Finansloven sætter 913 mio. kr. af til løn i 2026.',
+    ])
+    expect(uden('122321')).toEqual([
+      'sidste tal er 223 i 1. kvartal 2026',
+      'Lønoverblik, som tallene om ansatte kommer fra, har ingen tal for Forsvarets Sanitetskommando i 3. kvartal 2026. ' +
+        'I 1. kvartal 2026 var der 223 årsværk med en månedsløn på 56.293 kr. i gennemsnit. Finansloven sætter 198 mio. kr. af til løn i 2026.',
+    ])
+  })
 
   it('giver det samme som institutionssiderne i alle kvartaler', () => {
     for (const p of pkat.perioder) {

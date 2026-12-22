@@ -628,10 +628,6 @@
     stroke: var(--graa);
   }
 
-  .g-hul {
-    fill: var(--flade);
-  }
-
   .maerke {
     display: inline-block;
     flex: none;

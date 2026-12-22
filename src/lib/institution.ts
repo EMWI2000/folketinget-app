@@ -19,8 +19,9 @@ export function institutionslink(r: Pick<Institution, 'kode' | 'navn'>): string 
   return `/institution/${r.kode}-${adressetekst(r.navn)}`
 }
 
-/** Det nyeste kvartal i Lønoverblik */
-const NYESTE_KVARTAL = '2026 K1'
+/** Det første og det nyeste kvartal i løntallene. Testen i data.test.ts holder øje med, at de passer til data. */
+export const FOERSTE_KVARTAL = '2024 K1'
+export const NYESTE_KVARTAL = '2026 K3'
 
 function loental(r: Institution, kvartal: string) {
   return r.loen.find(([periode]) => periode === kvartal)
@@ -40,11 +41,11 @@ export function maanedsloen(r: Institution): number | null {
 export function aarsvaerkstekst(r: Institution): { tal: string; under: string } {
   const nu = aarsvaerk(r)
   if (nu != null) {
-    const foer = loental(r, '2024 K1')
-    return { tal: tal(nu), under: foer ? `${fortegn(nu - foer[1], 0)} siden 1. kvartal 2024` : '1. kvartal 2026' }
+    const foer = loental(r, FOERSTE_KVARTAL)
+    return { tal: tal(nu), under: foer ? `${fortegn(nu - foer[1], 0)} siden ${kvartalstekst(FOERSTE_KVARTAL)}` : kvartalstekst(NYESTE_KVARTAL) }
   }
   const sidst = r.loen[r.loen.length - 1]
-  return { tal: '–', under: sidst ? `for 2026, men ${tal(sidst[1])} i ${kvartalstekst(sidst[0])}` : 'findes ikke i kilden' }
+  return { tal: '–', under: sidst ? `sidste tal er ${tal(sidst[1])} i ${kvartalstekst(sidst[0])}` : 'findes ikke i kilden' }
 }
 
 /** Hvad der vides om løn og ansatte, når det nyeste kvartal mangler */
@@ -52,7 +53,7 @@ export function udenLoental(r: Institution): string {
   const sidst = r.loen[r.loen.length - 1]
   const loen = r.udgifter.find(([navn]) => navn === 'Løn')
   return [
-    `Lønoverblik, som tallene om ansatte kommer fra, har ingen tal for ${r.navn} i 2026.`,
+    `Lønoverblik, som tallene om ansatte kommer fra, har ingen tal for ${r.navn}${sidst ? ` i ${kvartalstekst(NYESTE_KVARTAL)}` : ''}.`,
     sidst && `I ${kvartalstekst(sidst[0])} var der ${tal(sidst[1])} årsværk med en månedsløn på ${tal(sidst[2])} kr. i gennemsnit.`,
     loen && loen[1] > 0 && `Finansloven sætter ${kr(loen[1])} af til løn i 2026.`,
   ]

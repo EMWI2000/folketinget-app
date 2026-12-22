@@ -55,14 +55,12 @@ def navneliste(raekker, dim):
     return {x[dim]: nyeste[x[dim].lower()] for x in raekker}
 
 
-def arbejdspladser(raekker, institutioner):
+def arbejdspladser(institutioner):
     """{(konto, år): arbejdsplads}. En gammel konto følger med til den institution, der har opgaven nu."""
     ejer = {}
     for r in institutioner:
-        S = inst.konti(r['kode'])
-        nu = set(S[SIDSTE])
-        for aar in sorted({int(x['periode'][:4]) for x in raekker}):
-            for k in nu if aar == SIDSTE else nu.union(*(S.get(y, []) for y in (2024, 2025))):
+        for aar, konti in inst.loenkonti(r['kode']).items():
+            for k in konti:
                 assert ejer.setdefault((k, aar), r['kode']) == r['kode'], f'{k} hører til både {ejer[k, aar]} og {r["kode"]} i {aar}'
     return ejer
 
@@ -76,7 +74,7 @@ def byg_loen(institutioner):
     """Skriver de syv filer og returnerer en liste med fejl."""
     data = {o: laes(o) for o in OPDELINGER}
     alle = [x for raekker in data.values() for x in raekker]
-    ejer = arbejdspladser(alle, institutioner)
+    ejer = arbejdspladser(institutioner)
     kendt = {r['kode']: r for r in institutioner}
     enhed = lambda x: ejer.get((x['kode'], int(x['periode'][:4])), x['kode'])
     fejl = []
@@ -101,20 +99,21 @@ def byg_loen(institutioner):
 
     # Den groveste opdeling har flest med, så den er målestokken for, hvor meget der mangler i de andre
     grov = data['pkat']
-    grove_perioder = sorted({x['periode'] for x in grov})
-    ialt = {p: gennemsnit([x for x in grov if x['periode'] == p]) for p in grove_perioder}
-    typer = {t: gennemsnit([x for x in grov if x['periode'] == grove_perioder[-1] and enheder[nummer[enhed(x)]]['type'] == t]) for t in ('Departement', 'Styrelse', 'Andet')}
+    perioder = sorted({x['periode'] for x in grov})
+    ialt = {p: gennemsnit([x for x in grov if x['periode'] == p]) for p in perioder}
+    typer = {t: gennemsnit([x for x in grov if x['periode'] == perioder[-1] and enheder[nummer[enhed(x)]]['type'] == t]) for t in ('Departement', 'Styrelse', 'Andet')}
     pr_enhed = collections.defaultdict(float)
     for x in grov:
         pr_enhed[nummer[enhed(x)], x['periode']] += x['aarsvaerk']
-    daekning = {p: [r1(pr_enhed.get((i, p), 0)) for i in range(len(enheder))] for p in grove_perioder}
+    daekning = {p: [r1(pr_enhed.get((i, p), 0)) for i in range(len(enheder))] for p in perioder}
 
     for o, raekker in data.items():
         afvig = sum(abs(sum(x[d] for d in DELE.values()) - x['samlet']) > 5 for x in raekker)
         if afvig:
             fejl.append(f'{o}: delene giver ikke den samlede løn i {afvig} rækker')
+        if {x['periode'] for x in raekker} != set(perioder):
+            fejl.append(f'{o}: har ikke de samme kvartaler som pkat')
         dimensioner = [d for d in DIMENSIONER.values() if d in raekker[0]]
-        perioder = sorted({x['periode'] for x in raekker})
         navne, kolonner = {}, {}
         raekker.sort(key=lambda x: (nummer[enhed(x)], x['periode'], *(x[d] for d in dimensioner)))
         for d in dimensioner:
@@ -132,7 +131,7 @@ def byg_loen(institutioner):
         }
         print(f'loen/{o}.json', skriv(f'loen/{o}.json', ud) // 1024, f'KB, {len(raekker)} rækker')
     med = sum(e['side'] for e in enheder)
-    print(f'{len(enheder)} arbejdspladser i løndata, {med} af dem er institutioner på siden; i alt {ialt[grove_perioder[-1]]} i {grove_perioder[-1]}, {typer}')
+    print(f'{len(enheder)} arbejdspladser i løndata, {med} af dem er institutioner på siden; i alt {ialt[perioder[-1]]} i {perioder[-1]}, {typer}')
 
     # Institutionssiderne og lønsiden skal vise det samme
     for r in institutioner:
