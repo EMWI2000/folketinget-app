@@ -1,463 +1,331 @@
-import { useState, useCallback, useMemo } from 'react'
-import { useAllFinanslov, useFinanslovSearch, useAvailableYears } from '../hooks/useFinanslov'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import type { BudgetNode, CompareItem, HierarchyLevel, ValueKey } from '../lib/finanslov/types'
-import { COMPARE_COLORS, VALUE_KEY_LABELS } from '../lib/finanslov/types'
-import { exportComparisonCSV, exportYearCSV } from '../lib/finanslov/export'
-import { formatBudgetCompact, formatDanishNumber } from '../lib/finanslov/formatter'
-import BudgetTree from '../components/finanslov/BudgetTree'
-import CompareCanvas from '../components/finanslov/CompareCanvas'
-import LineChart from '../components/finanslov/LineChart'
+import type { ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Hoved, NoegletalRaekke } from '../components/Hoved'
+import { useFilter } from '../components/useFilter'
+import { useFinanslov, useInstitutioner } from '../data/hooks'
+import type { Finanslov, Institution } from '../data/typer'
+import { hentFil, tilCsv } from '../lib/csv'
+import { csvBeloeb, erIndtaegtsparagraf, kolonner, kontiIAar, laegSammen, lovnavn, omraader } from '../lib/finanslov'
+import type { Beloebspar, Kontopost } from '../lib/finanslov'
+import { antal, datoLang, kontonr, kr, saetninger, tal } from '../lib/format'
+import { FINANSLOV_2027, NAESTE, NU, institutionslink } from '../lib/institution'
 
-export default function Finanslov() {
-  useDocumentTitle('Finanslov')
-  // Hent tilgængelige år og alle data
-  const availableYears = useAvailableYears()
-  const allData = useAllFinanslov()
+const HOEJST_FUND = 100
 
-  // UI state
-  const [selectedYearOverride, setSelectedYear] = useState<number | null>(null)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [levelFilter, setLevelFilter] = useState<HierarchyLevel | null>(null)
-  const [compareItems, setCompareItems] = useState<CompareItem[]>([])
-  const [valueKey, setValueKey] = useState<ValueKey>('R')
+export default function FinanslovSide() {
+  const f = useFinanslov()
+  const institutioner = useInstitutioner()
+  const [soegning, setSoegning] = useSearchParams()
+  const { vaelg } = useFilter(setSoegning)
+  const oensket = Number(soegning.get('aar'))
+  const aar = f.aar.includes(oensket) ? oensket : NAESTE
+  const p = f.paragraffer[aar][soegning.get('p') ?? ''] ? soegning.get('p')! : ''
+  const q = soegning.get('q') ?? ''
 
-  // Vælg nyeste år som default (afledt state — overstyres når brugeren vælger et år)
-  const defaultYear = availableYears.data && availableYears.data.length > 0
-    ? Math.max(...availableYears.data)
-    : null
-  const selectedYear = selectedYearOverride ?? defaultYear
-
-  // Nuværende års data
-  const currentYearData = selectedYear !== null ? allData.data?.get(selectedYear) : undefined
-
-  // Søgefiltreret træ
-  const filteredTree = useFinanslovSearch(currentYearData, searchTerm)
-
-  // Drag-and-drop handlers
-  const handleDragStart = useCallback((_node: BudgetNode) => {
-    // Kunne bruges til at vise ghost preview osv.
-  }, [])
-
-  const handleAddCompareItem = useCallback((node: BudgetNode) => {
-    setCompareItems((prev) => {
-      // Tjek om allerede tilføjet
-      if (prev.some((item) => item.node.code === node.code && item.node.year === node.year)) {
-        return prev
-      }
-      if (prev.length >= COMPARE_COLORS.length) {
-        return prev
-      }
-      const color = COMPARE_COLORS[prev.length]
-      return [...prev, { node, color }]
-    })
-  }, [])
-
-  const handleRemoveCompareItem = useCallback((index: number) => {
-    setCompareItems((prev) => {
-      const next = prev.filter((_, i) => i !== index)
-      // Re-assign farver for at undgå huller
-      return next.map((item, i) => ({ ...item, color: COMPARE_COLORS[i] }))
-    })
-  }, [])
-
-  // Standardkonto filter
-  const [standardkontoFilter, setStandardkontoFilter] = useState<string | null>(null)
-
-  // Eksport
-  const handleExportComparison = useCallback(() => {
-    if (compareItems.length > 0) {
-      exportComparisonCSV(compareItems.map((item) => item.node))
-    }
-  }, [compareItems])
-
-  const handleExportYear = useCallback(() => {
-    if (currentYearData && selectedYear !== null) {
-      exportYearCSV(currentYearData.nodes, selectedYear)
-    }
-  }, [currentYearData, selectedYear])
-
-  // Stats - baseret på valgt valueKey
-  const stats = useMemo(() => {
-    if (!currentYearData) return null
-
-    const paragraphs = currentYearData.tree.filter((n) => n.level === 'paragraf')
-    const total = paragraphs.reduce((sum, n) => sum + n.values[valueKey], 0)
-    const totalPositive = paragraphs.filter((n) => n.values[valueKey] > 0).reduce((sum, n) => sum + n.values[valueKey], 0)
-    const totalNegative = paragraphs.filter((n) => n.values[valueKey] < 0).reduce((sum, n) => sum + n.values[valueKey], 0)
-
-    return {
-      total,
-      totalPositive,
-      totalNegative,
-      ministryCount: paragraphs.filter((n) => n.values[valueKey] !== 0).length,
-      accountCount: currentYearData.nodes.length,
-    }
-  }, [currentYearData, valueKey])
-
-  // Tidsserie-data for alle valgte elementer
-  const timeSeriesData = useMemo(() => {
-    if (compareItems.length === 0 || !allData.data) return []
-
-    return compareItems.map(({ node, color }) => {
-      const points: { year: number; value: number }[] = []
-
-      for (const [fileYear, data] of allData.data!) {
-        const foundNode = data.index[node.code]
-        if (!foundNode) continue
-
-        // Beregn faktisk år baseret på valueKey
-        let actualYear: number
-        if (valueKey === 'R') {
-          actualYear = fileYear - 2 // Regnskab er 2 år før finanslovsåret
-        } else if (valueKey === 'B') {
-          actualYear = fileYear - 1 // Budget er 1 år før
-        } else {
-          actualYear = fileYear // Finanslov er samme år
-        }
-
-        points.push({
-          year: actualYear,
-          value: foundNode.values[valueKey],
-        })
-      }
-
-      // Fjern dubletter
-      const byYear = new Map<number, number>()
-      for (const p of points) {
-        byYear.set(p.year, p.value)
-      }
-
-      return {
-        name: node.name,
-        code: node.code,
-        color,
-        points: Array.from(byYear.entries())
-          .map(([year, value]) => ({ year, value }))
-          .sort((a, b) => a.year - b.year),
-      }
-    })
-  }, [compareItems, allData.data, valueKey])
-
-  // Tabeldata
-  const tableData = useMemo(() => {
-    if (compareItems.length === 0 || !allData.data) return { years: [] as number[], rows: [] as { name: string; code: string; color: string; values: Record<number, number> }[] }
-
-    // Find alle år
-    const allYears = new Set<number>()
-    for (const series of timeSeriesData) {
-      for (const point of series.points) {
-        allYears.add(point.year)
-      }
-    }
-    const years = Array.from(allYears).sort((a, b) => a - b)
-
-    // Byg rækker
-    const rows = timeSeriesData.map((series) => {
-      const values: Record<number, number> = {}
-      for (const point of series.points) {
-        values[point.year] = point.value
-      }
-      return {
-        name: series.name,
-        code: series.code,
-        color: series.color,
-        values,
-      }
-    })
-
-    return { years, rows }
-  }, [compareItems, allData.data, timeSeriesData])
-
-  // Eksportér tabel som CSV
-  const handleExportTable = useCallback(() => {
-    if (tableData.rows.length === 0) return
-
-    const headers = ['Kode', 'Navn', ...tableData.years.map(String)]
-    const csvRows = tableData.rows.map((row) => [
-      row.code,
-      row.name,
-      ...tableData.years.map((year) => formatDanishNumber(row.values[year] ?? 0, 1)),
-    ])
-
-    const csv = [headers, ...csvRows].map((r) => r.map((c) => `"${c}"`).join(';')).join('\n')
-    const BOM = '\uFEFF'
-    const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `finanslov-tidsserie-${valueKey}-${new Date().toISOString().slice(0, 10)}.csv`
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [tableData, valueKey])
-
-  // Find alle standardkonti i de valgte elementer (for filter)
-  const availableStandardkonti = useMemo(() => {
-    if (!currentYearData) return []
-
-    const konti = new Map<string, string>()
-    for (const node of currentYearData.nodes) {
-      if (node.level === 'standardkonto') {
-        if (!konti.has(node.code)) {
-          konti.set(node.code, node.name)
-        }
-      }
-    }
-
-    return Array.from(konti.entries())
-      .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.code.localeCompare(b.code))
-  }, [currentYearData])
+  const alle = kontiIAar(f, aar)
+  const iParagraf = p ? alle.filter((k) => k.kode.startsWith(p)) : alle
+  const ord = q.trim().toLowerCase()
+  const cifre = ord.replace(/[§.\s\u00a0]/g, '')
+  const fundne = ord
+    ? iParagraf.filter((k) => k.navn.toLowerCase().includes(ord) || (/^\d{2,}$/.test(cifre) && k.kode.startsWith(cifre)))
+    : iParagraf
 
   return (
-    <div>
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4 mb-6">
+    <>
+      <Hoved
+        titel={p ? f.paragraffer[aar][p] : lovnavn(aar)}
+        fane={p ? `${f.paragraffer[aar][p]} i finansloven` : 'Finansloven'}
+        sti={
+          p && (
+            <>
+              <Link to={`/finanslov?aar=${aar}`}>{lovnavn(aar)}</Link> · §{'\u00a0'}
+              {Number(p)}
+            </>
+          )
+        }
+        fund={p ? undefined : saetninger(hovedbudskab(f, aar))}
+        note={note(aar)}
+        valg={
+          <label className="skift">
+            År
+            <select value={aar} onChange={(e) => vaelg('aar', e.target.value === String(NAESTE) ? '' : e.target.value)}>
+              {[...f.aar].reverse().map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                  {y === NAESTE ? ', forslag' : y === NU ? ', vedtaget' : ', endelig'}
+                </option>
+              ))}
+            </select>
+          </label>
+        }
+      >
+        <NoegletalRaekke liste={p ? noegletal(aar, laegSammen(iParagraf), iParagraf.length) : hovedtal(f, aar)} />
+      </Hoved>
+      <section className="band sektion">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">Data fra Finanslovsdatabasen</h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Udforsk det danske statsbudget. Træk konti til højre for at sammenligne.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* R/B-vælger (uden F - foreløbigt finanslov bruges ikke) */}
-          <div className="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
-            {(['R', 'B'] as const).map((key) => (
-              <button
-                key={key}
-                onClick={() => setValueKey(key)}
-                className={`px-3 py-2 text-sm font-medium transition-colors ${
-                  valueKey === key
-                    ? 'bg-ft-red text-white'
-                    : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
-                }`}
-                title={key === 'R' ? 'Regnskab' : 'Budget'}
-              >
-                {key}
-              </button>
-            ))}
-          </div>
-
-          {/* År-vælger */}
-          <select
-            value={selectedYear ?? ''}
-            onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-3 py-2 text-sm"
-          >
-            {availableYears.data?.map((year) => (
-              <option key={year} value={year}>
-                FL {year}
-              </option>
-            ))}
-          </select>
-
-          {/* Eksport dropdown */}
-          <div className="relative group">
-            <button className="px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm flex items-center gap-1">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
-              Eksportér
-            </button>
-            <div className="absolute right-0 mt-1 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-              <button
-                onClick={handleExportComparison}
-                disabled={compareItems.length === 0}
-                className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Eksportér sammenligning
-              </button>
-              <button
-                onClick={handleExportYear}
-                disabled={!currentYearData}
-                className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-50"
-              >
-                Eksportér FL {selectedYear}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats kort */}
-      {stats && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">
-              {(stats.totalPositive / 1000).toLocaleString('da-DK', { maximumFractionDigits: 0 })} mia.
-            </div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">Udgifter</div>
-          </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-            <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-              {(Math.abs(stats.totalNegative) / 1000).toLocaleString('da-DK', { maximumFractionDigits: 0 })} mia.
-            </div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">Indtægter</div>
-          </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">{stats.ministryCount}</div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">Ministerier</div>
-          </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">
-              {stats.accountCount.toLocaleString('da-DK')}
-            </div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">Konti i alt</div>
-          </div>
-        </div>
-      )}
-
-      {/* Hovedindhold */}
-      {allData.isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <div className="text-center">
-            <div className="animate-spin w-8 h-8 border-4 border-ft-red border-t-transparent rounded-full mx-auto mb-4" />
-            <p className="text-gray-500 dark:text-gray-400">Indlæser finanslovsdata...</p>
-          </div>
-        </div>
-      ) : allData.error ? (
-        <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 p-6 rounded-xl">
-          <h3 className="font-semibold mb-2">Kunne ikke indlæse data</h3>
-          <p className="text-sm">{(allData.error as Error).message}</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Venstre panel: Træ */}
-          <div className="lg:col-span-4 bg-white dark:bg-gray-800 rounded-xl shadow h-[600px] overflow-hidden">
-            <BudgetTree
-              tree={filteredTree}
-              onDragStart={handleDragStart}
-              searchTerm={searchTerm}
-              onSearchChange={setSearchTerm}
-              levelFilter={levelFilter}
-              onLevelFilterChange={setLevelFilter}
-            />
-          </div>
-
-          {/* Højre panel: Sammenligning + visualiseringer */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Sammenligningscanvas */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4 min-h-[150px]">
-              <CompareCanvas
-                items={compareItems}
-                onAddItem={handleAddCompareItem}
-                onRemoveItem={handleRemoveCompareItem}
-                allData={allData.data}
+          <div className="linje">
+            <label className="skift">
+              {p ? 'Søg efter konto i ministeriet' : 'Søg efter konto'}
+              <input
+                type="search"
+                autoComplete="off"
+                placeholder="Navn eller nummer, fx 11.23"
+                value={q}
+                onChange={(e) => vaelg('q', e.target.value)}
               />
-            </div>
-
-            {/* Stor tidsserie */}
-            {compareItems.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Tidsserie ({VALUE_KEY_LABELS[valueKey]})
-                  </h3>
-                  <button
-                    onClick={handleExportTable}
-                    className="text-xs px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex items-center gap-1"
-                  >
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                    Eksportér CSV
-                  </button>
-                </div>
-
-                {/* Stor graf */}
-                <div className="h-[300px]">
-                  <LineChart
-                    items={compareItems}
-                    allData={allData.data ?? new Map()}
-                    valueKey={valueKey}
-                    title=""
-                    large
-                  />
-                </div>
-
-                {/* Tabel */}
-                {tableData.rows.length > 0 && (
-                  <div className="mt-4 overflow-x-auto">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b border-gray-200 dark:border-gray-700">
-                          <th className="text-left py-2 pr-4 text-gray-600 dark:text-gray-400 font-medium sticky left-0 bg-white dark:bg-gray-800">Konto</th>
-                          {tableData.years.map((year) => (
-                            <th key={year} className="text-right py-2 px-2 text-gray-600 dark:text-gray-400 font-medium whitespace-nowrap">
-                              {year}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {tableData.rows.map((row) => (
-                          <tr key={row.code} className="border-b border-gray-100 dark:border-gray-700">
-                            <td className="py-2 pr-4 sticky left-0 bg-white dark:bg-gray-800">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
-                                <span className="text-gray-500 dark:text-gray-500 font-mono text-xs">{row.code}</span>
-                                <span className="text-gray-700 dark:text-gray-300 truncate max-w-[200px]">{row.name}</span>
-                              </div>
-                            </td>
-                            {tableData.years.map((year) => (
-                              <td key={year} className="text-right py-2 px-2 font-mono text-gray-600 dark:text-gray-400 whitespace-nowrap">
-                                {row.values[year] !== undefined ? formatBudgetCompact(row.values[year]) : '-'}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Standardkonto filter (når elementer er valgt) */}
-            {compareItems.length > 0 && availableStandardkonti.length > 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Standardkonto filter
-                  </h3>
-                  <select
-                    value={standardkontoFilter ?? ''}
-                    onChange={(e) => setStandardkontoFilter(e.target.value || null)}
-                    className="text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-2 py-1"
-                  >
-                    <option value="">Alle standardkonti</option>
-                    {availableStandardkonti.map((konto) => (
-                      <option key={konto.code} value={konto.code}>
-                        {konto.code} - {konto.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Vælg en standardkonto for at filtrere visningen.
-                </p>
-              </div>
-            )}
-
-            {/* Placeholder når ingen elementer er valgt */}
-            {compareItems.length === 0 && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-8 text-center text-gray-500 dark:text-gray-400">
-                <svg className="w-12 h-12 mx-auto mb-4 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-                <p className="mb-2">Vælg konti fra træet til venstre for at se tidsserie og tabel.</p>
-                <p className="text-sm">Klik på + ikonet ved en konto for at tilføje den til sammenligningen.</p>
-              </div>
-            )}
+            </label>
+            <button type="button" className="knap" disabled={!fundne.length} onClick={() => hentTabel(f, fundne, aar, institutioner, p)}>
+              Hent {fundne.length === alle.length ? 'alle konti' : antal(fundne.length, 'konto', 'konti')} som CSV
+            </button>
           </div>
+          {ord ? (
+            <Soegeresultat f={f} konti={fundne} aar={aar} institutioner={institutioner} />
+          ) : p ? (
+            <Paragraf f={f} konti={iParagraf} aar={aar} institutioner={institutioner} />
+          ) : (
+            <Oversigt f={f} aar={aar} />
+          )}
         </div>
-      )}
-    </div>
+      </section>
+    </>
   )
+}
+
+function sum(f: Finanslov, aar: number, med: (pp: string) => boolean): Beloebspar {
+  return laegSammen(
+    Object.entries(f.summer[aar])
+      .filter(([pp]) => med(pp))
+      .map(([, [a, b]]) => ({ a, b })),
+  )
+}
+
+/** Det beløb, der gælder for året: forslaget for 2027, ellers bevillingen */
+function gaeldende(x: Beloebspar, aar: number): number {
+  return (aar === NAESTE ? x.b : x.a) ?? 0
+}
+
+function hovedbudskab(f: Finanslov, aar: number): string {
+  if (aar === NAESTE) {
+    const { udgifter, indtaegter, overskud } = f.hovedtal
+    return `Regeringen foreslår udgifter for ${kr(udgifter)} og venter indtægter på ${kr(indtaegter)}. Det giver et overskud på ${kr(overskud)}.`
+  }
+  const udgifter = gaeldende(sum(f, aar, (pp) => !erIndtaegtsparagraf(pp)), aar)
+  const skatter = -gaeldende(sum(f, aar, (pp) => pp === '38'), aar)
+  return aar === NU
+    ? `Ministerierne og Folketinget får ${kr(udgifter)}, når deres egne indtægter er trukket fra. Skatter og afgifter ventes at give ${kr(skatter)}.`
+    : `Ministerierne og Folketinget endte med ${kr(udgifter)}, når deres egne indtægter er trukket fra. Skatter og afgifter var sat til ${kr(skatter)}.`
+}
+
+function note(aar: number): ReactNode {
+  if (aar === NAESTE) {
+    return (
+      <>
+        Tallene er forslaget fra oktober 2026. Finansloven blev vedtaget {datoLang(FINANSLOV_2027.vedtaget)} med ændringer, som endnu ikke er med
+        her. <Link to={`/sag/${FINANSLOV_2027.sag}`}>Se {FINANSLOV_2027.nr} i Folketinget</Link>.
+      </>
+    )
+  }
+  if (aar === NU) return 'Den vedtagne finanslov. Ændringer i årets løb er ikke med, før året er slut.'
+  return 'Bevillingen er den endelige, altså finansloven plus de ændringer, Folketinget har vedtaget i årets løb.'
+}
+
+function mia(x: number): string {
+  return `${tal(x / 1000, 1)} mia. kr.`
+}
+
+function hovedtal(f: Finanslov, aar: number) {
+  const beloeb = (med: (pp: string) => boolean) => gaeldende(sum(f, aar, med), aar)
+  const stoerst = Object.keys(f.summer[aar])
+    .filter((pp) => !erIndtaegtsparagraf(pp))
+    .sort((a, b) => beloeb((pp) => pp === b) - beloeb((pp) => pp === a))[0]
+  const renter = beloeb((pp) => pp === '37')
+  return [
+    { navn: 'Ministerier og Folketing', tal: mia(beloeb((pp) => !erIndtaegtsparagraf(pp))), under: 'udgifter efter egne indtægter' },
+    { navn: 'Skatter og afgifter', tal: mia(-beloeb((pp) => pp === '38')), under: 'statens største indtægt' },
+    { navn: 'Renter', tal: mia(Math.abs(renter)), under: renter < 0 ? 'indtægt efter renteudgifter' : 'udgift efter renteindtægter' },
+    { navn: 'Største område', tal: mia(beloeb((pp) => pp === stoerst)), under: f.paragraffer[aar][stoerst] },
+  ]
+}
+
+function noegletal(aar: number, x: Beloebspar, konti: number) {
+  const kol = kolonner(aar)
+  return [
+    ...kol.map((k) => {
+      const [stort, lille] = k.vis(x)
+      return { navn: [k.navn, k.under].filter(Boolean).join(', '), tal: stort, under: lille ? `mio. kr., ${lille}` : 'mio. kr.' }
+    }),
+    { navn: 'Konti', tal: tal(konti), under: 'på finansloven' },
+  ]
+}
+
+function Oversigt({ f, aar }: { f: Finanslov; aar: number }) {
+  const raekker = Object.entries(f.summer[aar]).map(([pp, [a, b]]) => ({ pp, navn: f.paragraffer[aar][pp], a, b }))
+  const udgifter = raekker.filter((x) => !erIndtaegtsparagraf(x.pp)).sort((x, y) => gaeldende(y, aar) - gaeldende(x, aar))
+  const indtaegter = raekker.filter((x) => erIndtaegtsparagraf(x.pp))
+  const stoerst = Math.max(...udgifter.map((x) => gaeldende(x, aar)))
+  const vis = (x: (typeof raekker)[number]) => (
+    <Linje
+      key={x.pp}
+      navn={<Link to={`/finanslov?aar=${aar}&p=${x.pp}`}>{x.navn}</Link>}
+      under={`§\u00a0${Number(x.pp)}`}
+      x={x}
+      aar={aar}
+      bjaelke={erIndtaegtsparagraf(x.pp) ? undefined : gaeldende(x, aar) / stoerst}
+    />
+  )
+  return (
+    <>
+      <h2 className="mt-8">Hvad pengene går til</h2>
+      <Tabel aar={aar} foerste="Ministerium eller område">
+        {udgifter.map(vis)}
+      </Tabel>
+      <h2 className="mt-11">Skatter, renter og statens gæld</h2>
+      <Tabel aar={aar} foerste="Område">
+        {indtaegter.map(vis)}
+      </Tabel>
+      <p className="under lille">
+        Mio. kr. i løbende priser. Beløbene er efter hvert områdes egne indtægter, og minus betyder, at staten får penge ind.
+        {aar === NAESTE && ' Ministerierne blev lagt om i juni 2026. Beløbene for 2026 er regnet om til de nye ministerier.'}
+      </p>
+    </>
+  )
+}
+
+interface KontiProps {
+  f: Finanslov
+  konti: Kontopost[]
+  aar: number
+  institutioner: Institution[]
+}
+
+function Paragraf({ f, konti, aar, institutioner }: KontiProps) {
+  return (
+    <>
+      {omraader(f, konti, aar).map((o) => {
+        const ialt = laegSammen(o.konti)
+        return (
+          <div key={o.kode} className="mt-9">
+            <h2>
+              {o.navn || `§\u00a0${Number(o.kode.slice(0, 2))}.${o.kode.slice(2)}`}
+            </h2>
+            <Tabel aar={aar} foerste={`§\u00a0${Number(o.kode.slice(0, 2))}.${o.kode.slice(2)}`}>
+              {o.konti.map((k) => (
+                <Kontorad key={k.id} k={k} aar={aar} institutioner={institutioner} />
+              ))}
+              {o.konti.length > 1 && <Linje navn={<b>I alt</b>} x={ialt} aar={aar} fed />}
+            </Tabel>
+          </div>
+        )
+      })}
+      <p className="under lille">Mio. kr. i løbende priser. Minus betyder, at staten får penge ind.</p>
+    </>
+  )
+}
+
+function Soegeresultat({ f, konti, aar, institutioner }: KontiProps) {
+  return (
+    <>
+      <p className="mt-5" role="status">
+        {antal(konti.length, 'konto', 'konti')}
+        {konti.length > HOEJST_FUND && `. Her er de første ${HOEJST_FUND}, og CSV-filen har dem alle.`}
+      </p>
+      {konti.length > 0 && (
+        <Tabel aar={aar} foerste="Konto">
+          {konti.slice(0, HOEJST_FUND).map((k) => (
+            <Kontorad key={k.id} k={k} aar={aar} institutioner={institutioner} ministerium={f.paragraffer[aar][k.kode.slice(0, 2)]} />
+          ))}
+        </Tabel>
+      )}
+    </>
+  )
+}
+
+interface KontoradProps {
+  k: Kontopost
+  aar: number
+  institutioner: Institution[]
+  ministerium?: string
+}
+
+function Kontorad({ k, aar, institutioner, ministerium }: KontoradProps) {
+  const r = k.institution && institutioner.find((x) => x.kode === k.institution)
+  return (
+    <Linje
+      navn={<Link to={`/konto/${k.id}`}>{k.navn}</Link>}
+      under={
+        <>
+          {[kontonr(k.kode), ministerium].filter(Boolean).join(' · ')}
+          {r && (
+            <>
+              {' · '}
+              <Link to={institutionslink(r)}>{r.navn}</Link>
+            </>
+          )}
+        </>
+      }
+      x={k}
+      aar={aar}
+    />
+  )
+}
+
+function Tabel({ aar, foerste, children }: { aar: number; foerste: string; children: ReactNode }) {
+  return (
+    <table className="penge">
+      <thead>
+        <tr>
+          <th scope="col">{foerste}</th>
+          {kolonner(aar).map((k) => (
+            <th scope="col" key={k.navn}>
+              {k.navn}
+              {k.under && <small>{k.under}</small>}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>{children}</tbody>
+    </table>
+  )
+}
+
+interface LinjeProps {
+  navn: ReactNode
+  under?: ReactNode
+  x: Beloebspar
+  aar: number
+  /** Andel af den største, 0–1 */
+  bjaelke?: number
+  fed?: boolean
+}
+
+function Linje({ navn, under, x, aar, bjaelke, fed }: LinjeProps) {
+  return (
+    <tr>
+      <td>
+        {navn}
+        {under && <small>{under}</small>}
+        {bjaelke != null && <i className="bjaelke" style={{ width: `${Math.max(0, bjaelke * 100)}%` }} />}
+      </td>
+      {kolonner(aar).map((k) => {
+        const [stort, lille] = k.vis(x)
+        return (
+          <td key={k.navn}>
+            {fed ? <b>{stort}</b> : stort}
+            {lille && <small>{lille}</small>}
+          </td>
+        )
+      })}
+    </tr>
+  )
+}
+
+function hentTabel(f: Finanslov, konti: Kontopost[], aar: number, institutioner: Institution[], p: string) {
+  const navne = new Map(institutioner.map((r) => [r.kode, r.navn]))
+  const [a, b] = csvBeloeb(aar)
+  const hoved = ['Paragraf', 'Ministerium', 'Område', 'Kontonummer', 'Konto', 'Institution', a, ...(b ? [b] : [])]
+  const raekker = konti.map((k) => [
+    Number(k.kode.slice(0, 2)), f.paragraffer[aar][k.kode.slice(0, 2)], f.omraader[aar][k.kode.slice(0, 4)], kontonr(k.kode).replace(/^§\s/, ''),
+    k.navn, k.institution && navne.get(k.institution), k.a, ...(b ? [k.b] : []),
+  ])
+  hentFil(tilCsv(hoved, raekker), `finanslov-${aar}${aar === NAESTE ? '-forslag' : ''}${p ? `-paragraf-${Number(p)}` : ''}.csv`)
 }

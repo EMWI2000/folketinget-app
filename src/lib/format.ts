@@ -32,9 +32,14 @@ export function beloeb(x: number | null | undefined): string {
   return Math.abs(x) < 0.05 ? '0' : tal(x, Math.abs(x) < 100 ? 1 : 0)
 }
 
-/** Mio. kr. skrevet ud: "473 mio. kr." eller "5,5 mia. kr." */
+/** Mio. kr. skrevet ud: "473 mio. kr." eller "5,5 mia. kr." Mellemrummene er hårde, så beløbet ikke deles over to linjer. */
 export function kr(x: number): string {
-  return Math.abs(x) >= 1000 ? `${tal(x / 1000, 1)} mia. kr.` : `${beloeb(x)} mio. kr.`
+  return Math.abs(x) >= 1000 ? `${tal(x / 1000, 1)}\u00a0mia.\u00a0kr.` : `${beloeb(x)}\u00a0mio.\u00a0kr.`
+}
+
+/** Fjerner det ekstra punktum, når en sætning slutter på "kr." */
+export function saetninger(tekst: string): string {
+  return tekst.replace(/kr\.\.(?=\s|$)/g, 'kr.')
 }
 
 /** Hele procent med fortegn: "+12 %" */

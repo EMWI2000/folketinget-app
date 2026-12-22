@@ -1,11 +1,13 @@
 /** Beregninger og tekster om en institutions eller en kontos penge. */
 import type { Aar, Forslag, Institution, Serie } from '../data/typer'
-import { adressetekst, aendring, fortegn, kontonr, kr, og, tal, talord } from './format'
+import { adressetekst, aendring, fortegn, kontonr, kr, og, saetninger, tal, talord } from './format'
 
 /** Året for den nyeste vedtagne finanslov i data */
 export const NU = 2026
 /** Året for finanslovforslaget */
 export const NAESTE = 2027
+/** Lovforslaget til finanslov for 2027. De vedtagne tal ligger endnu ikke i data. */
+export const FINANSLOV_2027 = { sag: 106037, nr: 'L 73', vedtaget: '2026-12-17' }
 
 export type Maal = 'bevilling' | 'udgifter'
 
@@ -115,11 +117,15 @@ function sammenlignet(p: number): string {
 
 /** Hovedbudskabet om institutionens penge i 2026 */
 export function fund(r: Institution): string {
+  return saetninger(budskab(r))
+}
+
+function budskab(r: Institution): string {
   const nu = sidste(r)
   const p = siden2020(r)
   if (ingen(nu.endelig) && ingen(nu.udgifter)) {
     const foer = r.aar.filter((a) => a.aar < NU && a.endelig > 0).pop()
-    return `Får ingen penge i finansloven for 2026.${foer ? ` I ${foer.aar} var bevillingen ${kr(foer.endelig)}` : ''}`
+    return `Får ingen penge i finansloven for 2026.${foer ? ` I ${foer.aar} var bevillingen ${kr(foer.endelig)}.` : ''}`
   }
   if (r.indtaegtsdaekket) {
     const udvikling = p == null ? '' : `, ${sammenlignet(p)} i finansloven for 2020`
@@ -137,6 +143,10 @@ export function fund(r: Institution): string {
 
 /** Hvad forslaget for 2027 betyder for institutionen */
 export function fundNaeste(r: Institution): string {
+  return saetninger(budskabNaeste(r))
+}
+
+function budskabNaeste(r: Institution): string {
   const z = r.forslag
   if (z.type === 'nedlagt') return ''
   if (z.type === 'samlet') return `Den samlede enhed får ${kr(z.f2027)} i finanslovforslaget for 2027.`

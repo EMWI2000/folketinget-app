@@ -1,8 +1,8 @@
 /** Spørgsmål og sager, der nævner institutionerne, og fletning af det nyeste fra Folketinget. */
-import type { Institution, Post, Sagspost, Soegning, Spoergsmaal, Svarstatus } from '../data/typer'
+import type { Institution, Post, Sagspost, Soegning, Spoergsmaal, Stemmetal, Svarstatus } from '../data/typer'
 import { TYPE, emne, laesKonklusion, statustekst } from './folketinget'
 import type { OdaDokument, OdaSag } from './folketinget'
-import { dato } from './format'
+import { antal, dato } from './format'
 
 export const POSTTYPER: Record<Post['type'], string> = {
   spoergsmaal: 'Spørgsmål',
@@ -41,6 +41,10 @@ export function svartekst(p: Spoergsmaal): string {
   return p.svar === 'besvaret' ? `Besvaret ${dato(p.dato)}` : SVARTEKST[p.svar]
 }
 
+export function udfaldstekst(v: Stemmetal): string {
+  return `${v.vedtaget ? 'Vedtaget' : 'Forkastet'} ${dato(v.dato)} med ${antal(v.for, 'stemme', 'stemmer')} for og ${v.imod} imod`
+}
+
 export function moenster(s: Soegning): RegExp {
   return new RegExp(s.moenster, s.versaler ? '' : 'i')
 }
@@ -52,9 +56,9 @@ export function naevnte(tekst: string, institutioner: Institution[]): Institutio
 
 /** Tæller op og giver de hyppigste først */
 export function hyppigste<T>(liste: T[], hoejst = Infinity): [T, number][] {
-  const antal = new Map<T, number>()
-  for (const x of liste) antal.set(x, (antal.get(x) ?? 0) + 1)
-  return [...antal].sort((a, b) => b[1] - a[1]).slice(0, hoejst)
+  const optalt = new Map<T, number>()
+  for (const x of liste) optalt.set(x, (optalt.get(x) ?? 0) + 1)
+  return [...optalt].sort((a, b) => b[1] - a[1]).slice(0, hoejst)
 }
 
 const SPOERGERROLLER = [12, 6, 3]
@@ -116,12 +120,12 @@ export function fletDokumenter(poster: Post[], dokumenter: OdaDokument[], kode: 
 export function sagspost(s: OdaSag, institutioner: string[]): Sagspost {
   const type = SAGSTYPE_TIL_POST[s.typeid]
   const udfald = laesKonklusion(s.afstemningskonklusion)
-  const antal = (v: 'for' | 'imod' | 'hverken') => udfald!.grupper.find((g) => g.valg === v)!.antal
+  const stemmer = (v: 'for' | 'imod' | 'hverken') => udfald!.grupper.find((g) => g.valg === v)!.antal
   return {
     type, dato: s.opdateringsdato.slice(0, 10), emne: emne(s.titelkort || s.titel), status: statustekst(s.Sagsstatus?.status),
     nr: s.nummer ?? '', sag: s.id, institutioner,
     ...(type === 'aktstykke' && s.paragrafnummer != null ? { paragraf: String(s.paragrafnummer).padStart(2, '0') } : {}),
-    ...(udfald ? { afstemning: { vedtaget: udfald.vedtaget, dato: s.opdateringsdato.slice(0, 10), for: antal('for'), imod: antal('imod'), hverken: antal('hverken') } } : {}),
+    ...(udfald ? { afstemning: { vedtaget: udfald.vedtaget, dato: s.opdateringsdato.slice(0, 10), for: stemmer('for'), imod: stemmer('imod'), hverken: stemmer('hverken') } } : {}),
   }
 }
 

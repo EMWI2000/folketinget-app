@@ -2,20 +2,37 @@
 <html lang="da">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Udforsk åbne data fra Folketinget: sager, aktstykker, medlemmer, finanslov, regnskaber og løndata — samlet ét sted." />
-    <meta name="theme-color" content="#a1172f" />
-    <!-- Open Graph / social deling -->
+    <title>Statens institutioner</title>
+    <meta
+      name="description"
+      content="Se, hvad statens institutioner får på finansloven, hvad de bruger, hvor mange der er ansat, og hvad Folketinget spørger om."
+    />
+    <meta name="theme-color" content="#8e1229" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Folketinget - Åbne Data" />
-    <meta property="og:description" content="Udforsk åbne data fra Folketinget: sager, aktstykker, medlemmer, finanslov, regnskaber og løndata." />
     <meta property="og:locale" content="da_DK" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Folketinget - Åbne Data</title>
+    <meta property="og:title" content="Statens institutioner" />
+    <meta
+      property="og:description"
+      content="Bevilling, forbrug og ansatte for 162 statslige institutioner, og det Folketinget spørger om."
+    />
+    <link rel="icon" type="image/svg+xml" href="/ikon.svg" />
+    <link rel="preload" href="/data/institutioner.json" as="fetch" crossorigin="anonymous" />
+    <script>
+      // Vælger lys eller mørk visning, før siden tegnes, så den ikke blinker
+      ;(function () {
+        var valg = null
+        try {
+          valg = localStorage.getItem('tema') || (localStorage.getItem('ft-dark-mode') === 'true' ? 'dark' : null)
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          valg || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Siden kræver JavaScript for at vise tallene.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

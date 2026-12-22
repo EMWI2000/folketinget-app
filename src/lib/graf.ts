@@ -1,4 +1,4 @@
-/** Aksen i et diagram: runde trin, der altid går gennem nul */
+/** Aksen i et diagram med runde trin */
 export interface Akse {
   min: number
   max: number
@@ -6,14 +6,21 @@ export interface Akse {
   streger: number[]
 }
 
-export function akse(vaerdier: number[], oenskedeTrin = 4): Akse {
-  const hoejst = Math.max(0, ...vaerdier)
-  const lavest = Math.min(0, ...vaerdier)
+interface Aksevalg {
+  /** Søjler skal begynde i nul. Linjer må gerne vise et udsnit. */
+  fraNul?: boolean
+  oenskedeTrin?: number
+}
+
+export function akse(vaerdier: number[], { fraNul = true, oenskedeTrin = 4 }: Aksevalg = {}): Akse {
+  const nul = fraNul || !vaerdier.length ? [0] : []
+  const hoejst = Math.max(...nul, ...vaerdier)
+  const lavest = Math.min(...nul, ...vaerdier)
   const raat = (hoejst - lavest) / oenskedeTrin || 1
   const potens = 10 ** Math.floor(Math.log10(raat))
   const trin = ([1, 2, 2.5, 5, 10].find((k) => k * potens >= raat * 0.999) ?? 10) * potens
-  const max = Math.ceil(hoejst / trin - 1e-9) * trin
   const min = Math.floor(lavest / trin + 1e-9) * trin
+  const max = Math.max(min + trin, Math.ceil(hoejst / trin - 1e-9) * trin)
   const streger: number[] = []
   for (let i = Math.round(min / trin); i <= Math.round(max / trin); i++) streger.push(i * trin)
   return { min, max, trin, streger }

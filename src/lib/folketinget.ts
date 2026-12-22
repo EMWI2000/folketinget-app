@@ -27,7 +27,6 @@ export interface OdaAktoer {
   id: number
   typeid: number
   navn: string
-  gruppenavnkort: string | null
 }
 
 export interface OdaSag {
@@ -49,11 +48,10 @@ export interface OdaSag {
   lovnummerdato: string | null
   retsinformationsurl: string | null
   Sagsstatus?: { status: string }
-  Sagstype?: { type: string }
   Periode?: Periode
   Sagstrin?: OdaTrin[]
   SagAktør?: { id: number; rolleid: number; Aktør: OdaAktoer }[]
-  EmneordSag?: { Emneord: { id: number; typeid: number; emneord: string } }[]
+  EmneordSag?: { Emneord: { id: number; emneord: string } }[]
 }
 
 export interface OdaDokument {
@@ -267,6 +265,7 @@ export function forloeb(trin: OdaTrin[]): Trin[] {
 
 export const ROLLER: Record<number, string> = {
   2: 'Ordfører for forslagsstillerne',
+  4: 'Sendt af',
   5: 'Medspørger',
   6: 'Ministerium',
   10: 'Spørger',
@@ -274,8 +273,30 @@ export const ROLLER: Record<number, string> = {
   14: 'Minister',
   15: 'Forespørger',
   16: 'Forslagsstiller',
+  17: 'Stillet til',
   19: 'Fremsat af',
   23: 'Besvaret af',
+}
+
+/** Resuméet, renset for mellemrum og for den faste tekst, der ikke er et resumé */
+export function resume(raa: string | null | undefined): string {
+  const t = (raa ?? '').replace(/[ \t]+/g, ' ').trim()
+  return /^Emneord påført\.?$/i.test(t) ? '' : t
+}
+
+const AFGOERELSER: Record<string, string> = {
+  TU: 'Tiltrådt af et enigt udvalg',
+  TF: 'Tiltrådt af et flertal',
+  TE: 'Taget til efterretning',
+  IK: 'Ikke tiltrådt',
+}
+
+/** Finansudvalgets svar på et aktstykke. Null, så længe det ikke er afgjort. */
+export function afgoerelse(s: Pick<OdaSag, 'afgørelsesresultatkode' | 'Sagsstatus'>): string | null {
+  const kode = s.afgørelsesresultatkode?.trim()
+  if (kode) return AFGOERELSER[kode] ?? s.Sagsstatus?.status ?? kode
+  const status = s.Sagsstatus?.status
+  return !status || status === 'Ikke afgjort' || status === 'Anmeldt' ? null : status
 }
 
 /** Samler ord og fjerner tegn, der forstyrrer en søgning. "L 73" og "l73" bliver til et sagsnummer. */
@@ -291,4 +312,28 @@ export function laesSoegning(q: string): { nummer: string | null; ord: string[] 
 
 export function medlemslink(id: number): string {
   return `/folketinget/medlem/${id}`
+}
+
+export interface Profil {
+  parti: string
+  partikort: string
+  /** "Folketingsmedlem for Venstre i Østjyllands Storkreds fra 13. november 2007." */
+  valgt: string[]
+  minister: string[]
+}
+
+/** Uddrag af medlemmets biografi. Kun det, der handler om det politiske hverv. */
+export function laesBiografi(xml: string | null): Profil | null {
+  if (!xml) return null
+  const dok = new DOMParser().parseFromString(xml, 'text/xml')
+  if (dok.querySelector('parsererror')) return null
+  const tekst = (sti: string) => dok.querySelector(sti)?.textContent?.trim() ?? ''
+  const liste = (sti: string) =>
+    [...dok.querySelectorAll(sti)].map((e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean)
+  return {
+    parti: tekst('party'),
+    partikort: tekst('partyShortname'),
+    valgt: liste('constituencies > constituency'),
+    minister: liste('ministers > minister'),
+  }
 }
