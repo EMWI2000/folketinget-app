@@ -7,7 +7,8 @@ npm run data
 ```
 
 Det kører `folketinget.py` (henter omtalen i Folketinget) og derefter `byg.py` (beregner og kontrollerer alle tal).
-`byg.py` stopper med en fejl, hvis tallene ikke går op.
+`byg.py` stopper med en fejl, hvis tallene ikke går op. Resultatet af kontrollen ligger i `kontrol.json` og vises på siden
+Om tallene.
 
 ## Kilder
 
@@ -32,17 +33,43 @@ Finanslovsfilen for et år har kolonnerne R, B, F og BO1–BO3.
 
 Standardkonto 74 er årets budgetterede resultat og tæller hverken som udgift eller indtægt.
 
+## Hvad er en institution?
+
+En hovedkonto i den nyeste finanslov, hvor staten har ansatte. Listen i `institutioner.py` findes sådan:
+
+1. Alle konti, der står i Lønoverblik for det nyeste kvartal og i finansloven.
+2. Minus `IKKE_INSTITUTION`: puljer, tekniske konti og tilskud til mange modtagere, fx gymnasierne.
+3. Plus `UDEN_LOENTAL`: institutioner, som Lønoverblik ikke har tal for, fx Politiets Efterretningstjeneste.
+
+`byg.py` stopper, hvis en konto har mindst 1 mio. kr. til løn uden at være med på en af listerne. Så skal den føjes til
+den ene eller den anden.
+
+Navne, søgeord, noter og flyttede konti står samme sted.
+
+## Løndata
+
+`loen.py` laver én fil pr. opdeling i `public/data/loen`. En arbejdsplads er en institution med alle dens konti, eller en
+enkelt konto, når den ikke er en institution.
+
+Kilden udelader grupper med under tre årsværk, så de fine opdelinger mangler flere end de grove. For 1. kvartal 2026 mangler
+1,7–8,9 procent af årsværkene i forhold til `pkat`, og små arbejdspladser kan falde helt ud. Gennemsnitslønnen for en
+arbejdsplads afviger typisk 1–3 procent og højst 30. Sammenlign derfor kun inden for samme opdeling.
+
+Kun `pkat_stilling_loentrin` har tal for 2025.
+
 ## Når der kommer nye tal
 
-**En ny finanslov.** Læg filen i `public/Finanslovsdatabasen`, og ret `FL_AAR` i `kilder.py`. Når finansloven for 2027
-er lagt ind, erstatter den forslaget, og `FORSLAG_AAR`, `HOVEDTAL_2027` og teksterne på siden skal følge med.
+**En ny finanslov.** Læg filen i `public/Finanslovsdatabasen`, og ret `FL_AAR` og `SIDSTE` i `kilder.py`. Når finansloven
+for 2027 er lagt ind, erstatter den forslaget. Så skal `FORSLAG_AAR` i `kilder.py`, `HOVEDTAL_2027` i `finanslov.py`, `NU` og `NAESTE`
+i `src/lib/institution.ts` og de tekster på siden, der nævner forslaget, følge med.
 
 **Et nyt regnskab.** Læg filen i `public/Regnskabsdatabasen`, og ret `RG_AAR` i `kilder.py`. Når 2025 findes som CSV, er
 `statsregnskab-2025.csv` ikke længere nødvendig.
 
-**Nye løndata.** Læg filerne i `public/loendata`, ret `LOEN_PERIODE` i `institutioner.py` og `LOEN_PERIODER` i `byg.py`.
+**Nye løndata.** Læg filerne i `public/loendata`, og ret `LOEN_PERIODE` i `institutioner.py`, `LOEN_PERIODER` i `byg.py` og
+`NYESTE_KVARTAL` i `src/lib/institution.ts`. Gennemgå derefter `UDEN_LOENTAL`: institutioner, der har fået tal, skal af listen.
 
 **Folketinget.** Kør `python3 data/folketinget.py --forfra` og derefter `python3 data/byg.py`. Siden henter selv det,
 der er kommet til siden sidste kørsel. Ved en ny samling skal `SAMLINGER`, `NYESTE` og `FRA` rettes.
 
-**En ny eller omdøbt institution.** Navne, søgeord, noter og flyttede konti står i `institutioner.py`.
+Kør `npm test` til sidst.

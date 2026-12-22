@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# Statens institutioner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+En uofficiel hjemmeside om statens institutioner: hvad de får på finansloven, hvad de bruger, hvor mange der arbejder der,
+og hvad Folketinget spørger om.
 
-Currently, two official plugins are available:
+| Side | Indhold |
+| --- | --- |
+| `/` | Alle institutioner med bevilling, forslag for 2027, årsværk og spørgsmål |
+| `/institution/113101-danmarks-faengsler` | Én institution: penge, ansatte, omtale i Folketinget og metode |
+| `/sammenlign` | Op til fem institutioner side om side |
+| `/folketinget` | Sager, medlemmer, aktstykker og statistik, hentet direkte fra Folketinget |
+| `/finanslov` | Finansloven konto for konto 2020–2027 |
+| `/loendata` | Løn og årsværk pr. arbejdsplads, personalegruppe, stilling og løntrin |
+| `/vejledning` | Hvad tallene dækker, og hvordan de er kontrolleret |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Kom i gang
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm install
+npm run dev      # siden på http://localhost:5173
+npm test         # tjekker beregninger, tekster og datafiler
+npm run lint
+npm run build    # typetjek og den færdige side i dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run data` henter omtalen i Folketinget og regner alle tal om. Det kræver Python 3 og er kun nødvendigt, når der kommer
+nye kildefiler. Se [data/README.md](data/README.md).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Sådan er projektet bygget
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Mappe | Indhold |
+| --- | --- |
+| `data/` | Programmerne, der læser kilderne og laver datafilerne |
+| `public/data/` | Datafilerne. De laves af programmerne og skal ikke rettes i hånden |
+| `public/Finanslovsdatabasen`, `public/Regnskabsdatabasen`, `public/loendata` | Kildefilerne, som de er hentet |
+| `src/pages/` | Én fil pr. side. `src/ruter.tsx` bestemmer adresserne |
+| `src/lib/` | Beregninger og tekster uden skærmbilleder, så de kan testes |
+| `src/data/` | Hentning af data og typerne for datafilerne |
+
+Siden er React, TypeScript og Vite og kører uden server. `vercel.json` sørger for, at alle adresser viser siden, når man
+åbner et link direkte.
